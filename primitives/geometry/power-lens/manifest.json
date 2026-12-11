@@ -1,0 +1,30 @@
+{
+  "id": "primitive.geometry.power-lens",
+  "name": "Power Lens",
+  "kind": "primitive",
+  "domain": "geometry",
+  "tags": [
+    "geometry",
+    "path2d",
+    "symbol"
+  ],
+  "path": "primitives/geometry/power-lens/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/geometry/power-lens/lens.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Generate a symmetric lens path using a normalized power-law envelope.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "intelligence-stable-glyphs.html",
+    "source_sha256": "c6464b204b1613ad432cae7fa0a0751ff2013e7b5484ac30611ff5bd3e3cfe75",
+    "cases": [
+      "case-study.visual.kinetic-editorial-typography"
+    ]
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
+}

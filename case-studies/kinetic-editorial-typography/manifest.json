@@ -1,0 +1,23 @@
+{
+  "id": "case-study.visual.kinetic-editorial-typography",
+  "name": "Kinetic Editorial Typography",
+  "kind": "case-study",
+  "domain": "visual",
+  "tags": [
+    "kinetic typography",
+    "editorial",
+    "reverse engineering"
+  ],
+  "path": "case-studies/kinetic-editorial-typography/README.md",
+  "entrypoints": [],
+  "applicability": "Empirical record of the complete visual, its reconstruction experiments and extracted resources.",
+  "origin": {
+    "type": "reference-investigation",
+    "source": "ShieldFont-intelligence-sequence.mp4",
+    "source_sha256": "e91dc7ab4aa722e87a66dbe03db72b80cb61534322dc8d5fad399019692a4386",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Original clip metadata and SHA-256; byte-preserved experiment artifacts; see provenance and regression results."
+}

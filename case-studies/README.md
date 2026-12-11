@@ -13,4 +13,4 @@ The owner approved the following names for the two existing investigations:
 | Kinetic Editorial Typography | `kinetic-editorial-typography` | `kinetic-editorial-typography.html` | `intelligence-motion-recipes.html` |
 | Dynamic Textual Cartography | `dynamic-textual-cartography` | `dynamic-textual-cartography.html` | `ambient-camera-refined.html` |
 
-Historical labels Intelligence and Ambient Intelligence belong to provenance, not canonical case identity. These names are approved for the subsequent population pass. No source footage, case packages, extracted mechanisms or new case manifests have been added in this baseline naming update.
+Historical labels Intelligence and Ambient Intelligence belong to provenance, not canonical case identity. Phase 9A: [Kinetic Editorial Typography](kinetic-editorial-typography/README.md) is populated, including six reusable extractions and the complete specimen. Phase 9B (Dynamic Textual Cartography) remains deferred.

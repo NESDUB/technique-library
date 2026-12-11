@@ -1,0 +1,32 @@
+{
+  "case": "case-study.visual.kinetic-editorial-typography",
+  "specimen": "specimen.typography.kinetic-editorial-typography",
+  "resources": [
+    {
+      "id": "primitive.temporal.analytic-motion-responses",
+      "role": "settling, integrated attack, damped recoil"
+    },
+    {
+      "id": "primitive.temporal.phased-row-reflow",
+      "role": "discrete row changes and horizontal settling"
+    },
+    {
+      "id": "primitive.typography.seeded-character-resolution",
+      "role": "deterministic character reveal"
+    },
+    {
+      "id": "primitive.typography.stable-glyph-slots",
+      "role": "fixed resolved glyph positions"
+    },
+    {
+      "id": "primitive.geometry.power-lens",
+      "role": "normalized lens geometry"
+    },
+    {
+      "id": "swatch.chromatic.warm-cool-spectral-sweep",
+      "role": "calibrated chromatic sweep"
+    }
+  ],
+  "calibration": "See the canonical specimen's source-specific score and the historical recipes in experiments. Runtime parameters are owned by the specimen.",
+  "showcase": "showcase.json"
+}

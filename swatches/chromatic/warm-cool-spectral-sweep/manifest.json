@@ -1,0 +1,30 @@
+{
+  "id": "swatch.chromatic.warm-cool-spectral-sweep",
+  "name": "Warm–Cool Spectral Sweep",
+  "kind": "swatch",
+  "domain": "chromatic",
+  "tags": [
+    "color",
+    "gradient",
+    "moving spectrum"
+  ],
+  "path": "swatches/chromatic/warm-cool-spectral-sweep/README.md",
+  "entrypoints": [
+    {
+      "path": "swatches/chromatic/warm-cool-spectral-sweep/sweep.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Apply the calibrated moving warm/cool gradient in word-local space.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "intelligence-stable-glyphs.html",
+    "source_sha256": "c6464b204b1613ad432cae7fa0a0751ff2013e7b5484ac30611ff5bd3e3cfe75",
+    "cases": [
+      "case-study.visual.kinetic-editorial-typography"
+    ]
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
+}

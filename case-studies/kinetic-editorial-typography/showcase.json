@@ -1,0 +1,21 @@
+{
+  "title": "Kinetic Editorial Typography",
+  "specimen": "specimen.typography.kinetic-editorial-typography",
+  "presentation": {
+    "resource": "composition.presentation.harness.editorial-tension",
+    "mode": "studio",
+    "options": {
+      "title": "Kinetic Editorial Typography",
+      "subtitle": "",
+      "kicker": "01 / VISUAL CASE STUDY",
+      "footer": "1920 × 1080 · 24 FPS REFERENCE · 2.625 S",
+      "artBackground": "#f0f0ee",
+      "fit": "contain",
+      "filename": "kinetic-editorial-typography",
+      "details": {
+        "title": "Rendering model",
+        "text": "Discrete layout reflow, deterministic character resolution, stable glyph slots, spectral sweep, analytic symbolic motion. No recorded frame states."
+      }
+    }
+  }
+}

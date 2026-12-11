@@ -1,0 +1,42 @@
+{
+  "id": "specimen.typography.kinetic-editorial-typography",
+  "name": "Kinetic Editorial Typography",
+  "kind": "specimen",
+  "domain": "typography",
+  "tags": [
+    "kinetic typography",
+    "editorial",
+    "procedural"
+  ],
+  "path": "specimens/typography/kinetic-editorial-typography/README.md",
+  "entrypoints": [
+    {
+      "path": "specimens/typography/kinetic-editorial-typography/renderer.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Mount the complete 2.625-second reference-derived editorial composition.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "intelligence-stable-glyphs.html",
+    "source_sha256": "c6464b204b1613ad432cae7fa0a0751ff2013e7b5484ac30611ff5bd3e3cfe75",
+    "cases": [
+      "case-study.visual.kinetic-editorial-typography"
+    ]
+  },
+  "dependencies": [
+    "primitive.temporal.analytic-motion-responses",
+    "primitive.temporal.phased-row-reflow",
+    "primitive.typography.seeded-character-resolution",
+    "primitive.typography.stable-glyph-slots",
+    "primitive.geometry.power-lens",
+    "swatch.chromatic.warm-cool-spectral-sweep",
+    "runtime.time.timeline"
+  ],
+  "status": "implementation-present",
+  "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests.",
+  "browser": {
+    "role": "specimen",
+    "symbol": "kineticEditorialTypography"
+  }
+}

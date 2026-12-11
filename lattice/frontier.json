@@ -1,40 +1,29 @@
 {
   "schema_version": "1.0",
-  "capability_id": "CAP-1",
-  "grounded_in_commit": "c17c9589756aa53df91245af3c81f7b980b214ec",
+  "capability_id": "CAP-2",
+  "grounded_in_commit": "ce3b67fa08d8902ab4f47cae2bb88c9dbe91a55d",
   "architecture_notes": [
-    "Owner-authorized pivot from starter geometry frontier; retain starter source, tests, harness and compiled rules unchanged.",
-    "Classify reusable knowledge independently from acquisition. Existing technique definitions and scripts retain their semantics.",
-    "Do not populate Ambient Intelligence or Intelligence during this frontier.",
-    "Owner-approved baseline refinement: one canonical owner per reusable responsibility; open composition must accept project-local implementations without mandatory generalization, registration, runtime or presentation.",
-    "Owner authorized phases 4–6: instance-scoped specimen lifecycle, optional parameter/state/time services, and the Editorial Tension variant. Defer phases 7–8 (interchangeable variant resolution and unified assembly) and both video case studies.",
-    "Owner authorized phase 7: explicit interchangeable presentation adapters, derived skin and compatible layouts; phase 8 and case-study population remain deferred.",
-    "Owner authorized phase 8: standalone HTML assembly from the existing manifest resolver, canonical/local browser metadata and explicit presentation selection. Preserve local-only projects and defer both video case studies."
+    "Owner authorized separate Phase 9A and 9B passes and subsequently requested beginning Phase 9A. CAP-1 implementation is settled on this review branch, not merged.",
+    "Subject identity: Kinetic Editorial Typography; prior Intelligence names are provenance.",
+    "Preserve the historical stable-glyph model and prior experiments. Extract only independently useful functions; retain case-specific choreography in the complete specimen.",
+    "Phase 9B and legacy project standardization remain uncommitted."
   ],
   "seams": {
     "load_bearing": [
-      "Six independent knowledge classes: methodologies, techniques, primitives, swatches, compositions, case studies.",
-      "Existing alpha cropping path and implementation preserved.",
-      "Canonical resources and provenance distinct; cross-domain discovery through metadata.",
-      "Resource manifests are authoritative for the generated discovery catalog; canonical resources cannot depend on project-local implementations."
+      "Existing canonical naming, ownership, provenance and dependency contracts remain in force.",
+      "No recorded frame states or historical HTML in the executable specimen's dependency graph.",
+      "Preserve visual behavior of the previous stable-glyph implementation; distinguish regression against that implementation from fidelity to source footage."
     ],
     "provisional": [
-      "Internal catalog JSON representation, directory subcategories, metadata vocabulary and local validation tooling; no external API promised.",
-      "Local project descriptor and dependency-plan representation; specimen lifecycle and presentation integration contracts remain internal and provisional until exercised end to end."
+      "Internal extraction package boundaries and ASCII glyph-slot API; no public API promised.",
+      "Use Editorial Tension as default subject showcase; fonts use installed fallback; original footage retained externally."
     ]
   },
   "done_predicates": [
-    "Six knowledge-class entry points and scope rules exist.",
-    "Existing four named resources have catalog entries and valid canonical links; existing prompt definitions are preserved.",
-    "Legacy methodology URLs remain resolvable; alpha cropping source is unchanged.",
-    "Resource and provenance conventions documented; both video case studies remain unpopulated.",
-    "Baseline changes delivered for owner review without editing unrelated trust boundaries.",
-    "Manifest-driven discovery and dependency planning support canonical and project-local resources with explicit scope, deduplication and cycle rejection.",
-    "Shared interaction convention extracted independently of harness styling.",
-    "Instance-scoped specimen lifecycle and optional state, parameter and time services exist with explicit cleanup and no required clock for static specimens.",
-    "Editorial Tension consumes those shared services with scoped reference-derived styling and a local two-instance demonstration; variant dispatch and universal assembly deferred.",
-    "Select compatible loaded adapters explicitly; demonstrate a second skin, bare viewport and multi-instance board using one renderer without duplicating state or controls.",
-    "Assemble deterministic standalone HTML from declared classic browser JS/CSS, with canonical and local resources, mounted specimens, interchangeable presentation variants, mixed boards, and entirely bespoke pages; demonstrate the generated output with ordinary project checks."
+    "Case evidence and historical artifacts preserved under the approved canonical subject identity.",
+    "Reusable mechanisms registered with explicit provenance; complete specimen assembled from those resources and existing runtime.",
+    "Generated showcase uses existing presentation, seeking and export; report actual comparison and test results without asserting unmeasured source-video fidelity.",
+    "Only Phase 9A is populated; deliver through the existing review branch without writing main."
   ],
   "open_realizations": []
 }

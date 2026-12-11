@@ -1,0 +1,3 @@
+# Warm–Cool Spectral Sweep
+
+The editable calibration is sweep.js: nine stops with ink edges and a copper-to-muted-green-to-blue transition. Call warmCoolSpectralSweep.fill(ctx,{start,speed,width},t,scale,ink,center=0,fit=1). Time is seconds, speed caller units per second, width positive caller units, scale and fit positive transforms. center and fit account for a compressed replacement glyph. Call only after the start to retain solid ink before the sweep. Palette and stop placement are reusable calibration; start, width and speed belong to the consuming specimen. No sampled color frames or harness dependency.

@@ -1,0 +1,33 @@
+{
+  "id": "primitive.typography.stable-glyph-slots",
+  "name": "Stable Glyph Slots",
+  "kind": "primitive",
+  "domain": "typography",
+  "tags": [
+    "typography",
+    "glyph metrics",
+    "canvas",
+    "layout"
+  ],
+  "path": "primitives/typography/stable-glyph-slots/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/typography/stable-glyph-slots/slots.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Keep resolved glyph geometry stable while neighboring unresolved glyphs change.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "intelligence-stable-glyphs.html",
+    "source_sha256": "c6464b204b1613ad432cae7fa0a0751ff2013e7b5484ac30611ff5bd3e3cfe75",
+    "cases": [
+      "case-study.visual.kinetic-editorial-typography"
+    ]
+  },
+  "dependencies": [
+    "primitive.typography.seeded-character-resolution"
+  ],
+  "status": "implementation-present",
+  "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
+}

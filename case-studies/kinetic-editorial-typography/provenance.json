@@ -1,0 +1,43 @@
+{
+  "subject": "Kinetic Editorial Typography",
+  "historicalNames": [
+    "Intelligence",
+    "Intelligence — Generative Motion"
+  ],
+  "reference": {
+    "filename": "ShieldFont-intelligence-sequence.mp4",
+    "sha256": "e91dc7ab4aa722e87a66dbe03db72b80cb61534322dc8d5fad399019692a4386",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frames": 63,
+    "durationSeconds": 2.625,
+    "storage": "External retained reference clip; not embedded in Git or generated HTML"
+  },
+  "source": {
+    "filename": "ShieldFont.mp4",
+    "sha256": "a89e8cbb813c48c936a6842f2fc5e9ada37b1ad76dc82cd3f3ba72e448633447"
+  },
+  "historicalArtifacts": [
+    {
+      "path": "experiments/intelligence-procedural-studio.html",
+      "sha256": "e647d579b689e3464271b787d63cc4b8ee80e16ea7824af90b199eff2ce3b4a6"
+    },
+    {
+      "path": "experiments/intelligence-generative-studio.html",
+      "sha256": "046854e4387bf4c531acd40dbfb944a24f125d49a31048ea28d3f99fc27d33d5"
+    },
+    {
+      "path": "experiments/intelligence-motion-recipes.html",
+      "sha256": "796a8246b7ff8c6f7f361539c482d25b9ab3299c9b5c9abc83eeabe0b1e0d6f6"
+    },
+    {
+      "path": "experiments/intelligence-motion-recipes.json",
+      "sha256": "b76ff28e49a83c192a671d2e802541111168b9da52f4d68f7da52caab17cb0af"
+    },
+    {
+      "path": "experiments/intelligence-stable-glyphs.html",
+      "sha256": "c6464b204b1613ad432cae7fa0a0751ff2013e7b5484ac30611ff5bd3e3cfe75"
+    }
+  ]
+}

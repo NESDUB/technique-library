@@ -6,14 +6,32 @@
       "pillar": "PIL-1",
       "outcome": "Establish the baseline knowledge architecture and register existing resources without changing processing semantics.",
       "depends_on": [],
-      "state": "active"
+      "state": "settled"
     },
     {
       "id": "CAP-2",
       "pillar": "PIL-2",
-      "outcome": "Preserve and generalize knowledge from the two completed video reconstruction investigations.",
+      "outcome": "Phase 9A: preserve and generalize the Kinetic Editorial Typography investigation, integrate its complete visual specimen and assemble its canonical showcase.",
       "depends_on": [
         "CAP-1"
+      ],
+      "state": "active"
+    },
+    {
+      "id": "CAP-3",
+      "pillar": "PIL-2",
+      "outcome": "Phase 9B: preserve and generalize the Dynamic Textual Cartography investigation.",
+      "depends_on": [
+        "CAP-2"
+      ],
+      "state": "uncommitted"
+    },
+    {
+      "id": "CAP-4",
+      "pillar": "PIL-2",
+      "outcome": "Phase 10: selectively reconcile earlier projects with the established library standards.",
+      "depends_on": [
+        "CAP-3"
       ],
       "state": "uncommitted"
     }
