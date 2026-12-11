@@ -1,0 +1,25 @@
+{
+  "id": "runtime.state.observable-state",
+  "name": "Observable state",
+  "kind": "runtime",
+  "domain": "state",
+  "tags": [
+    "state",
+    "instance-scoped"
+  ],
+  "path": "runtime/state/observable-state/README.md",
+  "entrypoints": [
+    {
+      "path": "runtime/state/observable-state/state.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Flat immutable snapshot and synchronous observable store.",
+  "origin": {
+    "type": "problem-solving",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Executable service; see runtime contract and test instructions."
+}

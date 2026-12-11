@@ -1,0 +1,85 @@
+/* Canonical Editorial Tension tokens extracted from Gaussian studio; edit here. */
+.et-harness {
+      --surface-dark: #282828;
+      --ink-dark: #F0EFE9;
+      --surface-light: #C9C8C0;
+      --ink-light: #1A1A19;
+      --font-sans: "Work Sans", system-ui, sans-serif;
+      --font-mono: "Roboto Mono", ui-monospace, monospace;
+
+      --et-base-size: 28px;
+      --et-rail-size: 13.4px; /* 0.48x */
+      --et-primary-weight: 600;
+      --et-secondary-weight: 300;
+      --et-secondary-ink: 0.62;
+      --et-rail-ink: 0.46;
+      --et-tracking: -0.025em;
+      --et-gap: 10px;
+
+      /* Compact Pill & Dropdown Scale */
+      --pill-size: 12px;
+      --pill-rail-size: 10.5px;
+      --pill-gap: 6px;
+      --radius: 2px;
+      --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+      --et-gutter: 32px;
+  --et-header-top: 24px;
+  --et-header-bottom: 22px;
+  --et-main-top: 25px;
+  --et-main-bottom: 36px;
+  --et-main-max: 1800px;
+  --et-control-height: 28px;
+  --et-panel-title-size: 16px;
+  --et-field-gap: 15px;
+  --et-slider-track: 2px;
+  --et-slider-thumb: 8px;
+  --et-pill-blur: 14px;
+  --et-panel-blur: 18px;
+  --et-dock-bottom: 20px;
+  --et-menu-offset: 6px;
+}
+.et-harness.surface--dark {
+      --surface: var(--surface-dark);
+      --ink: var(--ink-dark);
+      --hairline: color-mix(in srgb, var(--ink-dark) 12%, transparent);
+      --pill-bg: color-mix(in srgb, var(--ink-dark) 7%, transparent);
+      --pill-bg-active: color-mix(in srgb, var(--ink-dark) 12%, transparent);
+      --pill-border-active: color-mix(in srgb, var(--ink-dark) 18%, transparent);
+      --pill-solid-bg: color-mix(in srgb, var(--ink-dark) 92%, transparent);
+      --menu-bg: color-mix(in srgb, var(--surface-dark) 82%, var(--ink-dark) 4%);
+      --menu-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+      --dock-bg: color-mix(in srgb, var(--surface-dark) 78%, transparent);
+      --dock-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+      --bead-glow: 0 0 6px 1px color-mix(in srgb, var(--ink-dark) 48%, transparent);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .et-harness.surface--light {
+      --surface: var(--surface-light);
+      --ink: var(--ink-light);
+      --hairline: color-mix(in srgb, var(--ink-light) 14%, transparent);
+      --pill-bg: color-mix(in srgb, var(--ink-light) 6%, transparent);
+      --pill-bg-active: color-mix(in srgb, var(--ink-light) 11%, transparent);
+      --pill-border-active: color-mix(in srgb, var(--ink-light) 16%, transparent);
+      --pill-solid-bg: color-mix(in srgb, var(--ink-light) 88%, transparent);
+      --menu-bg: color-mix(in srgb, var(--surface-light) 86%, var(--ink-light) 3%);
+      --menu-shadow: 0 16px 38px rgba(26, 26, 25, 0.14);
+      --dock-bg: color-mix(in srgb, var(--surface-light) 80%, transparent);
+      --dock-shadow: 0 14px 36px rgba(26, 26, 25, 0.14);
+      --bead-glow: 0 0 5px 1px color-mix(in srgb, var(--ink-light) 22%, transparent);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .et-harness.surface--dark ::selection {
+      background-color: var(--ink-dark);
+      color: var(--surface-dark);
+    }
+
+    .et-harness.surface--light ::selection {
+      background-color: var(--ink-light);
+      color: var(--surface-light);
+    }
+
+    

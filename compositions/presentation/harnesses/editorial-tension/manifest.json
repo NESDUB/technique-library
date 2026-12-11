@@ -1,0 +1,42 @@
+{
+  "id": "composition.presentation.harness.editorial-tension",
+  "name": "Editorial Tension harness",
+  "kind": "composition",
+  "domain": "presentation",
+  "tags": [
+    "presentation",
+    "editorial tension"
+  ],
+  "path": "compositions/presentation/harnesses/editorial-tension/README.md",
+  "entrypoints": [
+    {
+      "path": "compositions/presentation/harnesses/editorial-tension/styles/tokens.css",
+      "runtime": "Browser CSS (scope support required)"
+    },
+    {
+      "path": "compositions/presentation/harnesses/editorial-tension/styles/components.css",
+      "runtime": "Browser CSS (scope support required)"
+    },
+    {
+      "path": "compositions/presentation/harnesses/editorial-tension/styles/layout.css",
+      "runtime": "Browser CSS (scope support required)"
+    },
+    {
+      "path": "compositions/presentation/harnesses/editorial-tension/harness.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Reference-derived studio/overlay controls for compatible specimens; animation clock supplied explicitly when needed.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "gaussian-editorial-studio(1).html",
+    "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+    "cases": []
+  },
+  "dependencies": [
+    "runtime.lifecycle.specimen-host",
+    "runtime.interaction.canvas-space"
+  ],
+  "status": "implementation-present",
+  "evidence": "Reference stylesheet extracted and adapted to instance scope; see demo and test instructions."
+}

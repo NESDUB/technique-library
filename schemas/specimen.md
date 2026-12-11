@@ -1,0 +1,20 @@
+# Specimen integration contract (provisional v1)
+
+The executable reference is [mountSpecimen](../runtime/lifecycle/specimen-host/README.md). Parameter definitions are the sole source of defaults and ranges; [parameter store](../runtime/parameters/parameter-store/README.md) validates updates and exposes subscriptions. A specimen declares optional timeline/export capabilities and returns a fresh engine per mount. No dependency on a particular harness or DOM ID convention. Presentation receives the mounted host and updates the store through its explicit methods; the specimen owns rendered output, stateful algorithms, and export implementation.
+
+```js
+const definition = {
+  parameters: [{id:"amplitude",type:"number",default:64,min:0,max:110,step:1,unit:" px",group:"Motion"}],
+  timeline: {duration:3,seekable:true,loop:true},
+  create({stage,signal,onDispose}) {
+    // Create a renderer local to this stage; register cleanup as necessary.
+    return { render({parameters,time,delta,viewport,reason}) { /* draw */ } };
+  }
+};
+const instance = mountSpecimen(container, definition, {clockFactory:createTimeline});
+instance.parameters.set({amplitude:80});
+instance.timeline.play();
+instance.dispose();
+```
+
+For a static specimen omit timeline; for a project-local renderer use the same shape without a manifest or bypass the host completely. No forced generalization. This contract is implemented for phases 4–6; variant discovery, a generic bundler and automated resolution of compatible presentation compositions are deferred.

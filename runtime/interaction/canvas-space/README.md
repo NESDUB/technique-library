@@ -4,4 +4,4 @@ Shared, theme-independent browser behavior extracted from Editorial Tension v1.0
 
 Click or tap the artwork to focus it; keyboard users can Tab to it. Unmodified Space toggles once per press, suppresses scroll when handled and ignores key repeat. Interactive descendants, disabled controls, modifier combinations and focus outside the artwork retain normal behavior. Omit for static specimens. The same rule applies in studio, overlay, specimen boards and full bleed.
 
-The original harness package is not yet integrated; this is the canonical extracted adapter for its subsequent migration. No visual stylesheet is required.
+The integrated Editorial Tension harness consumes this adapter rather than defining a new shortcut. No visual stylesheet is required.

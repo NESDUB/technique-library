@@ -4,6 +4,48 @@
   "generated_from": "resource manifests",
   "resources": [
     {
+      "id": "composition.presentation.harness.editorial-tension",
+      "name": "Editorial Tension harness",
+      "kind": "composition",
+      "domain": "presentation",
+      "tags": [
+        "presentation",
+        "editorial tension"
+      ],
+      "path": "compositions/presentation/harnesses/editorial-tension/README.md",
+      "entrypoints": [
+        {
+          "path": "compositions/presentation/harnesses/editorial-tension/styles/tokens.css",
+          "runtime": "Browser CSS (scope support required)"
+        },
+        {
+          "path": "compositions/presentation/harnesses/editorial-tension/styles/components.css",
+          "runtime": "Browser CSS (scope support required)"
+        },
+        {
+          "path": "compositions/presentation/harnesses/editorial-tension/styles/layout.css",
+          "runtime": "Browser CSS (scope support required)"
+        },
+        {
+          "path": "compositions/presentation/harnesses/editorial-tension/harness.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Reference-derived studio/overlay controls for compatible specimens; animation clock supplied explicitly when needed.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "gaussian-editorial-studio(1).html",
+        "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+        "cases": []
+      },
+      "dependencies": [
+        "runtime.lifecycle.specimen-host",
+        "runtime.interaction.canvas-space"
+      ],
+      "status": "implementation-present",
+      "evidence": "Reference stylesheet extracted and adapted to instance scope; see demo and test instructions."
+    },
+    {
       "id": "methodology.procedural-reconstruction.kinetic-identity-reconstruction",
       "name": "Kinetic Identity Reconstruction",
       "kind": "methodology",
@@ -92,6 +134,110 @@
       "dependencies": [],
       "status": "implementation-present",
       "evidence": "Extracted from previously exercised local harness; teardown added for instance reuse. This manifest does not claim a new browser test."
+    },
+    {
+      "id": "runtime.lifecycle.specimen-host",
+      "name": "Instance-scoped specimen host",
+      "kind": "runtime",
+      "domain": "lifecycle",
+      "tags": [
+        "lifecycle",
+        "instance-scoped"
+      ],
+      "path": "runtime/lifecycle/specimen-host/README.md",
+      "entrypoints": [
+        {
+          "path": "runtime/lifecycle/specimen-host/host.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Mount independent renderers; inject an optional clock factory for playback.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [
+        "runtime.parameters.parameter-store"
+      ],
+      "status": "implementation-present",
+      "evidence": "Executable service; see runtime contract and test instructions."
+    },
+    {
+      "id": "runtime.parameters.parameter-store",
+      "name": "Parameter store",
+      "kind": "runtime",
+      "domain": "parameters",
+      "tags": [
+        "parameters",
+        "instance-scoped"
+      ],
+      "path": "runtime/parameters/parameter-store/README.md",
+      "entrypoints": [
+        {
+          "path": "runtime/parameters/parameter-store/parameters.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Canonical parameter definitions, validation, defaults and reset.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [
+        "runtime.state.observable-state"
+      ],
+      "status": "implementation-present",
+      "evidence": "Executable service; see runtime contract and test instructions."
+    },
+    {
+      "id": "runtime.state.observable-state",
+      "name": "Observable state",
+      "kind": "runtime",
+      "domain": "state",
+      "tags": [
+        "state",
+        "instance-scoped"
+      ],
+      "path": "runtime/state/observable-state/README.md",
+      "entrypoints": [
+        {
+          "path": "runtime/state/observable-state/state.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Flat immutable snapshot and synchronous observable store.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Executable service; see runtime contract and test instructions."
+    },
+    {
+      "id": "runtime.time.timeline",
+      "name": "Instance timeline",
+      "kind": "runtime",
+      "domain": "time",
+      "tags": [
+        "time",
+        "instance-scoped"
+      ],
+      "path": "runtime/time/timeline/README.md",
+      "entrypoints": [
+        {
+          "path": "runtime/time/timeline/timeline.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Optional instance-local animation clock, seek, loop and cleanup.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Executable service; see runtime contract and test instructions."
     },
     {
       "id": "technique.image-processing.alpha-bounding-box-cropping",

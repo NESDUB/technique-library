@@ -1,5 +1,5 @@
 # Specimens
 
-Portable, independently mountable implementations that consume primitives, swatches, techniques and optional runtime services. A specimen owns actual rendering and state, not harness styling. Project-local specimens are equally valid and need not be registered here.
+Portable independently mountable implementations. A specimen owns actual rendering and state, not harness styling. Project-local specimens are equally valid and need not be registered here.
 
-The lifecycle contract is provisional; see [architecture](../ARCHITECTURE.md). No generalized specimens have been added during this baseline pass. The video case studies remain deferred.
+Use the implemented [specimen lifecycle contract](../schemas/specimen.md) where appropriate. The [local wave example](../tools/examples/editorial-runtime-demo/README.md) demonstrates two independent instances without registering the project-local renderer. No generalized video specimens have been added; both case studies remain deferred.

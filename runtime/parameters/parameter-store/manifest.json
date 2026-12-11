@@ -1,0 +1,27 @@
+{
+  "id": "runtime.parameters.parameter-store",
+  "name": "Parameter store",
+  "kind": "runtime",
+  "domain": "parameters",
+  "tags": [
+    "parameters",
+    "instance-scoped"
+  ],
+  "path": "runtime/parameters/parameter-store/README.md",
+  "entrypoints": [
+    {
+      "path": "runtime/parameters/parameter-store/parameters.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Canonical parameter definitions, validation, defaults and reset.",
+  "origin": {
+    "type": "problem-solving",
+    "cases": []
+  },
+  "dependencies": [
+    "runtime.state.observable-state"
+  ],
+  "status": "implementation-present",
+  "evidence": "Executable service; see runtime contract and test instructions."
+}

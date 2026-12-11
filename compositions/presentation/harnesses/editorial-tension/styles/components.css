@@ -1,0 +1,445 @@
+/* Original component rules scoped to the variant and outside specimen-owned artwork. */
+@scope (.et-harness) to (.specimen-stage) {
+.glass-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--pill-gap);
+      padding: 6px 10px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--pill-bg);
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(var(--et-pill-blur));
+      -webkit-backdrop-filter: blur(var(--et-pill-blur));
+      transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        color 0.2s ease;
+    }
+
+    /* Zero-jitter Work Sans label reserving 600-weight width */
+    .pill-label {
+      display: inline-grid;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: var(--pill-size);
+      letter-spacing: var(--et-tracking);
+      line-height: 1;
+      text-align: left;
+    }
+
+    .pill-label-text,
+    .pill-label::after {
+      grid-area: 1 / 1;
+    }
+
+    .pill-label::after {
+      content: attr(data-label);
+      font-weight: var(--et-primary-weight);
+      visibility: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Resting state: 300 weight @ 62% ink */
+    .pill-label-text {
+      font-weight: var(--et-secondary-weight);
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+      transition: color 0.18s ease, font-weight 0.15s ease;
+    }
+
+    /* Monospace rail metadata inside pills (indices, shortcuts, arrows, counts) */
+    .pill-mono,
+    .arrow {
+      font-family: var(--font-mono);
+      font-size: var(--pill-rail-size);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      line-height: 1;
+      display: inline-block;
+      transition: transform 0.2s var(--ease-optical), color 0.18s ease;
+    }
+
+    /* Geometric 1px dropdown chevron */
+    .pill-chevron {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      transition: transform 0.22s var(--ease-optical), color 0.18s ease;
+    }
+
+    /* Active / Open Trigger State: shifts to 600 weight @ 100% ink + 1px inset frame */
+    .glass-pill.is-active,
+    .glass-pill[aria-expanded="true"] {
+      background: var(--pill-bg-active);
+      box-shadow: inset 0 0 0 1px var(--pill-border-active);
+    }
+
+    .glass-pill.is-active .pill-label-text,
+    .glass-pill[aria-expanded="true"] .pill-label-text {
+      font-weight: var(--et-primary-weight);
+      color: var(--ink);
+    }
+
+    .glass-pill.is-active .pill-mono,
+    .glass-pill.is-active .arrow,
+    .glass-pill.is-active .pill-chevron,
+    .glass-pill[aria-expanded="true"] .pill-mono,
+    .glass-pill[aria-expanded="true"] .arrow,
+    .glass-pill[aria-expanded="true"] .pill-chevron {
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    .glass-pill[aria-expanded="true"] .pill-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hover Inversion */
+    .glass-pill:hover {
+      background: var(--ink);
+      box-shadow: none;
+    }
+
+    .glass-pill:hover .pill-label-text {
+      color: var(--surface);
+    }
+
+    .glass-pill:hover .pill-mono,
+    .glass-pill:hover .pill-chevron {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    .glass-pill:hover .arrow {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+      transform: translate(1px, -1px);
+    }
+
+    .glass-pill:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Solid Primary CTA Variant */
+    .glass-pill--solid {
+      background: var(--pill-solid-bg);
+    }
+
+    .glass-pill--solid .pill-label-text {
+      font-weight: var(--et-primary-weight);
+      color: var(--surface);
+    }
+
+    .glass-pill--solid:hover {
+      background: color-mix(in srgb, var(--ink) 74%, transparent);
+    }
+
+    .glass-pill--solid:hover .pill-label-text {
+      color: var(--surface);
+    }
+
+    /* =========================================================================
+       DROPDOWN MENU PANEL & ITEM ARCHITECTURE
+       ========================================================================= */
+    .et-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glass-menu {
+      position: absolute;
+      top: calc(100% + var(--et-menu-offset));
+      left: 0;
+      z-index: 30;
+      min-width: 212px;
+      padding: 4px;
+      border-radius: var(--radius);
+      background: var(--menu-bg);
+      box-shadow:
+        inset 0 0 0 1px var(--pill-border-active),
+        var(--menu-shadow);
+      backdrop-filter: blur(var(--et-panel-blur));
+      -webkit-backdrop-filter: blur(var(--et-panel-blur));
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform-origin: top left;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        opacity 0.18s var(--ease-optical),
+        transform 0.22s var(--ease-optical),
+        visibility 0.18s linear;
+    }
+
+    .glass-menu--right {
+      left: auto;
+      right: 0;
+      transform-origin: top right;
+    }
+
+    .et-dropdown[data-open="true"] .glass-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Quiet Mono Section Label inside Dropdown */
+    .menu-section-label {
+      padding: 5px 8px 3px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      user-select: none;
+    }
+
+    /* 1px Hairline Divider inside Dropdown */
+    .menu-divider {
+      height: 1px;
+      margin: 3px 4px;
+      background: var(--hairline);
+    }
+
+    /* Menu Item Row: inherits the exact .glass-pill geometry & inversion */
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 6px 8px;
+      border: none;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--ink);
+      line-height: 1;
+      cursor: pointer;
+      text-align: left;
+      transition:
+        background-color 0.16s ease,
+        box-shadow 0.16s ease,
+        color 0.16s ease;
+    }
+
+    .menu-item:focus-visible {
+      outline: none;
+    }
+
+    /* Selected Menu Row: 600 weight @ 100% ink + frosted active pill frame */
+    .menu-item.is-selected {
+      background: var(--pill-bg-active);
+      box-shadow: inset 0 0 0 1px var(--pill-border-active);
+    }
+
+    .menu-item.is-selected .pill-label-text {
+      font-weight: var(--et-primary-weight);
+      color: var(--ink);
+    }
+
+    .menu-item.is-selected .pill-mono,
+    .menu-item.is-selected .arrow {
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    /* Hover & Keyboard-Active Row: Crisp Surface/Ink Inversion */
+    .menu-item:hover,
+    .menu-item.is-highlighted {
+      background: var(--ink);
+      box-shadow: none;
+    }
+
+    .menu-item:hover .pill-label-text,
+    .menu-item.is-highlighted .pill-label-text {
+      color: var(--surface);
+    }
+
+    .menu-item:hover .pill-mono,
+    .menu-item.is-highlighted .pill-mono {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    .menu-item:hover .arrow,
+    .menu-item.is-highlighted .arrow {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+      transform: translate(1px, -1px);
+    }
+
+    /* Optical Active Bead (Select Menu) */
+    .optical-bead {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: transparent;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .menu-item.is-selected .optical-bead {
+      background: var(--ink);
+      box-shadow: var(--bead-glow);
+    }
+
+    .menu-item:hover .optical-bead,
+    .menu-item.is-highlighted .optical-bead {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .menu-item.is-selected:hover .optical-bead,
+    .menu-item.is-selected.is-highlighted .optical-bead {
+      background: var(--surface);
+      box-shadow: none;
+    }
+
+    /* Minimal Hairline Detent Box (Multi-Select Filter Menu) */
+    .filter-box {
+      width: 9px;
+      height: 9px;
+      border-radius: 1px;
+      border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .filter-box::after {
+      content: "";
+      width: 3px;
+      height: 3px;
+      border-radius: 0.5px;
+      background: transparent;
+      transition: background-color 0.16s ease;
+    }
+
+    .menu-item.is-selected .filter-box {
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .menu-item.is-selected .filter-box::after {
+      background: var(--surface);
+    }
+
+    .menu-item:hover .filter-box,
+    .menu-item.is-highlighted .filter-box {
+      border-color: color-mix(in srgb, var(--surface) 60%, transparent);
+    }
+
+    .menu-item.is-selected:hover .filter-box,
+    .menu-item.is-selected.is-highlighted .filter-box {
+      border-color: var(--surface);
+      background: var(--surface);
+    }
+
+    .menu-item.is-selected:hover .filter-box::after,
+    .menu-item.is-selected.is-highlighted .filter-box::after {
+      background: var(--ink);
+    }
+
+    /* Menu Footer Bar (Filter Reset & Telemetry) */
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 6px 2px;
+      margin-top: 2px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .menu-micro-btn {
+      border: none;
+      background: transparent;
+      padding: 3px 5px;
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .menu-micro-btn:hover {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* =========================================================================
+       SURFACE META RAIL & ANATOMY GUIDES
+       ========================================================================= */
+    .surface-rail {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      user-select: none;
+    }
+
+    .guide-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 6px;
+      border-radius: var(--radius);
+      background: var(--pill-bg);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      color: color-mix(in srgb, var(--ink) 68%, transparent);
+    }
+
+    /* =========================================================================
+       BOTTOM-CENTER FROSTED PILL DOCK CONTAINER
+       ========================================================================= */
+    .et-dock {
+      position: absolute;
+      bottom: var(--et-dock-bottom);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--pill-gap);
+      padding: 6px;
+      max-width: 94vw;
+      border-radius: var(--radius);
+      background: var(--dock-bg);
+      box-shadow:
+        inset 0 0 0 1px var(--pill-border-active),
+        var(--dock-shadow);
+      backdrop-filter: blur(var(--et-panel-blur));
+      -webkit-backdrop-filter: blur(var(--et-panel-blur));
+      transition: background-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+    }
+
+    .et-dock-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--pill-border-active);
+      flex-shrink: 0;
+    }
+
+    /* Ensure dropdown menus stay comfortably inside mobile viewports */
+    @media (max-width: 640px) {
+      .glass-menu--right {
+        left: 0;
+        right: auto;
+        transform-origin: top left;
+      }
+    }
+  
+
+}

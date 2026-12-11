@@ -1,0 +1,27 @@
+{
+  "id": "runtime.lifecycle.specimen-host",
+  "name": "Instance-scoped specimen host",
+  "kind": "runtime",
+  "domain": "lifecycle",
+  "tags": [
+    "lifecycle",
+    "instance-scoped"
+  ],
+  "path": "runtime/lifecycle/specimen-host/README.md",
+  "entrypoints": [
+    {
+      "path": "runtime/lifecycle/specimen-host/host.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Mount independent renderers; inject an optional clock factory for playback.",
+  "origin": {
+    "type": "problem-solving",
+    "cases": []
+  },
+  "dependencies": [
+    "runtime.parameters.parameter-store"
+  ],
+  "status": "implementation-present",
+  "evidence": "Executable service; see runtime contract and test instructions."
+}

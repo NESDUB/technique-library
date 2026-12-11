@@ -1,0 +1,25 @@
+{
+  "id": "runtime.time.timeline",
+  "name": "Instance timeline",
+  "kind": "runtime",
+  "domain": "time",
+  "tags": [
+    "time",
+    "instance-scoped"
+  ],
+  "path": "runtime/time/timeline/README.md",
+  "entrypoints": [
+    {
+      "path": "runtime/time/timeline/timeline.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Optional instance-local animation clock, seek, loop and cleanup.",
+  "origin": {
+    "type": "problem-solving",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Executable service; see runtime contract and test instructions."
+}

@@ -1,0 +1,3 @@
+# Parameter store
+
+`createParameterStore(definitions, initial?)` consumes the observable state service. Definitions are canonical for defaults, validation, reset and presentation discovery. IDs are unique; supported types: number, boolean, text, enum (string values). Numbers must be finite and within declared min/max. Step is a UI increment hint, not a numerical quantization rule. Optional decimals, unit, label and group are display metadata. Enum options are strings or {value,label}. Initial and subsequent patches are validated atomically. `definitions`, `get`, `set`, `reset`, `subscribe`, `dispose` are exposed; reset restores declared defaults, not instance overrides. No hidden state in controls.
