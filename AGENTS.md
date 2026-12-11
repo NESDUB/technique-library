@@ -1,4 +1,4 @@
-# __PROJECT_NAME__ — Lattice Agent Contract
+# Technique Library — Lattice Agent Contract
 
 This repository uses **Lattice**, a unified proof-carrying harness combining **deterministic verification**, **Adaptive Horizon navigation**, and **Single-Command Interactive Host Verification (SCIVP)**. Do not rely on chat memory or prose summaries; read deterministic state and prove every change against the verifier.
 
