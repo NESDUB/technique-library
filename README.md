@@ -6,7 +6,7 @@ See [techniques/README.md](techniques/README.md) for the index.
 
 | Term | Definition |
 | --- | --- |
-| [Alpha Bounding Box Cropping](techniques/alpha-bounding-box-cropping.md) | Crop transparent margins to the alpha bounding box, keeping every non-transparent and semi-transparent pixel (including soft shadows), with no rescaling or resampling. |
+| [Alpha Bounding Box Cropping](techniques/alpha-bounding-box-cropping/alpha-bounding-box-cropping.md) | Crop transparent margins to the alpha bounding box, keeping every non-transparent and semi-transparent pixel (including soft shadows), with no rescaling or resampling. |
 
 ---
 
