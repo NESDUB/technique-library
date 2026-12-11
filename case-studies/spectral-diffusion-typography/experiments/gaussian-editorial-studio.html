@@ -1,0 +1,633 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GAUSSIAN — Diffusion Type</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"><style>
+    /* =========================================================================
+       EDITORIAL TENSION TOKENS · 600 · 300 · Ink 62% · Rail 13.4px
+       ========================================================================= */
+    :root {
+      --surface-dark: #282828;
+      --ink-dark: #F0EFE9;
+      --surface-light: #C9C8C0;
+      --ink-light: #1A1A19;
+      --font-sans: "Work Sans", system-ui, sans-serif;
+      --font-mono: "Roboto Mono", ui-monospace, monospace;
+
+      --et-base-size: 28px;
+      --et-rail-size: 13.4px; /* 0.48x */
+      --et-primary-weight: 600;
+      --et-secondary-weight: 300;
+      --et-secondary-ink: 0.62;
+      --et-rail-ink: 0.46;
+      --et-tracking: -0.025em;
+      --et-gap: 10px;
+
+      /* Compact Pill & Dropdown Scale */
+      --pill-size: 12px;
+      --pill-rail-size: 10.5px;
+      --pill-gap: 6px;
+      --radius: 2px;
+      --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--surface-dark);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* =========================================================================
+       SURFACE POLARITY SCOPES (#282828 DARK & #C9C8C0 LIGHT)
+       ========================================================================= */
+    .surface--dark {
+      --surface: var(--surface-dark);
+      --ink: var(--ink-dark);
+      --hairline: color-mix(in srgb, var(--ink-dark) 12%, transparent);
+      --pill-bg: color-mix(in srgb, var(--ink-dark) 7%, transparent);
+      --pill-bg-active: color-mix(in srgb, var(--ink-dark) 12%, transparent);
+      --pill-border-active: color-mix(in srgb, var(--ink-dark) 18%, transparent);
+      --pill-solid-bg: color-mix(in srgb, var(--ink-dark) 92%, transparent);
+      --menu-bg: color-mix(in srgb, var(--surface-dark) 82%, var(--ink-dark) 4%);
+      --menu-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+      --dock-bg: color-mix(in srgb, var(--surface-dark) 78%, transparent);
+      --dock-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+      --bead-glow: 0 0 6px 1px color-mix(in srgb, var(--ink-dark) 48%, transparent);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .surface--light {
+      --surface: var(--surface-light);
+      --ink: var(--ink-light);
+      --hairline: color-mix(in srgb, var(--ink-light) 14%, transparent);
+      --pill-bg: color-mix(in srgb, var(--ink-light) 6%, transparent);
+      --pill-bg-active: color-mix(in srgb, var(--ink-light) 11%, transparent);
+      --pill-border-active: color-mix(in srgb, var(--ink-light) 16%, transparent);
+      --pill-solid-bg: color-mix(in srgb, var(--ink-light) 88%, transparent);
+      --menu-bg: color-mix(in srgb, var(--surface-light) 86%, var(--ink-light) 3%);
+      --menu-shadow: 0 16px 38px rgba(26, 26, 25, 0.14);
+      --dock-bg: color-mix(in srgb, var(--surface-light) 80%, transparent);
+      --dock-shadow: 0 14px 36px rgba(26, 26, 25, 0.14);
+      --bead-glow: 0 0 5px 1px color-mix(in srgb, var(--ink-light) 22%, transparent);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .surface--dark ::selection {
+      background-color: var(--ink-dark);
+      color: var(--surface-dark);
+    }
+
+    .surface--light ::selection {
+      background-color: var(--ink-light);
+      color: var(--surface-light);
+    }
+
+    /* =========================================================================
+       COMPACT EDITORIAL TENSION PILL BUTTON LANGUAGE
+       ========================================================================= */
+    .glass-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--pill-gap);
+      padding: 6px 10px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--pill-bg);
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        color 0.2s ease;
+    }
+
+    /* Zero-jitter Work Sans label reserving 600-weight width */
+    .pill-label {
+      display: inline-grid;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: var(--pill-size);
+      letter-spacing: var(--et-tracking);
+      line-height: 1;
+      text-align: left;
+    }
+
+    .pill-label-text,
+    .pill-label::after {
+      grid-area: 1 / 1;
+    }
+
+    .pill-label::after {
+      content: attr(data-label);
+      font-weight: var(--et-primary-weight);
+      visibility: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Resting state: 300 weight @ 62% ink */
+    .pill-label-text {
+      font-weight: var(--et-secondary-weight);
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+      transition: color 0.18s ease, font-weight 0.15s ease;
+    }
+
+    /* Monospace rail metadata inside pills (indices, shortcuts, arrows, counts) */
+    .pill-mono,
+    .arrow {
+      font-family: var(--font-mono);
+      font-size: var(--pill-rail-size);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      line-height: 1;
+      display: inline-block;
+      transition: transform 0.2s var(--ease-optical), color 0.18s ease;
+    }
+
+    /* Geometric 1px dropdown chevron */
+    .pill-chevron {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      transition: transform 0.22s var(--ease-optical), color 0.18s ease;
+    }
+
+    /* Active / Open Trigger State: shifts to 600 weight @ 100% ink + 1px inset frame */
+    .glass-pill.is-active,
+    .glass-pill[aria-expanded="true"] {
+      background: var(--pill-bg-active);
+      box-shadow: inset 0 0 0 1px var(--pill-border-active);
+    }
+
+    .glass-pill.is-active .pill-label-text,
+    .glass-pill[aria-expanded="true"] .pill-label-text {
+      font-weight: var(--et-primary-weight);
+      color: var(--ink);
+    }
+
+    .glass-pill.is-active .pill-mono,
+    .glass-pill.is-active .arrow,
+    .glass-pill.is-active .pill-chevron,
+    .glass-pill[aria-expanded="true"] .pill-mono,
+    .glass-pill[aria-expanded="true"] .arrow,
+    .glass-pill[aria-expanded="true"] .pill-chevron {
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    .glass-pill[aria-expanded="true"] .pill-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hover Inversion */
+    .glass-pill:hover {
+      background: var(--ink);
+      box-shadow: none;
+    }
+
+    .glass-pill:hover .pill-label-text {
+      color: var(--surface);
+    }
+
+    .glass-pill:hover .pill-mono,
+    .glass-pill:hover .pill-chevron {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    .glass-pill:hover .arrow {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+      transform: translate(1px, -1px);
+    }
+
+    .glass-pill:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Solid Primary CTA Variant */
+    .glass-pill--solid {
+      background: var(--pill-solid-bg);
+    }
+
+    .glass-pill--solid .pill-label-text {
+      font-weight: var(--et-primary-weight);
+      color: var(--surface);
+    }
+
+    .glass-pill--solid:hover {
+      background: color-mix(in srgb, var(--ink) 74%, transparent);
+    }
+
+    .glass-pill--solid:hover .pill-label-text {
+      color: var(--surface);
+    }
+
+    /* =========================================================================
+       DROPDOWN MENU PANEL & ITEM ARCHITECTURE
+       ========================================================================= */
+    .et-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glass-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 30;
+      min-width: 212px;
+      padding: 4px;
+      border-radius: var(--radius);
+      background: var(--menu-bg);
+      box-shadow:
+        inset 0 0 0 1px var(--pill-border-active),
+        var(--menu-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform-origin: top left;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        opacity 0.18s var(--ease-optical),
+        transform 0.22s var(--ease-optical),
+        visibility 0.18s linear;
+    }
+
+    .glass-menu--right {
+      left: auto;
+      right: 0;
+      transform-origin: top right;
+    }
+
+    .et-dropdown[data-open="true"] .glass-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Quiet Mono Section Label inside Dropdown */
+    .menu-section-label {
+      padding: 5px 8px 3px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      user-select: none;
+    }
+
+    /* 1px Hairline Divider inside Dropdown */
+    .menu-divider {
+      height: 1px;
+      margin: 3px 4px;
+      background: var(--hairline);
+    }
+
+    /* Menu Item Row: inherits the exact .glass-pill geometry & inversion */
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 6px 8px;
+      border: none;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--ink);
+      line-height: 1;
+      cursor: pointer;
+      text-align: left;
+      transition:
+        background-color 0.16s ease,
+        box-shadow 0.16s ease,
+        color 0.16s ease;
+    }
+
+    .menu-item:focus-visible {
+      outline: none;
+    }
+
+    /* Selected Menu Row: 600 weight @ 100% ink + frosted active pill frame */
+    .menu-item.is-selected {
+      background: var(--pill-bg-active);
+      box-shadow: inset 0 0 0 1px var(--pill-border-active);
+    }
+
+    .menu-item.is-selected .pill-label-text {
+      font-weight: var(--et-primary-weight);
+      color: var(--ink);
+    }
+
+    .menu-item.is-selected .pill-mono,
+    .menu-item.is-selected .arrow {
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    /* Hover & Keyboard-Active Row: Crisp Surface/Ink Inversion */
+    .menu-item:hover,
+    .menu-item.is-highlighted {
+      background: var(--ink);
+      box-shadow: none;
+    }
+
+    .menu-item:hover .pill-label-text,
+    .menu-item.is-highlighted .pill-label-text {
+      color: var(--surface);
+    }
+
+    .menu-item:hover .pill-mono,
+    .menu-item.is-highlighted .pill-mono {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    .menu-item:hover .arrow,
+    .menu-item.is-highlighted .arrow {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+      transform: translate(1px, -1px);
+    }
+
+    /* Optical Active Bead (Select Menu) */
+    .optical-bead {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: transparent;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .menu-item.is-selected .optical-bead {
+      background: var(--ink);
+      box-shadow: var(--bead-glow);
+    }
+
+    .menu-item:hover .optical-bead,
+    .menu-item.is-highlighted .optical-bead {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .menu-item.is-selected:hover .optical-bead,
+    .menu-item.is-selected.is-highlighted .optical-bead {
+      background: var(--surface);
+      box-shadow: none;
+    }
+
+    /* Minimal Hairline Detent Box (Multi-Select Filter Menu) */
+    .filter-box {
+      width: 9px;
+      height: 9px;
+      border-radius: 1px;
+      border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .filter-box::after {
+      content: "";
+      width: 3px;
+      height: 3px;
+      border-radius: 0.5px;
+      background: transparent;
+      transition: background-color 0.16s ease;
+    }
+
+    .menu-item.is-selected .filter-box {
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .menu-item.is-selected .filter-box::after {
+      background: var(--surface);
+    }
+
+    .menu-item:hover .filter-box,
+    .menu-item.is-highlighted .filter-box {
+      border-color: color-mix(in srgb, var(--surface) 60%, transparent);
+    }
+
+    .menu-item.is-selected:hover .filter-box,
+    .menu-item.is-selected.is-highlighted .filter-box {
+      border-color: var(--surface);
+      background: var(--surface);
+    }
+
+    .menu-item.is-selected:hover .filter-box::after,
+    .menu-item.is-selected.is-highlighted .filter-box::after {
+      background: var(--ink);
+    }
+
+    /* Menu Footer Bar (Filter Reset & Telemetry) */
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 6px 2px;
+      margin-top: 2px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .menu-micro-btn {
+      border: none;
+      background: transparent;
+      padding: 3px 5px;
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .menu-micro-btn:hover {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* =========================================================================
+       SURFACE META RAIL & ANATOMY GUIDES
+       ========================================================================= */
+    .surface-rail {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      user-select: none;
+    }
+
+    .guide-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 6px;
+      border-radius: var(--radius);
+      background: var(--pill-bg);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      color: color-mix(in srgb, var(--ink) 68%, transparent);
+    }
+
+    /* =========================================================================
+       BOTTOM-CENTER FROSTED PILL DOCK CONTAINER
+       ========================================================================= */
+    .et-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--pill-gap);
+      padding: 6px;
+      max-width: 94vw;
+      border-radius: var(--radius);
+      background: var(--dock-bg);
+      box-shadow:
+        inset 0 0 0 1px var(--pill-border-active),
+        var(--dock-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+    }
+
+    .et-dock-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--pill-border-active);
+      flex-shrink: 0;
+    }
+
+    /* Ensure dropdown menus stay comfortably inside mobile viewports */
+    @media (max-width: 640px) {
+      .glass-menu--right {
+        left: 0;
+        right: auto;
+        transform-origin: top left;
+      }
+    }
+  
+/* Gaussian Studio layout — surface and controls only. */
+:root { color-scheme: dark; overflow-x:clip; }
+html:has(body.surface--light) { background:var(--surface-light); color-scheme: light; }
+body { overflow-x:clip; font: 400 12px var(--font-sans); min-height:100vh; -webkit-font-smoothing:antialiased; }
+header { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:24px 32px 22px; border-bottom:1px solid var(--hairline); }
+.identity { display:grid; gap:7px; }
+.rail, small, output { font:400 var(--pill-rail-size)/1.4 var(--font-mono); color:color-mix(in srgb,var(--ink) 46%,transparent); font-variant-numeric:tabular-nums; }
+h1 { margin:0; font:600 var(--et-base-size)/1.06 var(--font-sans); letter-spacing:var(--et-tracking); }
+h1 span { font-weight:300; color:color-mix(in srgb,var(--ink) 62%,transparent); }
+.header-right { display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+main { max-width:1800px; margin:auto; padding:25px 32px 36px; }
+.bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:13px; }
+.bar-spacer { flex:1; }
+.tool-divider { width:1px; height:15px; background:var(--hairline); margin:0 3px; }
+button,input,select { font:inherit; }
+button { -webkit-tap-highlight-color:transparent; }
+.glass-pill { min-height:28px; white-space:nowrap; }
+#word { min-width:150px; flex:1 1 175px; max-width:340px; border:0; border-radius:var(--radius); background:var(--pill-bg); color:var(--ink); padding:7px 10px; height:28px; box-shadow:inset 0 0 0 1px var(--hairline); font:500 12px var(--font-sans); letter-spacing:var(--et-tracking); }
+#word:focus { outline:1px solid var(--ink); outline-offset:1px; }
+.frame { border:1px solid var(--hairline); overflow:hidden; background:#f8f8f8; }
+canvas { display:block; width:100%; height:auto; }
+.footer { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0 19px; }
+.controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); }
+.group { padding:21px 24px 14px; min-width:0; }
+.group:first-child { padding-left:0; }
+.group:last-child { padding-right:0; }
+.group+.group { border-left:1px solid var(--hairline); }
+.group h2 { font:600 16px/1.2 var(--font-sans); letter-spacing:var(--et-tracking); margin:0 0 21px; display:flex; align-items:baseline; gap:9px; }
+.group h2 .rail { font-size:var(--pill-rail-size); }
+.field { margin-bottom:15px; }
+.field label { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:5px; font:300 12px var(--font-sans); color:color-mix(in srgb,var(--ink) 75%,transparent); }
+.field output { color:color-mix(in srgb,var(--ink) 62%,transparent); }
+input[type=range] { appearance:none; -webkit-appearance:none; width:100%; margin:0; height:14px; background:transparent; cursor:ew-resize; display:block; }
+input[type=range]::-webkit-slider-runnable-track { height:2px; background:color-mix(in srgb,var(--ink) 18%,transparent); border-radius:1px; }
+input[type=range]::-moz-range-track { height:2px; background:color-mix(in srgb,var(--ink) 18%,transparent); }
+input[type=range]::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:8px; height:8px; border:0; background:var(--ink); border-radius:2px; margin-top:-3px; }
+input[type=range]::-moz-range-thumb { width:8px; height:8px; border:0; border-radius:2px; background:var(--ink); }
+input[type=range]:focus-visible { outline:1px solid var(--ink); outline-offset:3px; }
+.strip { height:9px; border-radius:2px; background:linear-gradient(to right,#f8f8f8,#a0ddf2,#138ce7,#0d82e0,#27b2cd,#8bde97,#f5ef4a,#f49a3a,#e81b39,#770819,#080202,#010101); margin:10px 0; }
+details { margin-top:17px; color:color-mix(in srgb,var(--ink) 62%,transparent); line-height:1.55; max-width:740px; }
+summary { cursor:pointer; font-weight:500; color:var(--ink); }
+.et-dropdown .glass-menu { transition-property:opacity,transform; max-height:min(65vh,420px); overflow:auto; min-width:180px; }
+.menu-item { min-height:28px; }
+.menu-item:focus-visible { background:var(--ink); color:var(--surface); }
+.menu-item:focus-visible .pill-label-text,.menu-item:focus-visible .pill-mono { color:var(--surface); }
+.native-select { display:none; }
+.et-dropdown[data-open="false"] .glass-menu { max-width:0; min-width:0; width:0; padding:0; overflow:hidden; }
+#status { white-space:nowrap; }
+body.showcase header,body.showcase .bar,body.showcase .footer,body.showcase .controls,body.showcase details { display:none; }
+body.showcase main { padding:0; max-width:none; display:flex; align-items:center; min-height:100vh; background:#f8f8f8; }
+body.showcase .frame { border:none; width:100%; }
+@media(max-width:850px) { header {padding:18px 20px;} main{padding:20px;} .group{padding:17px 15px 10px;} .bar-spacer{display:none;} }
+@media(max-width:600px) { header {align-items:flex-start; padding:16px;} h1{font-size:23px;} h1 span{display:block;} .header-right{gap:7px; flex-direction:column; align-items:flex-end;} main{padding:16px;} .controls{grid-template-columns:1fr;} .group,.group:first-child,.group:last-child{padding:16px 0 8px;} .group+.group{border-left:0;border-top:1px solid var(--hairline);} #word{max-width:none;flex-basis:100%;} .footer{flex-wrap:wrap;} .tool-divider{display:none;} .et-dropdown .glass-menu{min-width:160px;} }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
+</style></head><body class="surface--dark"><header><div class="identity"><small>01 · SCALAR FIELD RENDERER</small><h1>Gaussian <span>Type diffusion</span></h1></div><div class="header-right"><small id="status" role="status">Initializing</small><button id="theme" type="button" aria-label="Switch surface to light" class="glass-pill"><span class="pill-mono">◐</span><span class="pill-label" data-label="#282828"><span class="pill-label-text">#282828</span></span></button></div></header><main><div class="bar"><input id="word" type="text" value="GAUSSIAN" aria-label="Text"><select id="font" aria-label="Font"><option>FreeSans</option><option>Arial</option><option>Helvetica</option><option>Roboto</option><option>Inter</option><option>Nimbus Sans</option><option>DejaVu Sans</option><option>Comfortaa</option><option>Verdana</option><option>Georgia</option><option>Courier New</option><option>sans-serif</option></select><select id="weight" aria-label="Font weight"><option>300</option><option>400</option><option>500</option><option>600</option><option selected>700</option><option>800</option><option>900</option></select><button type="button" id="import" class="glass-pill"><span class="pill-label" data-label="Import font"><span class="pill-label-text">Import font</span></span></button><input id="fontfile" type="file" accept=".ttf,.otf,.woff,.woff2" hidden><select id="view" aria-label="View"><option value="heat">Spectrum</option><option value="field">Concentration</option><option value="mask">Glyph mask</option></select><span class="bar-spacer"></span><span class="tool-divider" aria-hidden="true"></span><button type="button" id="random" class="glass-pill"><span class="pill-label" data-label="Reseed"><span class="pill-label-text">Reseed</span></span></button><button type="button" id="reset" class="glass-pill"><span class="pill-label" data-label="Reset"><span class="pill-label-text">Reset</span></span></button><button type="button" id="show" class="glass-pill"><span class="pill-label" data-label="Showcase"><span class="pill-label-text">Showcase</span></span></button><button type="button" id="save" class="glass-pill glass-pill--solid"><span class="pill-label" data-label="Export PNG"><span class="pill-label-text">Export PNG</span></span></button></div><div class="frame"><canvas id="out" width="1810" height="620"></canvas></div><div class="footer"><small>1810 × 620 / NATIVE GLYPHS / GAUSSIAN CONVOLUTION</small><small id="seedlabel"></small></div><div id="controls" class="controls"></div><details><summary>Rendering model</summary><p>Canvas rasterizes the selected font into an alpha mask M. Five separable, normalized Gaussian convolutions solve the constant-coefficient heat equation at five diffusion times. A continuous position-dependent exposure blends these solutions. The scalar pigment concentration is then mapped through one global color transfer function; no colored stroke geometry or traced letters are used. Grain is stochastic concentration noise and procedural paper contamination. The spatial exposure is an artistic model, not a numerical solution of a spatially varying diffusion PDE. Fonts are resolved locally; use Import font to load a different face.</p><div class="strip"></div><small>WHITE → BLUE → CYAN → YELLOW → RED → BLACK</small></details></main>
+<script>
+const W=1810,H=620,QW=905,QH=310,DEF={"x": 0.49669161232179243, "y": 0.5169438120802466, "width": 0.8348566925459784, "height": 0.372103109586274, "tracking": -0.04827052364232491, "center": 8.520153097483124, "edge": 25.508542870525176, "power": 1.3587220159119946, "gain": 0.873050255447502, "axis": 0.53, "grain": 0.021, "paper": 249, "paperGrain": 3.0, "flecks": 12000, "cluster": 0.57},STOPS=[0.0, 0.012000000104308128, 0.03500000014901161, 0.07500000298023224, 0.12999999523162842, 0.20000000298023224, 0.28999999165534973, 0.38999998569488525, 0.47999998927116394, 0.5600000023841858, 0.6700000166893005, 0.800000011920929, 1.0],COLORS=[[248.0, 248.0, 248.0], [248.0, 248.0, 248.0], [160.0, 221.0, 242.0], [19.0, 140.0, 231.0], [13.0, 130.0, 224.0], [39.0, 178.0, 205.0], [139.0, 222.0, 151.0], [245.0, 239.0, 74.0], [244.0, 154.0, 58.0], [232.0, 27.0, 57.0], [119.0, 8.0, 25.0], [8.0, 2.0, 2.0], [1.0, 1.0, 1.0]];
+const config=[['01 / Composition',[['x','Horizontal position',.43,.57,.001],['y','Vertical position',.40,.60,.001],['width','Width',.35,.93,.001],['height','Height',.16,.60,.001],['tracking','Tracking / em',-.15,.20,.001]]],['02 / Diffusion',[['center','Core σ / px',1,35,.1],['edge','Outer σ / px',3,65,.1],['power','Exposure curvature',.4,5,.01],['axis','Exposure center',.2,.8,.001],['gain','Concentration',.4,1.8,.01]]],['03 / Material',[['grain','Pigment grain',0,.12,.001],['paper','Paper brightness',225,255,1],['paperGrain','Paper grain',0,20,.1],['flecks','Paper contamination',0,13000,100],['cluster','Clustering',0,1,.01]]]];
+let p={...DEF},seed=51719,serial=0,latest=0,debounce;const $=id=>document.getElementById(id),out=$('out'),ctx=out.getContext('2d');const mask=document.createElement('canvas');mask.width=QW;mask.height=QH;const mc=mask.getContext('2d',{willReadFrequently:true});
+for(const [title,fields] of config){const g=document.createElement('section');g.className='group';g.innerHTML='<h2>'+title+'</h2>';for(const [key,label,min,max,step] of fields){let el=document.createElement('div');el.className='field';el.innerHTML=`<label for="${key}">${label}<output id="o-${key}"></output></label><input id="${key}" type="range" min="${min}" max="${max}" step="${step}" aria-label="${label}">`;g.appendChild(el);el.querySelector('input').oninput=e=>{p[key]=+e.target.value;sync();schedule()}}$('controls').appendChild(g)}
+function sync(){for(const [,fields] of config)for(const [k] of fields){$(k).value=p[k];$('o-'+k).value=Number(p[k]).toFixed(k==='flecks'||k==='paper'?0:3)}$('seedlabel').textContent='SEED '+seed}
+function glyph(){mc.setTransform(1,0,0,1,0,0);mc.clearRect(0,0,QW,QH);const t=$('word').value||' ',family=$('font').value,weight=$('weight').value;mc.font=`${weight} 160px ${JSON.stringify(family)}, Arial, sans-serif`;if(family==='sans-serif')mc.font=`${weight} 160px sans-serif`;mc.textBaseline='alphabetic';let pos=0,arr=[],left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;for(const c of Array.from(t)){let m=mc.measureText(c);arr.push([c,pos]);left=Math.min(left,pos-m.actualBoundingBoxLeft);right=Math.max(right,pos+m.actualBoundingBoxRight);top=Math.min(top,-m.actualBoundingBoxAscent);bottom=Math.max(bottom,m.actualBoundingBoxDescent);pos+=m.width+p.tracking*160}let sx=p.width*QW/Math.max(1,right-left),sy=p.height*QH/Math.max(1,bottom-top);mc.setTransform(sx,0,0,sy,(p.x-p.width/2)*QW-left*sx,(p.y-p.height/2)*QH-top*sy);mc.fillStyle='#fff';for(const [c,x] of arr)mc.fillText(c,x,0);mc.setTransform(1,0,0,1,0,0);let rgba=mc.getImageData(0,0,QW,QH).data,alpha=new Float32Array(QW*QH);for(let i=0;i<alpha.length;i++)alpha[i]=rgba[4*i+3]/255;return alpha}
+function workerCode(){
+function blur(src,w,h,s){if(s<.2)return src.slice();let rad=Math.ceil(s*3.7),kernel=new Float32Array(2*rad+1),sum=0;for(let i=-rad;i<=rad;i++){let v=Math.exp(-.5*i*i/(s*s));kernel[i+rad]=v;sum+=v}for(let i=0;i<kernel.length;i++)kernel[i]/=sum;const tmp=new Float32Array(w*h),dst=new Float32Array(w*h);for(let y=0;y<h;y++){let off=y*w;for(let x=0;x<w;x++){let val=0,lo=Math.max(-rad,-x),hi=Math.min(rad,w-1-x);for(let k=lo;k<=hi;k++)val+=src[off+x+k]*kernel[k+rad];tmp[off+x]=val}}for(let y=0;y<h;y++){let lo=Math.max(-rad,-y),hi=Math.min(rad,h-1-y),off=y*w;for(let x=0;x<w;x++){let val=0;for(let k=lo;k<=hi;k++)val+=tmp[off+x+k*w]*kernel[k+rad];dst[off+x]=val}}return dst}
+function clamp(x,a=0,b=1){return Math.max(a,Math.min(b,x))}
+self.onmessage=({data:d})=>{let start=performance.now(),{id,p,seed,view,w,h,W,H,stops,colors}=d,mask=new Float32Array(d.mask),field=new Float32Array(w*h),z=new Float32Array(w);for(let x=0;x<w;x++)z[x]=4*Math.pow(clamp(Math.abs((x/w-p.axis)/.42)),p.power);if(view==='mask')field=mask;else for(let j=0;j<5;j++){let sigma=(p.center+(p.edge-p.center)*j/4)*w/W,layer=blur(mask,w,h,sigma);for(let y=0;y<h;y++){let k=y*w;for(let x=0;x<w;x++)field[k+x]+=layer[k+x]*Math.max(0,1-Math.abs(z[x]-j))}}let state=seed>>>0||1;function rnd(){state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296}function norm(){return (rnd()+rnd()+rnd()+rnd()-2)*1.73205}const lut=new Float32Array(4096*3);for(let i=0,j=0;i<4096;i++){let t=i/4095;while(j<stops.length-2&&t>stops[j+1])j++;let f=(t-stops[j])/(stops[j+1]-stops[j]);for(let k=0;k<3;k++)lut[i*3+k]=colors[j][k]*(1-f)+colors[j+1][k]*f}const pix=new Uint8ClampedArray(W*H*4);for(let y=0;y<H;y++){let sy=y*h/H,iy=Math.min(h-2,Math.floor(sy)),fy=sy-iy;for(let x=0;x<W;x++){let sx=x*w/W,ix=Math.min(w-2,Math.floor(sx)),fx=sx-ix,k=iy*w+ix;let c=(field[k]*(1-fx)+field[k+1]*fx)*(1-fy)+(field[k+w]*(1-fx)+field[k+w+1]*fx)*fy;c=clamp(c*(view==='mask'?1:p.gain));let i=(y*W+x)*4;if(view!=='heat'){let v=255*(1-c);pix[i]=pix[i+1]=pix[i+2]=v}else{let n=norm(),noiseWeight=Math.sqrt(clamp(c*8))*Math.sqrt(Math.max(.12,1-c));let v=clamp(c+n*p.grain*noiseWeight),idx=Math.round(v*4095)*3;let grain=norm()*(p.paperGrain+(4+80*p.grain)*noiseWeight);for(let k=0;k<3;k++)pix[i+k]=lut[idx+k]+(p.paper-248)*(1-clamp(v*10))+grain}pix[i+3]=255}}
+// A seeded spatial point process, with clustered micro-particles, generates paper contamination.
+if(view==='heat'){let clusters=Array.from({length:95},()=>[rnd()*W,rnd()*H,5+rnd()*40]);for(let n=0;n<p.flecks;n++){let x=rnd()*W,y=rnd()*H;if(rnd()<p.cluster){let a=clusters[Math.floor(rnd()*clusters.length)];x=a[0]+norm()*a[2];y=a[1]+norm()*a[2]}let radius=.22+Math.pow(rnd(),5)*1.9,aspect=.5+rnd()*.8,opacity=.12+Math.pow(rnd(),2)*.7;for(let yy=Math.floor(y-radius-1);yy<=Math.ceil(y+radius+1);yy++)for(let xx=Math.floor(x-radius-1);xx<=Math.ceil(x+radius+1);xx++){if(xx<0||xx>=W||yy<0||yy>=H)continue;let dist=Math.hypot((xx+.5-x)/aspect,yy+.5-y),a=clamp(radius+.45-dist)*opacity,i=(yy*W+xx)*4;for(let k=0;k<3;k++)pix[i+k]*=1-a}}}
+self.postMessage({id,ms:performance.now()-start,pix:pix.buffer},[pix.buffer])}}
+const worker=new Worker(URL.createObjectURL(new Blob(['('+workerCode.toString()+')()'],{type:'text/javascript'})));let busy=false,pending=false;
+worker.onmessage=e=>{const d=e.data;busy=false;if(d.id===latest){ctx.putImageData(new ImageData(new Uint8ClampedArray(d.pix),W,H),0,0);$('status').textContent=Math.round(d.ms)+' ms / rendered';window.renderDone=d.id;window.dispatchEvent(new Event('rendered'))}if(pending){pending=false;render()}};worker.onerror=e=>{$('status').textContent='Renderer error: '+e.message;busy=false};
+function render(){if(busy){pending=true;return}busy=true;let a=glyph();latest=++serial;$('status').textContent='Computing field…';worker.postMessage({id:latest,p:{...p},seed,view:$('view').value,w:QW,h:QH,W,H,stops:STOPS,colors:COLORS,mask:a.buffer},[a.buffer])}
+function schedule(){clearTimeout(debounce);debounce=setTimeout(render,45)};for(const id of ['word','font','weight','view'])$(id).addEventListener('input',schedule);$('random').onclick=()=>{seed=(seed+7919)>>>0;sync();schedule()};$('reset').onclick=()=>{p={...DEF};seed=51719;$('word').value='GAUSSIAN';$('font').value='FreeSans';$('weight').value='700';$('view').value='heat';sync();schedule()};$('import').onclick=()=>$('fontfile').click();$('fontfile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let name='Imported '+f.name,face=new FontFace(name,await f.arrayBuffer(),{weight:$('weight').value});await face.load();document.fonts.add(face);let op=new Option(name,name);$('font').add(op);$('font').value=name;schedule()}catch(err){$('status').textContent=err.message}};$('show').onclick=()=>{document.body.classList.toggle('showcase')};document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('showcase')});out.addEventListener('dblclick',()=>document.body.classList.toggle('showcase'));$('save').onclick=()=>out.toBlob(b=>{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gaussian-type.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+window.setParameters=o=>{Object.assign(p,o);sync();render()};window.getParameters=()=>({...p});window.renderNow=render;sync();document.fonts.ready.then(render);
+</script>
+<script>
+/* Display adapter only: native selects remain the canonical engine controls. */
+(()=>{
+const chevron='<svg aria-hidden="true" class="pill-chevron" viewBox="0 0 10 10" fill="none"><path d="M2.25 3.75L5 6.5L7.75 3.75" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const controls=[];
+function closeAll(except){for(const c of controls)if(c!==except)c.close(false);}
+function labelNode(text){const wrap=document.createElement('span');wrap.className='pill-label';wrap.dataset.label=text;const inner=document.createElement('span');inner.className='pill-label-text';inner.textContent=text;wrap.append(inner);return wrap;}
+for(const [id,title] of [['font','Typeface'],['weight','Weight'],['view','Display']]){
+  const select=document.getElementById(id),wrap=document.createElement('div');wrap.className='et-dropdown';wrap.dataset.open='false';select.before(wrap);wrap.append(select);select.classList.add('native-select');
+  const btn=document.createElement('button');btn.type='button';btn.className='glass-pill is-active';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',id+'-menu');
+  const menu=document.createElement('div');menu.id=id+'-menu';menu.className='glass-menu';menu.setAttribute('role','listbox');menu.setAttribute('aria-label',title);wrap.append(btn,menu);
+  let items=[];
+  function sync(){const name=select.selectedOptions[0]?.textContent||title;btn.replaceChildren(labelNode(name));btn.insertAdjacentHTML('beforeend',chevron);btn.setAttribute('aria-label',title+': '+name);const heading=document.createElement('div');heading.className='menu-section-label';heading.textContent=title+' · Select';menu.replaceChildren(heading);items=[];Array.from(select.options).forEach((opt,i)=>{const item=document.createElement('button');item.type='button';item.className='menu-item'+(opt.selected?' is-selected':'');item.setAttribute('role','option');item.setAttribute('aria-label',opt.textContent);item.setAttribute('aria-selected',String(opt.selected));item.tabIndex=-1;item.append(labelNode(opt.textContent));const bead=document.createElement('span');bead.className='optical-bead';bead.setAttribute('aria-hidden','true');item.append(bead);item.onclick=()=>{select.value=opt.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));close(true);};item.onkeydown=e=>{let j;if(e.key==='ArrowDown')j=(i+1)%items.length;else if(e.key==='ArrowUp')j=(i+items.length-1)%items.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=items.length-1;else if(e.key==='Escape'){e.preventDefault();close(true);return;}else if(e.key==='Tab'){close(false);return;}else return;e.preventDefault();items[j].focus();};menu.append(item);items.push(item);});}
+  function close(focus){wrap.dataset.open='false';btn.setAttribute('aria-expanded','false');if(focus)btn.focus();}
+  function open(focus){closeAll(control);sync();wrap.dataset.open='true';btn.setAttribute('aria-expanded','true');menu.style.left='';menu.style.right='';if(menu.getBoundingClientRect().right>innerWidth-8){menu.style.left='auto';menu.style.right='0';}if(menu.getBoundingClientRect().left<8){menu.style.right='auto';menu.style.left=(8-wrap.getBoundingClientRect().left)+'px';}if(focus)items[Math.max(0,select.selectedIndex)]?.focus();}
+  const control={close,sync};controls.push(control);sync();btn.onclick=()=>wrap.dataset.open==='true'?close(false):open(false);btn.onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();open(true);}if(e.key==='Escape')close(true);};select.addEventListener('change',sync);select.addEventListener('input',sync);new MutationObserver(sync).observe(select,{childList:true,subtree:true});
+}
+document.addEventListener('click',e=>{if(!e.composedPath().some(el=>el instanceof Element&&el.classList.contains('et-dropdown')))closeAll();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});document.getElementById('reset').addEventListener('click',()=>controls.forEach(c=>c.sync()));
+document.getElementById('fontfile').addEventListener('change',()=>{ /* Import is asynchronous; observer tracks added font option. */ });
+for(const h of document.querySelectorAll('.group h2')){const [num,title]=h.textContent.split(' / ');const rail=document.createElement('span');rail.className='rail';rail.textContent=num;h.replaceChildren(rail,document.createTextNode(title));}
+const theme=document.getElementById('theme');theme.onclick=()=>{const light=document.body.classList.toggle('surface--light');document.body.classList.toggle('surface--dark',!light);let text=light?'#C9C8C0':'#282828';theme.querySelector('.pill-label').dataset.label=text;theme.querySelector('.pill-label-text').textContent=text;theme.setAttribute('aria-label','Switch surface to '+(light?'dark':'light'));};
+})();
+</script>
+</body></html>

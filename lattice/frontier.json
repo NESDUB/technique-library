@@ -1,29 +1,29 @@
 {
   "schema_version": "1.0",
-  "capability_id": "CAP-3",
-  "grounded_in_commit": "f4a5709d34b6cff1bebbb6e265ce19d10f28f874",
+  "capability_id": "CAP-4",
+  "grounded_in_commit": "c57ed932b00e7afc04d7ae1f67634d77facc1668",
   "architecture_notes": [
-    "Owner authorized Phase 9B and subsequent refactoring passes. CAP-2 is settled on the review branch.",
-    "Subject identity: Dynamic Textual Cartography. Ambient Intelligence and old filenames are provenance.",
-    "Preserve graph and camera behavior; extract independently reusable mechanisms. Share the existing integer mixer, keeping the 9A character-resolution behavior unchanged.",
-    "Phase 10 remains uncommitted until this case is delivered."
+    "Owner authorized subsequent refactoring passes; phase 9B delivered on the review branch.",
+    "Phase 10A selected the earlier Gaussian editorial showcase because it supplied the reference styling for the shared harness.",
+    "Provisional subject identity: Spectral Diffusion Typography. Preserve original historical filename and calibration.",
+    "Further legacy projects remain uncommitted."
   ],
   "seams": {
     "load_bearing": [
-      "Preserve canonical ownership, explicit dependencies and subject-centric naming.",
-      "Historical footage and frame-state artifacts are evidence only, not executable dependencies.",
-      "Graph sampling and camera choreography remain independent; report migration comparison separately from source fidelity."
+      "Do not change numerical field, pigment or contamination behavior during migration.",
+      "No duplicated harness or clock in the static renderer; worker, render queue and canvas belong to the instance.",
+      "Historical HTML is provenance, not a renderer dependency."
     ],
     "provisional": [
-      "Internal text and graph primitive interfaces; seeded English token heuristics, installed font fallback.",
-      "Use Editorial Tension and existing parameter controls; encode paragraph breaks in text fields."
+      "Internal field primitive contracts, calibrated palette, and worker coalescing implementation.",
+      "Installed font fallback; local font import and one-click seed advance remain historical controls."
     ]
   },
   "done_predicates": [
-    "Preserve historical artifacts and provenance.",
-    "Register reusable primitives, Organic Release swatch, and full-subject specimen; generate catalog from manifests.",
-    "Assemble canonical showcase and exercise renderer comparison, graph laws and shared controls; verify shared RNG does not regress 9A.",
-    "Deliver through existing review branch; no direct main write."
+    "Preserve original Gaussian HTML and provenance; extract field, fitted mask and pigment resources.",
+    "Mount static specimen through shared runtime and assemble canonical showcase.",
+    "Compare spectrum, concentration and mask pixels; exercise latest-generation export, reset and disposal; report scope and limitations.",
+    "Deliver on existing review branch without writing main."
   ],
   "open_realizations": []
 }

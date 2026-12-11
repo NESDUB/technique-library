@@ -1,0 +1,29 @@
+{
+  "id": "primitive.typography.fitted-glyph-mask",
+  "name": "Fitted Glyph Mask",
+  "kind": "primitive",
+  "domain": "typography",
+  "tags": [
+    "typography",
+    "procedural"
+  ],
+  "path": "primitives/typography/fitted-glyph-mask/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/typography/fitted-glyph-mask/mask.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "rasterizeFittedGlyphMask(mc,QW,QH,p) uses native glyph metrics to fit tracked text into a normalized bounding rectangle",
+  "origin": {
+    "type": "legacy-reconciliation",
+    "source": "gaussian-editorial-studio.html",
+    "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+    "cases": [
+      "case-study.visual.spectral-diffusion-typography"
+    ]
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Phase 10A migration; see case record."
+}

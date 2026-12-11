@@ -1,0 +1,29 @@
+{
+  "id": "primitive.fields.separable-gaussian-blur",
+  "name": "Separable Gaussian Blur",
+  "kind": "primitive",
+  "domain": "fields",
+  "tags": [
+    "fields",
+    "procedural"
+  ],
+  "path": "primitives/fields/separable-gaussian-blur/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/fields/separable-gaussian-blur/blur.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "gaussianBlurFloat32(src,w,h,s) convolves a Float32 scalar field horizontally and vertically using a Gaussian kernel with radius ceil(3.7*s)",
+  "origin": {
+    "type": "legacy-reconciliation",
+    "source": "gaussian-editorial-studio.html",
+    "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+    "cases": [
+      "case-study.visual.spectral-diffusion-typography"
+    ]
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Phase 10A migration; see case record."
+}

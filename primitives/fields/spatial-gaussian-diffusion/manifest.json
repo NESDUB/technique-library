@@ -1,0 +1,31 @@
+{
+  "id": "primitive.fields.spatial-gaussian-diffusion",
+  "name": "Spatial Gaussian Diffusion",
+  "kind": "primitive",
+  "domain": "fields",
+  "tags": [
+    "fields",
+    "procedural"
+  ],
+  "path": "primitives/fields/spatial-gaussian-diffusion/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/fields/spatial-gaussian-diffusion/field.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "spatialGaussianDiffusion(mask,w,h,W,p) combines five Gaussian layers",
+  "origin": {
+    "type": "legacy-reconciliation",
+    "source": "gaussian-editorial-studio.html",
+    "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+    "cases": [
+      "case-study.visual.spectral-diffusion-typography"
+    ]
+  },
+  "dependencies": [
+    "primitive.fields.separable-gaussian-blur"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 10A migration; see case record."
+}

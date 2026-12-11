@@ -1,0 +1,19 @@
+{
+  "title": "Spectral Diffusion Typography",
+  "specimen": "specimen.typography.spectral-diffusion-typography",
+  "presentation": {
+    "resource": "composition.presentation.harness.editorial-tension",
+    "mode": "studio",
+    "options": {
+      "title": "Spectral Diffusion Typography",
+      "kicker": "03 / VISUAL CASE STUDY",
+      "footer": "1810 × 620 · SCALAR FIELD",
+      "artBackground": "#f9f9f9",
+      "fit": "contain",
+      "details": {
+        "title": "Rendering model",
+        "text": "Fitted glyph mask, spatial Gaussian basis, calibrated pigment spectrum and seeded paper contamination."
+      }
+    }
+  }
+}

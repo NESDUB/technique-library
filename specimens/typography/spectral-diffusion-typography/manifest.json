@@ -1,0 +1,38 @@
+{
+  "id": "specimen.typography.spectral-diffusion-typography",
+  "name": "Spectral Diffusion Typography",
+  "kind": "specimen",
+  "domain": "typography",
+  "tags": [
+    "typography",
+    "procedural"
+  ],
+  "path": "specimens/typography/spectral-diffusion-typography/README.md",
+  "entrypoints": [
+    {
+      "path": "specimens/typography/spectral-diffusion-typography/renderer.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "The complete static subject, with original calibrated parameters, numerical material and per-instance worker",
+  "origin": {
+    "type": "legacy-reconciliation",
+    "source": "gaussian-editorial-studio.html",
+    "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+    "cases": [
+      "case-study.visual.spectral-diffusion-typography"
+    ]
+  },
+  "dependencies": [
+    "primitive.fields.separable-gaussian-blur",
+    "primitive.fields.spatial-gaussian-diffusion",
+    "primitive.typography.fitted-glyph-mask",
+    "swatch.chromatic.pigment-spectrum"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 10A migration; see case record.",
+  "browser": {
+    "role": "specimen",
+    "symbol": "spectralDiffusionTypography"
+  }
+}

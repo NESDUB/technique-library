@@ -1,0 +1,19 @@
+{
+  "id": "case-study.visual.spectral-diffusion-typography",
+  "name": "Spectral Diffusion Typography",
+  "kind": "case-study",
+  "domain": "visual",
+  "tags": [],
+  "path": "case-studies/spectral-diffusion-typography/README.md",
+  "entrypoints": [],
+  "applicability": "Spectral Diffusion Typography",
+  "origin": {
+    "type": "legacy-reconciliation",
+    "source": "gaussian-editorial-studio.html",
+    "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "See case documentation."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "swatch.chromatic.pigment-spectrum",
+  "name": "Pigment Spectrum",
+  "kind": "swatch",
+  "domain": "chromatic",
+  "tags": [
+    "chromatic",
+    "procedural"
+  ],
+  "path": "swatches/chromatic/pigment-spectrum/README.md",
+  "entrypoints": [
+    {
+      "path": "swatches/chromatic/pigment-spectrum/palette.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "pigmentSpectrum owns the exact calibrated 13 concentration stops and RGB values",
+  "origin": {
+    "type": "legacy-reconciliation",
+    "source": "gaussian-editorial-studio.html",
+    "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+    "cases": [
+      "case-study.visual.spectral-diffusion-typography"
+    ]
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Phase 10A migration; see case record."
+}

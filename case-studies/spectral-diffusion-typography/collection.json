@@ -1,0 +1,19 @@
+{
+  "case": "case-study.visual.spectral-diffusion-typography",
+  "specimen": "specimen.typography.spectral-diffusion-typography",
+  "resources": [
+    {
+      "id": "primitive.fields.separable-gaussian-blur"
+    },
+    {
+      "id": "primitive.fields.spatial-gaussian-diffusion"
+    },
+    {
+      "id": "primitive.typography.fitted-glyph-mask"
+    },
+    {
+      "id": "swatch.chromatic.pigment-spectrum"
+    }
+  ],
+  "showcase": "showcase.json"
+}

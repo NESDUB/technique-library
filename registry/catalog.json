@@ -45,6 +45,25 @@
       "evidence": "Original clip metadata and SHA-256; byte-preserved experiment artifacts; see provenance and regression results."
     },
     {
+      "id": "case-study.visual.spectral-diffusion-typography",
+      "name": "Spectral Diffusion Typography",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [],
+      "path": "case-studies/spectral-diffusion-typography/README.md",
+      "entrypoints": [],
+      "applicability": "Spectral Diffusion Typography",
+      "origin": {
+        "type": "legacy-reconciliation",
+        "source": "gaussian-editorial-studio.html",
+        "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "See case documentation."
+    },
+    {
       "id": "composition.presentation.board.grid",
       "name": "Grid specimen board",
       "kind": "composition",
@@ -302,6 +321,66 @@
       "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
     },
     {
+      "id": "primitive.fields.separable-gaussian-blur",
+      "name": "Separable Gaussian Blur",
+      "kind": "primitive",
+      "domain": "fields",
+      "tags": [
+        "fields",
+        "procedural"
+      ],
+      "path": "primitives/fields/separable-gaussian-blur/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/fields/separable-gaussian-blur/blur.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "gaussianBlurFloat32(src,w,h,s) convolves a Float32 scalar field horizontally and vertically using a Gaussian kernel with radius ceil(3.7*s)",
+      "origin": {
+        "type": "legacy-reconciliation",
+        "source": "gaussian-editorial-studio.html",
+        "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+        "cases": [
+          "case-study.visual.spectral-diffusion-typography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 10A migration; see case record."
+    },
+    {
+      "id": "primitive.fields.spatial-gaussian-diffusion",
+      "name": "Spatial Gaussian Diffusion",
+      "kind": "primitive",
+      "domain": "fields",
+      "tags": [
+        "fields",
+        "procedural"
+      ],
+      "path": "primitives/fields/spatial-gaussian-diffusion/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/fields/spatial-gaussian-diffusion/field.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "spatialGaussianDiffusion(mask,w,h,W,p) combines five Gaussian layers",
+      "origin": {
+        "type": "legacy-reconciliation",
+        "source": "gaussian-editorial-studio.html",
+        "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+        "cases": [
+          "case-study.visual.spectral-diffusion-typography"
+        ]
+      },
+      "dependencies": [
+        "primitive.fields.separable-gaussian-blur"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 10A migration; see case record."
+    },
+    {
       "id": "primitive.geometry.power-lens",
       "name": "Power Lens",
       "kind": "primitive",
@@ -512,6 +591,35 @@
       ],
       "status": "implementation-present",
       "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
+    },
+    {
+      "id": "primitive.typography.fitted-glyph-mask",
+      "name": "Fitted Glyph Mask",
+      "kind": "primitive",
+      "domain": "typography",
+      "tags": [
+        "typography",
+        "procedural"
+      ],
+      "path": "primitives/typography/fitted-glyph-mask/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/typography/fitted-glyph-mask/mask.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "rasterizeFittedGlyphMask(mc,QW,QH,p) uses native glyph metrics to fit tracked text into a normalized bounding rectangle",
+      "origin": {
+        "type": "legacy-reconciliation",
+        "source": "gaussian-editorial-studio.html",
+        "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+        "cases": [
+          "case-study.visual.spectral-diffusion-typography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 10A migration; see case record."
     },
     {
       "id": "primitive.typography.seeded-character-resolution",
@@ -823,6 +931,73 @@
         "role": "specimen",
         "symbol": "kineticEditorialTypography"
       }
+    },
+    {
+      "id": "specimen.typography.spectral-diffusion-typography",
+      "name": "Spectral Diffusion Typography",
+      "kind": "specimen",
+      "domain": "typography",
+      "tags": [
+        "typography",
+        "procedural"
+      ],
+      "path": "specimens/typography/spectral-diffusion-typography/README.md",
+      "entrypoints": [
+        {
+          "path": "specimens/typography/spectral-diffusion-typography/renderer.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "The complete static subject, with original calibrated parameters, numerical material and per-instance worker",
+      "origin": {
+        "type": "legacy-reconciliation",
+        "source": "gaussian-editorial-studio.html",
+        "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+        "cases": [
+          "case-study.visual.spectral-diffusion-typography"
+        ]
+      },
+      "dependencies": [
+        "primitive.fields.separable-gaussian-blur",
+        "primitive.fields.spatial-gaussian-diffusion",
+        "primitive.typography.fitted-glyph-mask",
+        "swatch.chromatic.pigment-spectrum"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 10A migration; see case record.",
+      "browser": {
+        "role": "specimen",
+        "symbol": "spectralDiffusionTypography"
+      }
+    },
+    {
+      "id": "swatch.chromatic.pigment-spectrum",
+      "name": "Pigment Spectrum",
+      "kind": "swatch",
+      "domain": "chromatic",
+      "tags": [
+        "chromatic",
+        "procedural"
+      ],
+      "path": "swatches/chromatic/pigment-spectrum/README.md",
+      "entrypoints": [
+        {
+          "path": "swatches/chromatic/pigment-spectrum/palette.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "pigmentSpectrum owns the exact calibrated 13 concentration stops and RGB values",
+      "origin": {
+        "type": "legacy-reconciliation",
+        "source": "gaussian-editorial-studio.html",
+        "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
+        "cases": [
+          "case-study.visual.spectral-diffusion-typography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 10A migration; see case record."
     },
     {
       "id": "swatch.chromatic.warm-cool-spectral-sweep",

@@ -24,14 +24,23 @@
       "depends_on": [
         "CAP-2"
       ],
-      "state": "active"
+      "state": "settled"
     },
     {
       "id": "CAP-4",
       "pillar": "PIL-2",
-      "outcome": "Phase 10: selectively reconcile earlier projects with the established library standards.",
+      "outcome": "Phase 10A: reconcile the earlier Gaussian typography implementation with the canonical library architecture.",
       "depends_on": [
         "CAP-3"
+      ],
+      "state": "active"
+    },
+    {
+      "id": "CAP-5",
+      "pillar": "PIL-2",
+      "outcome": "Selectively reconcile the remaining earlier visual projects in individual passes, preserving behavior and extracting genuinely reusable knowledge.",
+      "depends_on": [
+        "CAP-4"
       ],
       "state": "uncommitted"
     }

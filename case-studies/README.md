@@ -14,3 +14,5 @@ The owner approved the following names for the two existing investigations:
 | Dynamic Textual Cartography | `dynamic-textual-cartography` | `dynamic-textual-cartography.html` | `ambient-camera-refined.html` |
 
 Historical labels Intelligence and Ambient Intelligence belong to provenance, not canonical case identity. Phase 9A: [Kinetic Editorial Typography](kinetic-editorial-typography/README.md) is populated, including six reusable extractions and the complete specimen. Phase 9B: [Dynamic Textual Cartography](dynamic-textual-cartography/README.md) is populated, including shared seeded randomness, text and graph primitives, calibrated Organic Release and the full subject specimen.
+
+Phase 10A: [Spectral Diffusion Typography](spectral-diffusion-typography/README.md) reconciles the earlier Gaussian editorial showcase with the canonical architecture.

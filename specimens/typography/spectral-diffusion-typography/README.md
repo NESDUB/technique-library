@@ -1,0 +1,3 @@
+# Spectral Diffusion Typography
+
+The complete static subject, with original calibrated parameters, numerical material and per-instance worker. Spectrum/concentration/mask outputs remain unchanged. No clock. The worker shares the extracted function source without duplicating the numerical operator. Pending requests coalesce; stale results are discarded; PNG export awaits the latest revision; disposal terminates the worker. Font selection uses installed fonts; the historical local font import and one-click seed advance are not migrated. Seed remains editable. Original snapshot retains old controls.

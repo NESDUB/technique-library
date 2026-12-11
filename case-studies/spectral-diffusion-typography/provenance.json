@@ -1,0 +1,12 @@
+{
+  "subject": "Spectral Diffusion Typography",
+  "historicalNames": [
+    "Gaussian Type diffusion"
+  ],
+  "historicalArtifacts": [
+    {
+      "path": "experiments/gaussian-editorial-studio.html",
+      "sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb"
+    }
+  ]
+}
