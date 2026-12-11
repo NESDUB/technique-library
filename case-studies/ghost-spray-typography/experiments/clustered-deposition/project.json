@@ -1,0 +1,31 @@
+{
+  "title": "Ghost Spray Typography \u2014 Clustered Deposition",
+  "local": [
+    {
+      "id": "local.ghost-clustered-deposition",
+      "path": "renderer.js",
+      "runtime": "Browser JavaScript",
+      "browser": {
+        "role": "specimen",
+        "symbol": "ghostClusterExperiment"
+      }
+    }
+  ],
+  "specimen": "local.ghost-clustered-deposition",
+  "presentation": {
+    "resource": "composition.presentation.harness.editorial-tension",
+    "mode": "studio",
+    "options": {
+      "title": "Ghost Spray Typography",
+      "subtitle": "Clustered deposition",
+      "kicker": "10B.1 / CLUSTER EXPERIMENT",
+      "footer": "1814 \u00d7 956 \u00b7 PARENT / CHILD ARRIVAL PROCESS",
+      "artBackground": "#f7f7f7",
+      "fit": "contain",
+      "details": {
+        "title": "Mechanism experiment",
+        "text": "Independent Poisson arrivals mixed with Poisson parent clusters. Each parent produces a fixed number of independently displaced particles; optical-depth footprints overlap. Share denotes effective attenuation at the calibration footprint, not particle count. Set cluster share to zero for the independent control. Expected transmission uses the cluster Laplace functional. No brightness-indexed grain curve. Provisional, not a confirmed physical process."
+      }
+    }
+  }
+}

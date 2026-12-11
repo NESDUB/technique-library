@@ -22,6 +22,29 @@
       "evidence": "Source metadata, historical artifacts and local renderer/graph regressions."
     },
     {
+      "id": "case-study.visual.ghost-spray-typography",
+      "name": "Ghost Spray Typography",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [
+        "typography",
+        "pigment",
+        "procedural reconstruction"
+      ],
+      "path": "case-studies/ghost-spray-typography/README.md",
+      "entrypoints": [],
+      "applicability": "Preserve the MFPRE investigation and accepted procedural reconstruction of diffuse, granular monochrome typography.",
+      "origin": {
+        "type": "reference-investigation",
+        "source": "ghost-calibration-harness.zip/reference.webp",
+        "source_sha256": "be635e1a82d575bd19842a1b2f03149b600876b0f81615c8e6b26bf2e7597714",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Historical renderer snapshots, empirical calibration and particle/cluster experiments; Phase 10B migration regression."
+    },
+    {
       "id": "case-study.visual.kinetic-editorial-typography",
       "name": "Kinetic Editorial Typography",
       "kind": "case-study",
@@ -321,6 +344,36 @@
       "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
     },
     {
+      "id": "primitive.fields.clustered-optical-deposition",
+      "name": "Clustered Optical Deposition",
+      "kind": "primitive",
+      "domain": "fields",
+      "tags": [
+        "fields",
+        "procedural"
+      ],
+      "path": "primitives/fields/clustered-optical-deposition/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/fields/clustered-optical-deposition/deposition.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "depositClusteredOpticalField(rateField,W,H,p,config) consumes a nonnegative Float32 scalar arrival-rate field with W*H entries, not a glyph or image reference",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/ghost-spray-typography/experiments/clustered-deposition/renderer.js",
+        "cases": [
+          "case-study.visual.ghost-spray-typography"
+        ]
+      },
+      "dependencies": [
+        "primitive.randomness.xorshift32"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements."
+    },
+    {
       "id": "primitive.fields.separable-gaussian-blur",
       "name": "Separable Gaussian Blur",
       "kind": "primitive",
@@ -336,18 +389,19 @@
           "runtime": "Browser JavaScript"
         }
       ],
-      "applicability": "gaussianBlurFloat32(src,w,h,s) convolves a Float32 scalar field horizontally and vertically using a Gaussian kernel with radius ceil(3.7*s)",
+      "applicability": "Separable Float32 Gaussian convolution with optional independent axis sigmas and finite-support multiplier; existing isotropic calls preserved.",
       "origin": {
         "type": "legacy-reconciliation",
         "source": "gaussian-editorial-studio.html",
         "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
         "cases": [
-          "case-study.visual.spectral-diffusion-typography"
+          "case-study.visual.spectral-diffusion-typography",
+          "case-study.visual.ghost-spray-typography"
         ]
       },
       "dependencies": [],
       "status": "implementation-present",
-      "evidence": "Phase 10A migration; see case record."
+      "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records."
     },
     {
       "id": "primitive.fields.spatial-gaussian-diffusion",
@@ -501,6 +555,34 @@
       "evidence": "Phase 9B: see the case investigation and migration regression."
     },
     {
+      "id": "primitive.randomness.xorshift32",
+      "name": "Xorshift32",
+      "kind": "primitive",
+      "domain": "randomness",
+      "tags": [
+        "randomness",
+        "procedural"
+      ],
+      "path": "primitives/randomness/xorshift32/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/randomness/xorshift32/stream.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Instance-owned uint32 xorshift stream",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/ghost-spray-typography/experiments/clustered-deposition/renderer.js",
+        "cases": [
+          "case-study.visual.ghost-spray-typography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements."
+    },
+    {
       "id": "primitive.temporal.analytic-motion-responses",
       "name": "Analytic Motion Responses",
       "kind": "primitive",
@@ -608,18 +690,19 @@
           "runtime": "Browser JavaScript"
         }
       ],
-      "applicability": "rasterizeFittedGlyphMask(mc,QW,QH,p) uses native glyph metrics to fit tracked text into a normalized bounding rectangle",
+      "applicability": "Native glyph mask fitting with separate per-character and whole-run metric strategies.",
       "origin": {
         "type": "legacy-reconciliation",
         "source": "gaussian-editorial-studio.html",
         "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
         "cases": [
-          "case-study.visual.spectral-diffusion-typography"
+          "case-study.visual.spectral-diffusion-typography",
+          "case-study.visual.ghost-spray-typography"
         ]
       },
       "dependencies": [],
       "status": "implementation-present",
-      "evidence": "Phase 10A migration; see case record."
+      "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records."
     },
     {
       "id": "primitive.typography.seeded-character-resolution",
@@ -891,6 +974,44 @@
       }
     },
     {
+      "id": "specimen.typography.ghost-spray-typography",
+      "name": "Ghost Spray Typography",
+      "kind": "specimen",
+      "domain": "typography",
+      "tags": [
+        "typography",
+        "procedural"
+      ],
+      "path": "specimens/typography/ghost-spray-typography/README.md",
+      "entrypoints": [
+        {
+          "path": "specimens/typography/ghost-spray-typography/renderer.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "The full accepted static subject",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/ghost-spray-typography/experiments/clustered-deposition/renderer.js",
+        "cases": [
+          "case-study.visual.ghost-spray-typography"
+        ]
+      },
+      "dependencies": [
+        "primitive.randomness.xorshift32",
+        "primitive.fields.separable-gaussian-blur",
+        "primitive.typography.fitted-glyph-mask",
+        "primitive.fields.clustered-optical-deposition",
+        "swatch.material.clustered-pigment-profile"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements.",
+      "browser": {
+        "role": "specimen",
+        "symbol": "ghostSprayTypography"
+      }
+    },
+    {
       "id": "specimen.typography.kinetic-editorial-typography",
       "name": "Kinetic Editorial Typography",
       "kind": "specimen",
@@ -1028,6 +1149,36 @@
       "dependencies": [],
       "status": "implementation-present",
       "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
+    },
+    {
+      "id": "swatch.material.clustered-pigment-profile",
+      "name": "Clustered Pigment Profile",
+      "kind": "swatch",
+      "domain": "material",
+      "tags": [
+        "material",
+        "procedural"
+      ],
+      "path": "swatches/material/clustered-pigment-profile/README.md",
+      "entrypoints": [
+        {
+          "path": "swatches/material/clustered-pigment-profile/profile.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "clusteredPigmentProfile owns two anisotropic arrival populations [sigma in output pixels, vertical/horizontal aspect, attenuation gain], the calibrated footprint depth and spread, and the accepted cluster defaults (4 children, 10% attenuation share, 65% one-pixel displacement)",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/ghost-spray-typography/experiments/clustered-deposition/renderer.js",
+        "cases": [
+          "case-study.visual.ghost-spray-typography"
+        ]
+      },
+      "dependencies": [
+        "primitive.fields.clustered-optical-deposition"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements."
     },
     {
       "id": "swatch.motion.organic-release",

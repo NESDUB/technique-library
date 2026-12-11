@@ -1,2 +1,11 @@
 /* Rasterize native glyph metrics into a fitted, tracked alpha mask. */
 function rasterizeFittedGlyphMask(mc,QW,QH,p){mc.setTransform(1,0,0,1,0,0);mc.clearRect(0,0,QW,QH);const t=p.word||' ',family=p.font,weight=p.weight;mc.font=`${weight} 160px ${JSON.stringify(family)}, Arial, sans-serif`;if(family==='sans-serif')mc.font=`${weight} 160px sans-serif`;mc.textBaseline='alphabetic';let pos=0,arr=[],left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;for(const c of Array.from(t)){let m=mc.measureText(c);arr.push([c,pos]);left=Math.min(left,pos-m.actualBoundingBoxLeft);right=Math.max(right,pos+m.actualBoundingBoxRight);top=Math.min(top,-m.actualBoundingBoxAscent);bottom=Math.max(bottom,m.actualBoundingBoxDescent);pos+=m.width+p.tracking*160}let sx=p.width*QW/Math.max(1,right-left),sy=p.height*QH/Math.max(1,bottom-top);mc.setTransform(sx,0,0,sy,(p.x-p.width/2)*QW-left*sx,(p.y-p.height/2)*QH-top*sy);mc.fillStyle='#fff';for(const [c,x] of arr)mc.fillText(c,x,0);mc.setTransform(1,0,0,1,0,0);let rgba=mc.getImageData(0,0,QW,QH).data,alpha=new Float32Array(QW*QH);for(let i=0;i<alpha.length;i++)alpha[i]=rgba[4*i+3]/255;return alpha}
+
+/* Whole-run metrics and independent axis fit; preserves stroke correction. */
+function drawAspectFittedTextMask(m,W,H,p,family){m.setTransform(1,0,0,1,0,0);m.clearRect(0,0,W,H);const text=p.text;if(!text.trim())return;
+ const base=240;m.font=`${p.weight} ${base}px ${family}`;m.textBaseline='alphabetic';m.textAlign='left';if('letterSpacing' in m)m.letterSpacing=`${base*p.tracking/100}px`;
+ const t=m.measureText(text),left=-t.actualBoundingBoxLeft,right=t.actualBoundingBoxRight,top=-t.actualBoundingBoxAscent,bottom=t.actualBoundingBoxDescent;const gw=Math.max(1,right-left),gh=Math.max(1,bottom-top);
+ // Width and height independently fitted; each word still comes from real font glyphs.
+ const sx=W*p.width/100/gw,sy=H*p.height/100/gh;m.setTransform(sx,0,0,sy,W*p.cx/100-(left+right)*sx/2,H*p.cy/100-(top+bottom)*sy/2);m.fillStyle='#fff';m.strokeStyle='#fff';m.lineJoin='round';m.fillText(text,0,0);
+ if(p.stroke>0){m.lineWidth=2*p.stroke/Math.sqrt(sx*sy);m.strokeText(text,0,0);}else if(p.stroke<0){m.globalCompositeOperation='destination-out';m.lineWidth=-2*p.stroke/Math.sqrt(sx*sy);m.strokeText(text,0,0);m.globalCompositeOperation='source-over';}m.setTransform(1,0,0,1,0,0);
+}

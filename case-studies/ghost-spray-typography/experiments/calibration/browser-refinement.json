@@ -1,0 +1,409 @@
+{
+  "initial_loss": 0.01106010377407074,
+  "final_loss": 0.010643275454640388,
+  "initial_params": {
+    "width": 82.65,
+    "height": 61.27,
+    "cx": 49.65,
+    "cy": 55.21,
+    "tracking": -5.65,
+    "core": 17.79,
+    "near": 30.44,
+    "far": 126.09,
+    "coreGain": 149.38,
+    "nearGain": 78.45,
+    "farGain": 14.34,
+    "stroke": 0.13,
+    "grain": 100,
+    "dust": 2300,
+    "paper": 247,
+    "rough": 100,
+    "coreAspect": 125.67,
+    "nearAspect": 107.84,
+    "farAspect": 153.74
+  },
+  "final_params": {
+    "width": 82.65,
+    "height": 60.62,
+    "cx": 49.65,
+    "cy": 55.41,
+    "tracking": -5.65,
+    "core": 17.79,
+    "near": 25.44,
+    "far": 105.09,
+    "coreGain": 158.38,
+    "nearGain": 78.45,
+    "farGain": 14.34,
+    "stroke": 0.13,
+    "grain": 100,
+    "dust": 2300,
+    "paper": 247,
+    "rough": 100,
+    "coreAspect": 118.17,
+    "nearAspect": 137.84,
+    "farAspect": 198.74
+  },
+  "evaluations": 61,
+  "history": [
+    {
+      "parameter": "width",
+      "value": 81.95,
+      "loss": 0.012041048146784306,
+      "accepted": false
+    },
+    {
+      "parameter": "width",
+      "value": 83.35,
+      "loss": 0.011531210504472256,
+      "accepted": false
+    },
+    {
+      "parameter": "height",
+      "value": 59.97,
+      "loss": 0.011199004016816616,
+      "accepted": false
+    },
+    {
+      "parameter": "height",
+      "value": 62.57,
+      "loss": 0.011719703674316406,
+      "accepted": false
+    },
+    {
+      "parameter": "cx",
+      "value": 49.4,
+      "loss": 0.012003382667899132,
+      "accepted": false
+    },
+    {
+      "parameter": "cx",
+      "value": 49.9,
+      "loss": 0.012089967727661133,
+      "accepted": false
+    },
+    {
+      "parameter": "cy",
+      "value": 54.81,
+      "loss": 0.012209586799144745,
+      "accepted": false
+    },
+    {
+      "parameter": "cy",
+      "value": 55.61,
+      "loss": 0.011049740016460419,
+      "accepted": true
+    },
+    {
+      "parameter": "tracking",
+      "value": -6.55,
+      "loss": 0.011361753568053246,
+      "accepted": false
+    },
+    {
+      "parameter": "tracking",
+      "value": -4.75,
+      "loss": 0.01154581643640995,
+      "accepted": false
+    },
+    {
+      "parameter": "core",
+      "value": 14.29,
+      "loss": 0.011731074191629887,
+      "accepted": false
+    },
+    {
+      "parameter": "core",
+      "value": 21.29,
+      "loss": 0.011755195446312428,
+      "accepted": false
+    },
+    {
+      "parameter": "near",
+      "value": 25.44,
+      "loss": 0.011038169264793396,
+      "accepted": true
+    },
+    {
+      "parameter": "near",
+      "value": 35.44,
+      "loss": 0.011217008344829082,
+      "accepted": false
+    },
+    {
+      "parameter": "far",
+      "value": 112.09,
+      "loss": 0.011021867394447327,
+      "accepted": true
+    },
+    {
+      "parameter": "far",
+      "value": 140.09,
+      "loss": 0.011056331917643547,
+      "accepted": false
+    },
+    {
+      "parameter": "coreGain",
+      "value": 140.38,
+      "loss": 0.011236004531383514,
+      "accepted": false
+    },
+    {
+      "parameter": "coreGain",
+      "value": 158.38,
+      "loss": 0.010990181937813759,
+      "accepted": true
+    },
+    {
+      "parameter": "nearGain",
+      "value": 66.45,
+      "loss": 0.011037440039217472,
+      "accepted": false
+    },
+    {
+      "parameter": "nearGain",
+      "value": 90.45,
+      "loss": 0.01104515977203846,
+      "accepted": false
+    },
+    {
+      "parameter": "farGain",
+      "value": 9.34,
+      "loss": 0.011045905761420727,
+      "accepted": false
+    },
+    {
+      "parameter": "farGain",
+      "value": 19.34,
+      "loss": 0.011015482246875763,
+      "accepted": false
+    },
+    {
+      "parameter": "coreAspect",
+      "value": 110.67,
+      "loss": 0.011106693185865879,
+      "accepted": false
+    },
+    {
+      "parameter": "coreAspect",
+      "value": 140.67,
+      "loss": 0.011067880317568779,
+      "accepted": false
+    },
+    {
+      "parameter": "nearAspect",
+      "value": 87.84,
+      "loss": 0.01107735838741064,
+      "accepted": false
+    },
+    {
+      "parameter": "nearAspect",
+      "value": 127.84,
+      "loss": 0.010971250012516975,
+      "accepted": true
+    },
+    {
+      "parameter": "farAspect",
+      "value": 123.74,
+      "loss": 0.01099351979792118,
+      "accepted": false
+    },
+    {
+      "parameter": "farAspect",
+      "value": 183.74,
+      "loss": 0.010965023189783096,
+      "accepted": true
+    },
+    {
+      "parameter": "stroke",
+      "value": -1.87,
+      "loss": 0.011451153084635735,
+      "accepted": false
+    },
+    {
+      "parameter": "stroke",
+      "value": 2.13,
+      "loss": 0.011620660312473774,
+      "accepted": false
+    },
+    {
+      "parameter": "width",
+      "value": 82.3,
+      "loss": 0.01131506823003292,
+      "accepted": false
+    },
+    {
+      "parameter": "width",
+      "value": 83.0,
+      "loss": 0.011001694947481155,
+      "accepted": false
+    },
+    {
+      "parameter": "height",
+      "value": 60.62,
+      "loss": 0.010816401802003384,
+      "accepted": true
+    },
+    {
+      "parameter": "height",
+      "value": 61.92,
+      "loss": 0.011311118490993977,
+      "accepted": false
+    },
+    {
+      "parameter": "cx",
+      "value": 49.52,
+      "loss": 0.011096270754933357,
+      "accepted": false
+    },
+    {
+      "parameter": "cx",
+      "value": 49.77,
+      "loss": 0.011065457947552204,
+      "accepted": false
+    },
+    {
+      "parameter": "cy",
+      "value": 55.41,
+      "loss": 0.01069591287523508,
+      "accepted": true
+    },
+    {
+      "parameter": "cy",
+      "value": 55.81,
+      "loss": 0.011234528385102749,
+      "accepted": false
+    },
+    {
+      "parameter": "tracking",
+      "value": -6.1,
+      "loss": 0.010727070271968842,
+      "accepted": false
+    },
+    {
+      "parameter": "tracking",
+      "value": -5.2,
+      "loss": 0.010877077467739582,
+      "accepted": false
+    },
+    {
+      "parameter": "core",
+      "value": 16.04,
+      "loss": 0.010847738943994045,
+      "accepted": false
+    },
+    {
+      "parameter": "core",
+      "value": 19.54,
+      "loss": 0.010851500555872917,
+      "accepted": false
+    },
+    {
+      "parameter": "near",
+      "value": 22.94,
+      "loss": 0.010703952983021736,
+      "accepted": false
+    },
+    {
+      "parameter": "near",
+      "value": 27.94,
+      "loss": 0.010732864961028099,
+      "accepted": false
+    },
+    {
+      "parameter": "far",
+      "value": 105.09,
+      "loss": 0.010693062096834183,
+      "accepted": true
+    },
+    {
+      "parameter": "far",
+      "value": 119.09,
+      "loss": 0.010698992758989334,
+      "accepted": false
+    },
+    {
+      "parameter": "coreGain",
+      "value": 153.88,
+      "loss": 0.010713692754507065,
+      "accepted": false
+    },
+    {
+      "parameter": "coreGain",
+      "value": 162.88,
+      "loss": 0.010711983777582645,
+      "accepted": false
+    },
+    {
+      "parameter": "nearGain",
+      "value": 72.45,
+      "loss": 0.010709179565310478,
+      "accepted": false
+    },
+    {
+      "parameter": "nearGain",
+      "value": 84.45,
+      "loss": 0.010707718320190907,
+      "accepted": false
+    },
+    {
+      "parameter": "farGain",
+      "value": 11.84,
+      "loss": 0.010700765065848827,
+      "accepted": false
+    },
+    {
+      "parameter": "farGain",
+      "value": 16.84,
+      "loss": 0.010704085230827332,
+      "accepted": false
+    },
+    {
+      "parameter": "coreAspect",
+      "value": 118.17,
+      "loss": 0.01066439226269722,
+      "accepted": true
+    },
+    {
+      "parameter": "coreAspect",
+      "value": 133.17,
+      "loss": 0.010748150758445263,
+      "accepted": false
+    },
+    {
+      "parameter": "nearAspect",
+      "value": 117.84,
+      "loss": 0.010715607553720474,
+      "accepted": false
+    },
+    {
+      "parameter": "nearAspect",
+      "value": 137.84,
+      "loss": 0.010645424947142601,
+      "accepted": true
+    },
+    {
+      "parameter": "farAspect",
+      "value": 168.74,
+      "loss": 0.010649627074599266,
+      "accepted": false
+    },
+    {
+      "parameter": "farAspect",
+      "value": 198.74,
+      "loss": 0.010643275454640388,
+      "accepted": true
+    },
+    {
+      "parameter": "stroke",
+      "value": -0.87,
+      "loss": 0.010884440504014492,
+      "accepted": false
+    },
+    {
+      "parameter": "stroke",
+      "value": 1.13,
+      "loss": 0.010717271827161312,
+      "accepted": false
+    }
+  ]
+}

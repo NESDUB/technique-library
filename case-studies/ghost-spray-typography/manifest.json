@@ -1,0 +1,23 @@
+{
+  "id": "case-study.visual.ghost-spray-typography",
+  "name": "Ghost Spray Typography",
+  "kind": "case-study",
+  "domain": "visual",
+  "tags": [
+    "typography",
+    "pigment",
+    "procedural reconstruction"
+  ],
+  "path": "case-studies/ghost-spray-typography/README.md",
+  "entrypoints": [],
+  "applicability": "Preserve the MFPRE investigation and accepted procedural reconstruction of diffuse, granular monochrome typography.",
+  "origin": {
+    "type": "reference-investigation",
+    "source": "ghost-calibration-harness.zip/reference.webp",
+    "source_sha256": "be635e1a82d575bd19842a1b2f03149b600876b0f81615c8e6b26bf2e7597714",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Historical renderer snapshots, empirical calibration and particle/cluster experiments; Phase 10B migration regression."
+}

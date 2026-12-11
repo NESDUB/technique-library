@@ -1,0 +1,666 @@
+{
+  "reference_sha256": "be635e1a82d575bd19842a1b2f03149b600876b0f81615c8e6b26bf2e7597714",
+  "prior_dispersion": {
+    "params": [
+      11.1361273304992,
+      0.8973469984994527,
+      2.638846342322561,
+      22.93542251731794,
+      1.8836657887952664,
+      1.3891324760429518
+    ],
+    "left_rmse": 0.07847036421298981,
+    "right_rmse": 0.07649465650320053,
+    "evaluations": 24,
+    "converged": true
+  },
+  "particle_footprint": [
+    0.08250224168235211,
+    0.35715993348803093
+  ],
+  "fit_protocol": {
+    "geometry": "Fixed prior native-font geometry, previously fitted globally",
+    "training_region": "Left 62%",
+    "evaluation_region": "Right 38%; spatial transfer diagnostic, not independent holdout",
+    "screen_seed": 17,
+    "verification_seeds": [
+      42,
+      8151,
+      2654677362
+    ],
+    "texture_metric": "Conditional residual standard-deviation RMSE and horizontal adjacent residual correlation RMSE, six brightness bins from 20% to 80%"
+  },
+  "analytic_screen": [
+    {
+      "k": 2,
+      "r": 0.11823496206863854,
+      "shares": [
+        6.610943454882177e-05,
+        6.610943454882177e-05
+      ],
+      "distinct": false,
+      "loss": 1.0271823355661416
+    },
+    {
+      "k": 2,
+      "r": 2.980959639908274e-10,
+      "shares": [
+        3.3047517564427915e-19,
+        0.0436449636157441
+      ],
+      "distinct": true,
+      "loss": 1.0214509376462029
+    },
+    {
+      "k": 4,
+      "r": 0.086457098806418,
+      "shares": [
+        1.8538622469244637e-05,
+        1.8538622469244637e-05
+      ],
+      "distinct": false,
+      "loss": 1.0271823341090023
+    },
+    {
+      "k": 4,
+      "r": 2.0921542862375586e-15,
+      "shares": [
+        1.4713797740593409e-22,
+        0.015766378566284173
+      ],
+      "distinct": true,
+      "loss": 1.0215222150580372
+    },
+    {
+      "k": 8,
+      "r": 0.086665968087406,
+      "shares": [
+        8.890153582284648e-06,
+        8.890153582284648e-06
+      ],
+      "distinct": false,
+      "loss": 1.0271823341810715
+    },
+    {
+      "k": 8,
+      "r": 1.8728969504423024e-11,
+      "shares": [
+        6.9300592107402124e-18,
+        0.007864726506563013
+      ],
+      "distinct": true,
+      "loss": 1.021684398822518
+    }
+  ],
+  "simulation_screen": [
+    {
+      "k": 2,
+      "r": 0,
+      "shares": [
+        0.05,
+        0.05
+      ],
+      "left": {
+        "sd_rmse": 3.6718895392622337,
+        "correlation_rmse": 0.03588965426805889,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 7.05418393574551,
+        "correlation_rmse": 0.023977363477096583,
+        "bins": 6
+      },
+      "score": 0.192075162706803
+    },
+    {
+      "k": 2,
+      "r": 0,
+      "shares": [
+        0.1,
+        0.1
+      ],
+      "left": {
+        "sd_rmse": 4.431324883272804,
+        "correlation_rmse": 0.03310262701224365,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 6.614890820270799,
+        "correlation_rmse": 0.02060915947733159,
+        "bins": 6
+      },
+      "score": 0.24506790954942612
+    },
+    {
+      "k": 2,
+      "r": 0,
+      "shares": [
+        0.2,
+        0.2
+      ],
+      "left": {
+        "sd_rmse": 4.84428316959179,
+        "correlation_rmse": 0.036365003552180204,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 5.589327681857969,
+        "correlation_rmse": 0.031075460845956016,
+        "bins": 6
+      },
+      "score": 0.29344472686523965
+    },
+    {
+      "k": 4,
+      "r": 0,
+      "shares": [
+        0.05,
+        0.05
+      ],
+      "left": {
+        "sd_rmse": 4.315943366235387,
+        "correlation_rmse": 0.03404704299540119,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 6.312086737123067,
+        "correlation_rmse": 0.02001832158174045,
+        "bins": 6
+      },
+      "score": 0.23779372192687676
+    },
+    {
+      "k": 4,
+      "r": 0,
+      "shares": [
+        0.1,
+        0.1
+      ],
+      "left": {
+        "sd_rmse": 4.630496805525706,
+        "correlation_rmse": 0.03834367133459038,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 5.289640073206881,
+        "correlation_rmse": 0.0417593076967915,
+        "bins": 6
+      },
+      "score": 0.2797588791671749
+    },
+    {
+      "k": 4,
+      "r": 0,
+      "shares": [
+        0.2,
+        0.2
+      ],
+      "left": {
+        "sd_rmse": 7.061321480949812,
+        "correlation_rmse": 0.028546191700918537,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 5.008412523208453,
+        "correlation_rmse": 0.03162002592652339,
+        "bins": 6
+      },
+      "score": 0.5348397243788142
+    },
+    {
+      "k": 4,
+      "r": 0.25,
+      "shares": [
+        0.05,
+        0.05
+      ],
+      "left": {
+        "sd_rmse": 4.087160427292119,
+        "correlation_rmse": 0.037595769113016986,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 6.673792398412242,
+        "correlation_rmse": 0.03914233440322183,
+        "bins": 6
+      },
+      "score": 0.22986844159308392
+    },
+    {
+      "k": 4,
+      "r": 0.25,
+      "shares": [
+        0.1,
+        0.1
+      ],
+      "left": {
+        "sd_rmse": 4.145482825380881,
+        "correlation_rmse": 0.026229178454097987,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 5.923679472508473,
+        "correlation_rmse": 0.031417508659699785,
+        "bins": 6
+      },
+      "score": 0.2024267142164749
+    },
+    {
+      "k": 4,
+      "r": 0.25,
+      "shares": [
+        0.2,
+        0.2
+      ],
+      "left": {
+        "sd_rmse": 5.040351010749896,
+        "correlation_rmse": 0.02825787570257608,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 5.103055077211127,
+        "correlation_rmse": 0.014334712044719738,
+        "bins": 6
+      },
+      "score": 0.28954060708110785
+    },
+    {
+      "k": 4,
+      "r": 0.65,
+      "shares": [
+        0.05,
+        0.05
+      ],
+      "left": {
+        "sd_rmse": 3.676029983429707,
+        "correlation_rmse": 0.03855480602710312,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 7.047179600801125,
+        "correlation_rmse": 0.025491912403976896,
+        "bins": 6
+      },
+      "score": 0.2011974340701887
+    },
+    {
+      "k": 4,
+      "r": 0.65,
+      "shares": [
+        0.1,
+        0.1
+      ],
+      "left": {
+        "sd_rmse": 3.9255079303498777,
+        "correlation_rmse": 0.024235924555744033,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 6.821424660694364,
+        "correlation_rmse": 0.016686227863537514,
+        "bins": 6
+      },
+      "score": 0.18020190462669633
+    },
+    {
+      "k": 4,
+      "r": 0.65,
+      "shares": [
+        0.2,
+        0.2
+      ],
+      "left": {
+        "sd_rmse": 4.17930383118191,
+        "correlation_rmse": 0.04672833690913408,
+        "bins": 6
+      },
+      "right": {
+        "sd_rmse": 6.253918081029672,
+        "correlation_rmse": 0.04710855062680199,
+        "bins": 6
+      },
+      "score": 0.27171191492414204
+    }
+  ],
+  "verification": [
+    {
+      "name": "Independent",
+      "k": 1,
+      "r": 0,
+      "shares": [
+        0,
+        0
+      ],
+      "runs": [
+        {
+          "seed": 42,
+          "left": {
+            "sd_rmse": 4.277316730221532,
+            "correlation_rmse": 0.049351679003350524,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 7.5549422817946175,
+            "correlation_rmse": 0.06024730133220229,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07582993805408478,
+            "left": 0.07666260749101639,
+            "right": 0.07445761561393738
+          },
+          "count": 14130260
+        },
+        {
+          "seed": 8151,
+          "left": {
+            "sd_rmse": 4.0436991134956815,
+            "correlation_rmse": 0.03794999978743469,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 7.50356085704192,
+            "correlation_rmse": 0.027273664304435542,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07602061331272125,
+            "left": 0.0768008902668953,
+            "right": 0.07473587244749069
+          },
+          "count": 14139259
+        },
+        {
+          "seed": 2654677362,
+          "left": {
+            "sd_rmse": 4.097931472786509,
+            "correlation_rmse": 0.06153742008161443,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 7.311273727115475,
+            "correlation_rmse": 0.039212683916169985,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07594966888427734,
+            "left": 0.07677501440048218,
+            "right": 0.07458962500095367
+          },
+          "count": 14132878
+        }
+      ],
+      "left": {
+        "sd_rmse": 4.139649105501241,
+        "correlation_rmse": 0.04961303295746655
+      },
+      "right": {
+        "sd_rmse": 7.456592288650671,
+        "correlation_rmse": 0.04224454985093593
+      },
+      "image_rmse": 0.07593340675036113
+    },
+    {
+      "name": "Compact packets (5%)",
+      "k": 2,
+      "r": 0,
+      "shares": [
+        0.05,
+        0.05
+      ],
+      "runs": [
+        {
+          "seed": 42,
+          "left": {
+            "sd_rmse": 3.77380234131183,
+            "correlation_rmse": 0.06014254037974952,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 6.942394642560928,
+            "correlation_rmse": 0.050286817122209095,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.0759897232055664,
+            "left": 0.07677783817052841,
+            "right": 0.07469187676906586
+          },
+          "count": 14161211
+        },
+        {
+          "seed": 8151,
+          "left": {
+            "sd_rmse": 4.130611535335344,
+            "correlation_rmse": 0.04570790834774577,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 7.012804596265789,
+            "correlation_rmse": 0.02686122622483412,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.0759165957570076,
+            "left": 0.07666908204555511,
+            "right": 0.0746782049536705
+          },
+          "count": 14165109
+        },
+        {
+          "seed": 2654677362,
+          "left": {
+            "sd_rmse": 4.158122009327321,
+            "correlation_rmse": 0.050849797031554164,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 7.0894297076252055,
+            "correlation_rmse": 0.037157415352676526,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07608073204755783,
+            "left": 0.07677581906318665,
+            "right": 0.07493797689676285
+          },
+          "count": 14158334
+        }
+      ],
+      "left": {
+        "sd_rmse": 4.020845295324832,
+        "correlation_rmse": 0.05223341525301648
+      },
+      "right": {
+        "sd_rmse": 7.014876315483974,
+        "correlation_rmse": 0.03810181956657325
+      },
+      "image_rmse": 0.07599568367004395
+    },
+    {
+      "name": "Displaced clusters (10%)",
+      "k": 4,
+      "r": 0.65,
+      "shares": [
+        0.1,
+        0.1
+      ],
+      "runs": [
+        {
+          "seed": 42,
+          "left": {
+            "sd_rmse": 4.264139798487614,
+            "correlation_rmse": 0.030528755775403805,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 6.84170048695634,
+            "correlation_rmse": 0.03276655055591564,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07619897276163101,
+            "left": 0.07697687298059464,
+            "right": 0.0749182403087616
+          },
+          "count": 14173123
+        },
+        {
+          "seed": 8151,
+          "left": {
+            "sd_rmse": 3.826073251645328,
+            "correlation_rmse": 0.027689720949038314,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 6.690863002434419,
+            "correlation_rmse": 0.030927047705383702,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07599929720163345,
+            "left": 0.07670192420482635,
+            "right": 0.07484398037195206
+          },
+          "count": 14176779
+        },
+        {
+          "seed": 2654677362,
+          "left": {
+            "sd_rmse": 4.395164208143058,
+            "correlation_rmse": 0.0324094526663971,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 6.675614163212811,
+            "correlation_rmse": 0.022049078288211114,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07609827816486359,
+            "left": 0.07679181545972824,
+            "right": 0.07495810836553574
+          },
+          "count": 14170811
+        }
+      ],
+      "left": {
+        "sd_rmse": 4.161792419425333,
+        "correlation_rmse": 0.030209309796946405
+      },
+      "right": {
+        "sd_rmse": 6.736059217534524,
+        "correlation_rmse": 0.028580892183170153
+      },
+      "image_rmse": 0.07609884937604268
+    },
+    {
+      "name": "Stronger clusters (25%)",
+      "k": 4,
+      "r": 0.25,
+      "shares": [
+        0.25,
+        0.25
+      ],
+      "runs": [
+        {
+          "seed": 42,
+          "left": {
+            "sd_rmse": 5.952775883569406,
+            "correlation_rmse": 0.03174577903826667,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 4.709896562147202,
+            "correlation_rmse": 0.04174856220721484,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07657456398010254,
+            "left": 0.07732749730348587,
+            "right": 0.0753355398774147
+          },
+          "count": 14368849
+        },
+        {
+          "seed": 8151,
+          "left": {
+            "sd_rmse": 6.022785625131053,
+            "correlation_rmse": 0.030336364064719862,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 4.704756786797403,
+            "correlation_rmse": 0.02773441175959917,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07666096836328506,
+            "left": 0.0774216577410698,
+            "right": 0.07540903985500336
+          },
+          "count": 14372619
+        },
+        {
+          "seed": 2654677362,
+          "left": {
+            "sd_rmse": 5.627077395630132,
+            "correlation_rmse": 0.03610406215132506,
+            "bins": 6
+          },
+          "right": {
+            "sd_rmse": 4.74716504176142,
+            "correlation_rmse": 0.06261299142689544,
+            "bins": 6
+          },
+          "rmse": {
+            "all": 0.07659608125686646,
+            "left": 0.07722020149230957,
+            "right": 0.07557135820388794
+          },
+          "count": 14360774
+        }
+      ],
+      "left": {
+        "sd_rmse": 5.86754630144353,
+        "correlation_rmse": 0.03272873508477053
+      },
+      "right": {
+        "sd_rmse": 4.720606130235342,
+        "correlation_rmse": 0.044031988464569814
+      },
+      "image_rmse": 0.07661053786675136
+    }
+  ],
+  "browser_checks": {
+    "Zero share reproduces previous independent model": true,
+    "Clustering changes deposited pixels": true,
+    "Reset reproduces clustered output": true,
+    "Analytic expected mean agrees within 0.2 gray levels": true,
+    "Arbitrary replacement text": true,
+    "No network requests": true,
+    "No JS errors": true
+  },
+  "browser_mean_difference_gray_levels": 0.018291023328544043,
+  "browser_image_rmse": {
+    "all": 0.07628053426742554,
+    "left": 0.07700414955615997,
+    "right": 0.07509029656648636
+  },
+  "historical_texture_error": {
+    "sd_rmse": 2.903820658485156,
+    "correlation_rmse": 0.048607227514576225,
+    "bins": 6
+  },
+  "limitations": [
+    "Finite discrete lattice; four cardinal one-pixel displacement directions and zero displacement",
+    "Fixed child multiplicity, not arbitrary continuous droplet transport",
+    "Attenuation share normalized at the calibration footprint; approximate spatial mean preservation away from boundaries",
+    "Child clipping at image edges creates a boundary discrepancy with the infinite-lattice expectation kernel",
+    "No substrate flecks for the main diagnostic; bright substrate texture remains unresolved",
+    "Conditional high-pass statistics include filtering and residual structure",
+    "Previously fitted geometry and dispersion limit independence of the region comparison",
+    "Browser half-resolution arrival field interpolation differs from full-resolution numerical experiments",
+    "Analytic source mechanism identification remains inconclusive"
+  ]
+}

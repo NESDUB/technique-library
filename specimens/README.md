@@ -7,3 +7,5 @@ Use the implemented [specimen lifecycle contract](../schemas/specimen.md) where 
 Follow the [subject-centric naming standard](../schemas/naming.md). A full-subject specimen describes the visual being reconstructed; partial specimens describe their own scope rather than inheriting an entire case's identity.
 
 [Spectral Diffusion Typography](typography/spectral-diffusion-typography/README.md) is a static, worker-backed specimen migrated in Phase 10A.
+
+[Ghost Spray Typography](typography/ghost-spray-typography/README.md) is the static clustered-deposition specimen migrated in Phase 10B.

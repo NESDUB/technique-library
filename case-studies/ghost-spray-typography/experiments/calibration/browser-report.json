@@ -1,0 +1,23 @@
+{
+  "before": {
+    "loss": 0.06721378862857819,
+    "rmse": 0.23356212675571442,
+    "ssim": 0.5637767449998875
+  },
+  "after": {
+    "loss": 0.009033472277224064,
+    "rmse": 0.08152908831834793,
+    "ssim": 0.7184058670050686
+  },
+  "tests": {
+    "family": "Roboto",
+    "weight": "500",
+    "reset": true,
+    "text_changes": true,
+    "font_changes": true,
+    "parameter_changes": true,
+    "export": true,
+    "showcase": true,
+    "errors": []
+  }
+}

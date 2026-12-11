@@ -1,0 +1,30 @@
+{
+  "id": "swatch.material.clustered-pigment-profile",
+  "name": "Clustered Pigment Profile",
+  "kind": "swatch",
+  "domain": "material",
+  "tags": [
+    "material",
+    "procedural"
+  ],
+  "path": "swatches/material/clustered-pigment-profile/README.md",
+  "entrypoints": [
+    {
+      "path": "swatches/material/clustered-pigment-profile/profile.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "clusteredPigmentProfile owns two anisotropic arrival populations [sigma in output pixels, vertical/horizontal aspect, attenuation gain], the calibrated footprint depth and spread, and the accepted cluster defaults (4 children, 10% attenuation share, 65% one-pixel displacement)",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/ghost-spray-typography/experiments/clustered-deposition/renderer.js",
+    "cases": [
+      "case-study.visual.ghost-spray-typography"
+    ]
+  },
+  "dependencies": [
+    "primitive.fields.clustered-optical-deposition"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements."
+}

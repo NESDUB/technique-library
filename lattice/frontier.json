@@ -1,28 +1,29 @@
 {
   "schema_version": "1.0",
-  "capability_id": "CAP-4",
-  "grounded_in_commit": "c57ed932b00e7afc04d7ae1f67634d77facc1668",
+  "capability_id": "CAP-5",
+  "grounded_in_commit": "5b2c21d93e63f66a65ce60677ec38005a612eec0",
   "architecture_notes": [
-    "Owner authorized subsequent refactoring passes; phase 9B delivered on the review branch.",
-    "Phase 10A selected the earlier Gaussian editorial showcase because it supplied the reference styling for the shared harness.",
-    "Provisional subject identity: Spectral Diffusion Typography. Preserve original historical filename and calibration.",
-    "Further legacy projects remain uncommitted."
+    "Owner authorized Phase 10B after accepting the clustered-deposition reconstruction and explicitly stopping further speculative research.",
+    "Ghost Spray Typography is the canonical subject identity; prior experiments remain evidence.",
+    "Phase 10A delivered; current frontier covers Ghost Spray only. Further legacy projects remain outside the current pass."
   ],
   "seams": {
     "load_bearing": [
-      "Do not change numerical field, pigment or contamination behavior during migration.",
-      "No duplicated harness or clock in the static renderer; worker, render queue and canvas belong to the instance.",
-      "Historical HTML is provenance, not a renderer dependency."
+      "Preserve the accepted model and calibrated defaults; do not reopen mechanism research.",
+      "Keep reusable algorithms separate from calibration, subject geometry and presentation.",
+      "Static specimen owns canvas, worker and request queue; no forced timeline.",
+      "Historical implementations are provenance, not executable dependencies."
     ],
     "provisional": [
-      "Internal field primitive contracts, calibrated palette, and worker coalescing implementation.",
-      "Installed font fallback; local font import and one-click seed advance remain historical controls."
+      "Shared Gaussian operator supports independent axis sigmas; preserve isotropic default behavior.",
+      "Whole-run glyph fitting coexists with the established per-character strategy.",
+      "Installed font metrics and approximate finite-edge expectation remain limitations."
     ]
   },
   "done_predicates": [
-    "Preserve original Gaussian HTML and provenance; extract field, fitted mask and pigment resources.",
-    "Mount static specimen through shared runtime and assemble canonical showcase.",
-    "Compare spectrum, concentration and mask pixels; exercise latest-generation export, reset and disposal; report scope and limitations.",
+    "Preserve historical evidence and document the MFPRE stopping decision.",
+    "Integrate Ghost Spray through canonical primitive, swatch, specimen and case manifests and assembly descriptor.",
+    "Exercise behavior-preserving migration against accepted renderer; report test and environment scope honestly.",
     "Deliver on existing review branch without writing main."
   ],
   "open_realizations": []

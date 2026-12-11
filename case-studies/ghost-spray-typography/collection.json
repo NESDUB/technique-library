@@ -1,0 +1,27 @@
+{
+  "case": "case-study.visual.ghost-spray-typography",
+  "specimen": "specimen.typography.ghost-spray-typography",
+  "resources": [
+    {
+      "id": "primitive.randomness.xorshift32",
+      "role": "Seeded arrival and substrate sampling"
+    },
+    {
+      "id": "primitive.fields.separable-gaussian-blur",
+      "role": "Anisotropic dispersion with explicit support"
+    },
+    {
+      "id": "primitive.typography.fitted-glyph-mask",
+      "role": "Native whole-run source mask"
+    },
+    {
+      "id": "primitive.fields.clustered-optical-deposition",
+      "role": "Parent/child arrival and optical accumulation"
+    },
+    {
+      "id": "swatch.material.clustered-pigment-profile",
+      "role": "Accepted calibration"
+    }
+  ],
+  "showcase": "showcase.json"
+}

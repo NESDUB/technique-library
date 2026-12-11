@@ -1,0 +1,31 @@
+{
+  "title": "Ghost Spray Typography \u2014 Deposition Experiment",
+  "local": [
+    {
+      "id": "local.ghost-deposition",
+      "path": "renderer.js",
+      "runtime": "Browser JavaScript",
+      "browser": {
+        "role": "specimen",
+        "symbol": "ghostDepositionExperiment"
+      }
+    }
+  ],
+  "specimen": "local.ghost-deposition",
+  "presentation": {
+    "resource": "composition.presentation.harness.editorial-tension",
+    "mode": "studio",
+    "options": {
+      "title": "Ghost Spray Typography",
+      "subtitle": "Deposition experiment",
+      "kicker": "10B.1 / MECHANISM STUDY",
+      "footer": "1814 \u00d7 956 \u00b7 STOCHASTIC OPTICAL DEPOSITION",
+      "artBackground": "#f7f7f7",
+      "fit": "contain",
+      "details": {
+        "title": "Experimental model",
+        "text": "Two directional arrival fields, Poisson counts, finite optical-depth footprints and exponential transmission. Grain arises from deposition. Half-resolution arrival-field convolution; full-resolution particle deposition. Optional legacy flecks remain independent. Not a confirmed physical airbrush model."
+      }
+    }
+  }
+}

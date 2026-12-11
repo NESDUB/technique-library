@@ -1,0 +1,111 @@
+{
+  "subject": "Ghost Spray Typography",
+  "reference": {
+    "filename": "reference.webp",
+    "archive": "ghost-calibration-harness.zip",
+    "sha256": "be635e1a82d575bd19842a1b2f03149b600876b0f81615c8e6b26bf2e7597714",
+    "dimensions": [
+      1814,
+      956
+    ],
+    "storage": "External retained calibration archive; not embedded in canonical runtime."
+  },
+  "historicalArtifacts": [
+    {
+      "path": "experiments/ghost-type-studio.html",
+      "sha256": "a55142d75b7bfecfc3e7899cf5caab9b8e8ec1385bdbc7188aaedfbe506a2587",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/calibration/README.md",
+      "sha256": "e52ba8cc2b001a5da5c4a9342ac50595d2759b0ac915087813c9dc27b8b774c0",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/calibration/calibrated-studio.html",
+      "sha256": "3ddfcb8c0b97bd4fe50b446efa0895671159d5ff0e41deb8707f32bc92fe5440",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/calibration/results.json",
+      "sha256": "8fd98cf44c8080aaab5dd11d9a8f2488e0fc92069c7555efb699d4f6805bbe08",
+      "storage": "External ghost-calibration-harness.zip, original archive member results.json"
+    },
+    {
+      "path": "experiments/calibration/isotropic-results.json",
+      "sha256": "8c39457dc47c75f0f0266d7d7d71f56fbc411e0aa4f0bffa7605679a93f0dea7",
+      "storage": "External ghost-calibration-harness.zip, original archive member isotropic-results.json"
+    },
+    {
+      "path": "experiments/calibration/browser-refinement.json",
+      "sha256": "1ff5ead6b78ab5229e58295ccf2bc0f3a8579cbc344b788f35b480bc26348847",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/calibration/browser-report.json",
+      "sha256": "21e726fbd36f67f0cc87800d0d1faebae1356635ff104082181e7627a3d6c41c",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/independent-deposition/README.md",
+      "sha256": "b1f61a4f050c736f2ef362b5ca8a2da72ccd4af4582d4a026b92353e58ef838f",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/independent-deposition/measurements.json",
+      "sha256": "01913760a6753ba2424ae5946040ecce76a74149b51c9380774685249559fc27",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/independent-deposition/project.json",
+      "sha256": "c7c0c799202044de09eb75a58cf84c69ac08dbe348afbca485c62e3cf4669026",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/independent-deposition/renderer.js",
+      "sha256": "64ad69d46dc2c69d0b1ce80d39dbaa396051ed5bcc7b4dbbf697ae97876c26f0",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/clustered-deposition/README.md",
+      "sha256": "536caa39e2d09e85d761741d426c6f08883542ab12184ad563f748e55a279d58",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/clustered-deposition/measurements.json",
+      "sha256": "ffa6c2f499e2eb5c5d51dca6490eb8b7bd8373936687a5c2d9ed101797c52fc7",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/clustered-deposition/numerical_model.py",
+      "sha256": "f2c3106d56847c57f58a0b27d2cbdcd1d2dc2f166506a108c4b1da76a04b6e20",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/clustered-deposition/project.json",
+      "sha256": "eabaf2445ed9617518058d201a8bc69f1ff5a3e03153c147426710c4c59a7081",
+      "storage": "Repository historical snapshot"
+    },
+    {
+      "path": "experiments/clustered-deposition/renderer.js",
+      "sha256": "41e5846732228c8e18bdf88209ab4437f4033cc0819a45103b9947948ca4f477",
+      "storage": "Repository historical snapshot"
+    }
+  ],
+  "acceptedBaseline": "experiments/clustered-deposition/renderer.js",
+  "methodology": "methodology.procedural-reconstruction.mechanism-first-procedural-reverse-engineering",
+  "externalArchives": [
+    {
+      "filename": "ghost-calibration-harness.zip",
+      "sha256": "90754c33224f9c56ac0fcbcbe74e940cbdefa40049156d4147f1a584d4a3f753"
+    },
+    {
+      "filename": "ghost-spray-deposition-experiment-source.zip",
+      "sha256": "c94a06395476526a9e4b96235aed3edcbef66345223aee1dc53d093cfc5905f6"
+    },
+    {
+      "filename": "ghost-spray-clustered-deposition-source.zip",
+      "sha256": "29d49dbc336a0ddaeab18a2b8963fb59574b2a692d05150432201ea32d43a1cf"
+    }
+  ]
+}

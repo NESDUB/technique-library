@@ -1,0 +1,30 @@
+{
+  "id": "primitive.fields.clustered-optical-deposition",
+  "name": "Clustered Optical Deposition",
+  "kind": "primitive",
+  "domain": "fields",
+  "tags": [
+    "fields",
+    "procedural"
+  ],
+  "path": "primitives/fields/clustered-optical-deposition/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/fields/clustered-optical-deposition/deposition.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "depositClusteredOpticalField(rateField,W,H,p,config) consumes a nonnegative Float32 scalar arrival-rate field with W*H entries, not a glyph or image reference",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/ghost-spray-typography/experiments/clustered-deposition/renderer.js",
+    "cases": [
+      "case-study.visual.ghost-spray-typography"
+    ]
+  },
+  "dependencies": [
+    "primitive.randomness.xorshift32"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements."
+}

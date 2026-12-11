@@ -1,0 +1,28 @@
+{
+  "id": "primitive.randomness.xorshift32",
+  "name": "Xorshift32",
+  "kind": "primitive",
+  "domain": "randomness",
+  "tags": [
+    "randomness",
+    "procedural"
+  ],
+  "path": "primitives/randomness/xorshift32/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/randomness/xorshift32/stream.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Instance-owned uint32 xorshift stream",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/ghost-spray-typography/experiments/clustered-deposition/renderer.js",
+    "cases": [
+      "case-study.visual.ghost-spray-typography"
+    ]
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements."
+}

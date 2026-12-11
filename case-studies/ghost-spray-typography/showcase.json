@@ -1,0 +1,20 @@
+{
+  "title": "Ghost Spray Typography",
+  "specimen": "specimen.typography.ghost-spray-typography",
+  "presentation": {
+    "resource": "composition.presentation.harness.editorial-tension",
+    "mode": "studio",
+    "options": {
+      "title": "Ghost Spray Typography",
+      "subtitle": "",
+      "kicker": "04 / VISUAL CASE STUDY",
+      "footer": "1814 × 956 · PARENT / CHILD ARRIVAL PROCESS",
+      "artBackground": "#f7f7f7",
+      "fit": "contain",
+      "details": {
+        "title": "Rendering model",
+        "text": "Independent Poisson arrivals mixed with parent clusters, finite optical-depth footprints and exponential transmission. Set cluster share to zero for the independent control. Accepted generative model; physical source mechanism remains unconfirmed."
+      }
+    }
+  }
+}

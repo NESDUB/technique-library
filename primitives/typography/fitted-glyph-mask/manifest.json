@@ -14,16 +14,17 @@
       "runtime": "Browser JavaScript"
     }
   ],
-  "applicability": "rasterizeFittedGlyphMask(mc,QW,QH,p) uses native glyph metrics to fit tracked text into a normalized bounding rectangle",
+  "applicability": "Native glyph mask fitting with separate per-character and whole-run metric strategies.",
   "origin": {
     "type": "legacy-reconciliation",
     "source": "gaussian-editorial-studio.html",
     "source_sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb",
     "cases": [
-      "case-study.visual.spectral-diffusion-typography"
+      "case-study.visual.spectral-diffusion-typography",
+      "case-study.visual.ghost-spray-typography"
     ]
   },
   "dependencies": [],
   "status": "implementation-present",
-  "evidence": "Phase 10A migration; see case record."
+  "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records."
 }
