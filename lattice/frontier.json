@@ -5,16 +5,19 @@
   "architecture_notes": [
     "Owner-authorized pivot from starter geometry frontier; retain starter source, tests, harness and compiled rules unchanged.",
     "Classify reusable knowledge independently from acquisition. Existing technique definitions and scripts retain their semantics.",
-    "Do not populate Ambient Intelligence or Intelligence during this frontier."
+    "Do not populate Ambient Intelligence or Intelligence during this frontier.",
+    "Owner-approved baseline refinement: one canonical owner per reusable responsibility; open composition must accept project-local implementations without mandatory generalization, registration, runtime or presentation."
   ],
   "seams": {
     "load_bearing": [
       "Six independent knowledge classes: methodologies, techniques, primitives, swatches, compositions, case studies.",
       "Existing alpha cropping path and implementation preserved.",
-      "Canonical resources and provenance distinct; cross-domain discovery through metadata."
+      "Canonical resources and provenance distinct; cross-domain discovery through metadata.",
+      "Resource manifests are authoritative for the generated discovery catalog; canonical resources cannot depend on project-local implementations."
     ],
     "provisional": [
-      "Internal catalog JSON representation, directory subcategories, metadata vocabulary and local validation tooling; no external API promised."
+      "Internal catalog JSON representation, directory subcategories, metadata vocabulary and local validation tooling; no external API promised.",
+      "Local project descriptor and dependency-plan representation; specimen lifecycle and presentation integration contracts remain internal and provisional until exercised end to end."
     ]
   },
   "done_predicates": [
@@ -22,7 +25,9 @@
     "Existing four named resources have catalog entries and valid canonical links; existing prompt definitions are preserved.",
     "Legacy methodology URLs remain resolvable; alpha cropping source is unchanged.",
     "Resource and provenance conventions documented; both video case studies remain unpopulated.",
-    "Baseline changes delivered for owner review without editing unrelated trust boundaries."
+    "Baseline changes delivered for owner review without editing unrelated trust boundaries.",
+    "Manifest-driven discovery and dependency planning support canonical and project-local resources with explicit scope, deduplication and cycle rejection.",
+    "Shared interaction convention extracted independently of harness styling; executable assembly and variant migration remain subsequent work."
   ],
   "open_realizations": []
 }

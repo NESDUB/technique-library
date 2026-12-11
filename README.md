@@ -15,7 +15,14 @@ Start with [AGENTS.md](AGENTS.md) and current Lattice state, then consult the [c
 | [Compositions](compositions/README.md) | Compatible combinations of resources |
 | [Case studies](case-studies/README.md) | Empirical history, extraction jobs and per-case collections |
 
-[Resource conventions](schemas/README.md). The optional [catalog check](tools/check_catalog.py) has no third-party dependencies and is not a prerequisite under Lattice. Both video case studies are deferred; the gallery is a reserved directory, not an implemented application.
+[Resource conventions](schemas/README.md). The [manifest-driven registry and resolver](tools/library.py) have no third-party dependencies. The catalog check is optional under Lattice. Both video case studies are deferred; the gallery is a reserved directory, not an implemented application.
+
+
+## Executable architecture
+
+[Architecture and ownership](ARCHITECTURE.md) · [Runtime](runtime/README.md) · [Specimens](specimens/README.md) · [Presentation](compositions/presentation/README.md).
+
+Reuse existing resources when appropriate; local one-off implementations are valid without generalization. Generate the discovery catalog from package manifests and resolve canonical/local dependencies with `python3 tools/library.py`. The resolver is not an HTML assembler yet.
 
 ---
 

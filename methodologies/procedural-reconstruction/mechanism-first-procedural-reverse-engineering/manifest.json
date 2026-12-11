@@ -1,0 +1,20 @@
+{
+  "id": "methodology.procedural-reconstruction.mechanism-first-procedural-reverse-engineering",
+  "name": "Mechanism-First Procedural Reverse Engineering",
+  "kind": "methodology",
+  "domain": "procedural-reconstruction",
+  "tags": [
+    "reference analysis",
+    "mechanism discovery"
+  ],
+  "path": "methodologies/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/mechanism-first-procedural-reverse-engineering.md",
+  "entrypoints": [],
+  "applicability": "Reconstruct generating mechanisms from observable output.",
+  "origin": {
+    "type": "existing-library",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
+}

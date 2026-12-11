@@ -1,7 +1,19 @@
 # Resource conventions
 
-The catalog is a provisional internal data contract, not a published API. Each entry declares a stable unique ID, name, kind (methodology, technique, primitive, swatch, composition, case-study), domain, tags, canonical repository-relative path, entrypoints with path and runtime (empty when unnecessary), applicability, origin with type and case IDs, dependency IDs, status and evidence. Paths must stay inside the repository. Dependencies must resolve and be acyclic; provenance case IDs must resolve to case-study entries. Provenance is not a runtime dependency.
+The internal catalog is generated from package manifests; it is not a published API. A manifest owns the resource ID, name, kind, domain, tags, canonical repository-relative path, entrypoints with path and runtime, applicability, origin with type and case IDs, dependency IDs, status and evidence. Paths must resolve within the owning package. Dependencies are acyclic; provenance case IDs resolve to case-study entries and are not runtime dependencies. Nested example manifests are not independently registered.
 
-Status vocabulary: documented (instructions/data only), implementation-present (code exists; no test claim), experimental (candidate mechanism), tested (state scope and actual results). A simple palette can be data-only. For parameterized resources record units, defaults, valid range, limitations and input/output contract. For swatches include calibrated settings and an independent specimen when useful. For cases retain source locator/hash when available, observations, hypotheses, experiments including rejected approaches, implementation and evidence; extracted collections reference canonical IDs plus instance-specific overrides. Do not force every package to contain empty directories or code when unnecessary.
+The six knowledge classes remain methodology, technique, primitive, swatch, composition and case-study. Runtime and specimen are additional executable resource kinds, not replacements for that taxonomy. The distinction between knowledge classification and execution responsibility is intentional.
 
-Resource type is independent of origin. A technique solves a recurring task; a primitive exposes a fundamental mechanism; a swatch preserves a particular perceptual/behavioral or declarative configuration; a composition combines resources; a methodology governs work; a case study records an investigation. Metadata can represent multiple domains and fundamentals using tags without duplicating implementation.
+Status vocabulary: documented (instructions/data only), implementation-present (code exists; no new test claim), experimental (candidate mechanism), tested (state scope and actual results). A simple palette can be data-only. For parameterized resources record units, defaults, valid range, limitations and input/output contract. For cases retain source locator/hash when available, observations, hypotheses, experiments including rejected approaches, implementation and evidence; extracted collections reference canonical IDs plus instance-specific overrides.
+
+## Open composition
+
+A project can refer to canonical resources and/or provide its own files. The provisional dependency-plan contract uses a project JSON file with `requires` (array of root resource IDs) and optional `local` (array of local descriptors: id, path, runtime, dependencies). Local IDs start with `local.` and are scoped to that project. Local paths are relative to the project file's directory; canonical paths are relative to the library root. Neither scope may escape its root. Local files are not registered or generalized automatically. Canonical resources never depend on project-local files. See [the executable resolver](../tools/library.py).
+
+A dependency plan reports dependency-first order, scoped paths, entrypoints and file digests. Resolution is read-only, does not execute source, and is not yet a runtime linker or HTML bundler. No library dependencies are mandatory for a one-off project.
+
+## Ownership
+
+One canonical owner per reusable responsibility. Reuse or configure when appropriate, explicitly adapt when necessary, and implement bespoke behavior when no suitable resource exists. Do not introduce an abstraction merely to avoid a few repeated lines. Preserve observable behavior and independent instance state.
+
+The presentation/specimen lifecycle and assembly interfaces are deliberately provisional until an end-to-end implementation is exercised. See [architecture](../ARCHITECTURE.md).

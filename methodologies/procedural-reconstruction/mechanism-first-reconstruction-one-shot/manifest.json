@@ -1,0 +1,20 @@
+{
+  "id": "methodology.procedural-reconstruction.mechanism-first-reconstruction-one-shot",
+  "name": "Mechanism-First Reconstruction (One-Shot)",
+  "kind": "methodology",
+  "domain": "procedural-reconstruction",
+  "tags": [
+    "motion",
+    "procedural reconstruction"
+  ],
+  "path": "methodologies/procedural-reconstruction/mechanism-first-reconstruction-one-shot/mechanism-first-reconstruction-one-shot.md",
+  "entrypoints": [],
+  "applicability": "Use for moving references when mechanism and motion analysis should start together.",
+  "origin": {
+    "type": "existing-library",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
+}

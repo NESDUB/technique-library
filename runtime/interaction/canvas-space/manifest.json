@@ -1,0 +1,29 @@
+{
+  "id": "runtime.interaction.canvas-space",
+  "name": "Canvas-focused playback shortcut",
+  "kind": "runtime",
+  "domain": "interaction",
+  "tags": [
+    "keyboard",
+    "animation",
+    "playback",
+    "focus",
+    "full-bleed"
+  ],
+  "path": "runtime/interaction/canvas-space/README.md",
+  "entrypoints": [
+    {
+      "path": "runtime/interaction/canvas-space/canvas-space.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Use for an animatable artwork stage with a canonical Play/Pause button or Animate checkbox; omit for static work.",
+  "origin": {
+    "type": "existing-library",
+    "source": "Editorial Tension Showcase Harness v1.0.1",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Extracted from previously exercised local harness; teardown added for instance reuse. This manifest does not claim a new browser test."
+}

@@ -1,54 +1,8 @@
 {
   "schema_version": 1,
   "status": "provisional-internal",
+  "generated_from": "resource manifests",
   "resources": [
-    {
-      "id": "technique.image-processing.alpha-bounding-box-cropping",
-      "name": "Alpha Bounding Box Cropping",
-      "kind": "technique",
-      "domain": "image-processing",
-      "tags": [
-        "alpha",
-        "cropping",
-        "spatial bounds",
-        "thresholding"
-      ],
-      "path": "techniques/image-processing/alpha-bounding-box-cropping/alpha-bounding-box-cropping.md",
-      "entrypoints": [
-        {
-          "path": "techniques/image-processing/alpha-bounding-box-cropping/alpha_crop.py",
-          "runtime": "Python 3 + Pillow"
-        }
-      ],
-      "applicability": "Crop transparent margins without resampling; threshold 0 preserves all nonzero-alpha pixels.",
-      "origin": {
-        "type": "problem-solving",
-        "cases": []
-      },
-      "dependencies": [],
-      "status": "implementation-present",
-      "evidence": "Existing script inspected; not executed in this migration."
-    },
-    {
-      "id": "methodology.procedural-reconstruction.mechanism-first-procedural-reverse-engineering",
-      "name": "Mechanism-First Procedural Reverse Engineering",
-      "kind": "methodology",
-      "domain": "procedural-reconstruction",
-      "tags": [
-        "reference analysis",
-        "mechanism discovery"
-      ],
-      "path": "methodologies/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/mechanism-first-procedural-reverse-engineering.md",
-      "entrypoints": [],
-      "applicability": "Reconstruct generating mechanisms from observable output.",
-      "origin": {
-        "type": "existing-library",
-        "cases": []
-      },
-      "dependencies": [],
-      "status": "documented",
-      "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
-    },
     {
       "id": "methodology.procedural-reconstruction.kinetic-identity-reconstruction",
       "name": "Kinetic Identity Reconstruction",
@@ -62,6 +16,26 @@
       "path": "methodologies/procedural-reconstruction/kinetic-identity-reconstruction/kinetic-identity-reconstruction.md",
       "entrypoints": [],
       "applicability": "Use when motion fidelity requires analysis of timing, easing and choreography.",
+      "origin": {
+        "type": "existing-library",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
+    },
+    {
+      "id": "methodology.procedural-reconstruction.mechanism-first-procedural-reverse-engineering",
+      "name": "Mechanism-First Procedural Reverse Engineering",
+      "kind": "methodology",
+      "domain": "procedural-reconstruction",
+      "tags": [
+        "reference analysis",
+        "mechanism discovery"
+      ],
+      "path": "methodologies/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/mechanism-first-procedural-reverse-engineering.md",
+      "entrypoints": [],
+      "applicability": "Reconstruct generating mechanisms from observable output.",
       "origin": {
         "type": "existing-library",
         "cases": []
@@ -89,6 +63,62 @@
       "dependencies": [],
       "status": "documented",
       "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
+    },
+    {
+      "id": "runtime.interaction.canvas-space",
+      "name": "Canvas-focused playback shortcut",
+      "kind": "runtime",
+      "domain": "interaction",
+      "tags": [
+        "keyboard",
+        "animation",
+        "playback",
+        "focus",
+        "full-bleed"
+      ],
+      "path": "runtime/interaction/canvas-space/README.md",
+      "entrypoints": [
+        {
+          "path": "runtime/interaction/canvas-space/canvas-space.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Use for an animatable artwork stage with a canonical Play/Pause button or Animate checkbox; omit for static work.",
+      "origin": {
+        "type": "existing-library",
+        "source": "Editorial Tension Showcase Harness v1.0.1",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Extracted from previously exercised local harness; teardown added for instance reuse. This manifest does not claim a new browser test."
+    },
+    {
+      "id": "technique.image-processing.alpha-bounding-box-cropping",
+      "name": "Alpha Bounding Box Cropping",
+      "kind": "technique",
+      "domain": "image-processing",
+      "tags": [
+        "alpha",
+        "cropping",
+        "spatial bounds",
+        "thresholding"
+      ],
+      "path": "techniques/image-processing/alpha-bounding-box-cropping/alpha-bounding-box-cropping.md",
+      "entrypoints": [
+        {
+          "path": "techniques/image-processing/alpha-bounding-box-cropping/alpha_crop.py",
+          "runtime": "Python 3 + Pillow"
+        }
+      ],
+      "applicability": "Crop transparent margins without resampling; threshold 0 preserves all nonzero-alpha pixels.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Existing script inspected; not executed in this migration."
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "requires": [
+    "local.renderer",
+    "local.playback"
+  ],
+  "local": [
+    {
+      "id": "local.renderer",
+      "path": "renderer.js",
+      "runtime": "Browser JavaScript",
+      "dependencies": []
+    },
+    {
+      "id": "local.playback",
+      "path": "playback.js",
+      "runtime": "Browser JavaScript",
+      "dependencies": [
+        "local.renderer",
+        "runtime.interaction.canvas-space"
+      ]
+    }
+  ]
+}

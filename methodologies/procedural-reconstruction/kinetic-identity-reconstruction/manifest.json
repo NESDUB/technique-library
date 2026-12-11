@@ -1,0 +1,21 @@
+{
+  "id": "methodology.procedural-reconstruction.kinetic-identity-reconstruction",
+  "name": "Kinetic Identity Reconstruction",
+  "kind": "methodology",
+  "domain": "procedural-reconstruction",
+  "tags": [
+    "motion",
+    "animation",
+    "temporal analysis"
+  ],
+  "path": "methodologies/procedural-reconstruction/kinetic-identity-reconstruction/kinetic-identity-reconstruction.md",
+  "entrypoints": [],
+  "applicability": "Use when motion fidelity requires analysis of timing, easing and choreography.",
+  "origin": {
+    "type": "existing-library",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
+}
