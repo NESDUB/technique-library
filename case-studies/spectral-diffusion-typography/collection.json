@@ -13,6 +13,12 @@
     },
     {
       "id": "swatch.chromatic.pigment-spectrum"
+    },
+    {
+      "id": "primitive.randomness.xorshift32"
+    },
+    {
+      "id": "runtime.rendering.raster-resolution"
     }
   ],
   "showcase": "showcase.json"

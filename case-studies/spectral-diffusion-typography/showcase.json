@@ -2,18 +2,37 @@
   "title": "Spectral Diffusion Typography",
   "specimen": "specimen.typography.spectral-diffusion-typography",
   "presentation": {
-    "resource": "composition.presentation.harness.editorial-tension",
+    "resource": "local.spectral-studio",
     "mode": "studio",
     "options": {
       "title": "Spectral Diffusion Typography",
       "kicker": "03 / VISUAL CASE STUDY",
-      "footer": "1810 × 620 · SCALAR FIELD",
-      "artBackground": "#f9f9f9",
+      "footer": "3620 × 1240 PREVIEW · INDEPENDENT HD PNG",
+      "artBackground": "#f8f8f8",
       "fit": "contain",
       "details": {
         "title": "Rendering model",
-        "text": "Fitted glyph mask, spatial Gaussian basis, calibrated pigment spectrum and seeded paper contamination."
+        "text": "Native glyph alpha, five normalized Gaussian fields, spatial exposure interpolation, calibrated spectrum and logical-scale seeded paper texture. An artistic steady scalar field, not a spatially varying diffusion PDE. Export evaluates a fresh higher-resolution field."
       }
     }
-  }
+  },
+  "local": [
+    {
+      "id": "local.spectral-studio",
+      "path": "studio.js",
+      "runtime": "Browser JavaScript",
+      "dependencies": [
+        "composition.presentation.harness.editorial-tension"
+      ],
+      "browser": {
+        "role": "adapter",
+        "symbol": "mountSpectralStudio",
+        "id": "spectral-studio",
+        "type": "harness",
+        "modes": [
+          "studio"
+        ]
+      }
+    }
+  ]
 }

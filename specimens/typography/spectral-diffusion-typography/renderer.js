@@ -1,13 +1,74 @@
-/* Spectral Diffusion Typography. Original numerical field and material model,
- * migrated to the instance-scoped specimen lifecycle. */
+/* Spectral Diffusion Typography — HD scalar-field evaluation. */
 const spectralDiffusionTypography=(()=>{
-const W=1810,H=620,QW=905,QH=310;
-function spectralWorker(){
-function clamp(x,a=0,b=1){return Math.max(a,Math.min(b,x))}
-self.onmessage=({data:d})=>{let start=performance.now(),{id,p,seed,view,w,h,W,H,stops,colors}=d,mask=new Float32Array(d.mask),field=view==='mask'?mask:spatialGaussianDiffusion(mask,w,h,W,p);let state=seed>>>0||1;function rnd(){state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296}function norm(){return (rnd()+rnd()+rnd()+rnd()-2)*1.73205}const lut=new Float32Array(4096*3);for(let i=0,j=0;i<4096;i++){let t=i/4095;while(j<stops.length-2&&t>stops[j+1])j++;let f=(t-stops[j])/(stops[j+1]-stops[j]);for(let k=0;k<3;k++)lut[i*3+k]=colors[j][k]*(1-f)+colors[j+1][k]*f}const pix=new Uint8ClampedArray(W*H*4);for(let y=0;y<H;y++){let sy=y*h/H,iy=Math.min(h-2,Math.floor(sy)),fy=sy-iy;for(let x=0;x<W;x++){let sx=x*w/W,ix=Math.min(w-2,Math.floor(sx)),fx=sx-ix,k=iy*w+ix;let c=(field[k]*(1-fx)+field[k+1]*fx)*(1-fy)+(field[k+w]*(1-fx)+field[k+w+1]*fx)*fy;c=clamp(c*(view==='mask'?1:p.gain));let i=(y*W+x)*4;if(view!=='heat'){let v=255*(1-c);pix[i]=pix[i+1]=pix[i+2]=v}else{let n=norm(),noiseWeight=Math.sqrt(clamp(c*8))*Math.sqrt(Math.max(.12,1-c));let v=clamp(c+n*p.grain*noiseWeight),idx=Math.round(v*4095)*3;let grain=norm()*(p.paperGrain+(4+80*p.grain)*noiseWeight);for(let k=0;k<3;k++)pix[i+k]=lut[idx+k]+(p.paper-248)*(1-clamp(v*10))+grain}pix[i+3]=255}}
-// A seeded spatial point process, with clustered micro-particles, generates paper contamination.
-if(view==='heat'){let clusters=Array.from({length:95},()=>[rnd()*W,rnd()*H,5+rnd()*40]);for(let n=0;n<p.flecks;n++){let x=rnd()*W,y=rnd()*H;if(rnd()<p.cluster){let a=clusters[Math.floor(rnd()*clusters.length)];x=a[0]+norm()*a[2];y=a[1]+norm()*a[2]}let radius=.22+Math.pow(rnd(),5)*1.9,aspect=.5+rnd()*.8,opacity=.12+Math.pow(rnd(),2)*.7;for(let yy=Math.floor(y-radius-1);yy<=Math.ceil(y+radius+1);yy++)for(let xx=Math.floor(x-radius-1);xx<=Math.ceil(x+radius+1);xx++){if(xx<0||xx>=W||yy<0||yy>=H)continue;let dist=Math.hypot((xx+.5-x)/aspect,yy+.5-y),a=clamp(radius+.45-dist)*opacity,i=(yy*W+xx)*4;for(let k=0;k<3;k++)pix[i+k]*=1-a}}}
-self.postMessage({id,ms:performance.now()-start,pix:pix.buffer},[pix.buffer])}}
+const W=1810,H=620;
+// Intrinsic 1810×620 calibration: bounded scalar-field sampling, not
+// the 600×450 geometry preset. Continuous field interpolation supplies coverage.
+const quality=createRasterResolutionPolicy(W,H,{previewScale:2,previewSamples:1,exportScales:[2,3,4],exportSamples:1,defaultExport:4});
+function spectralHDWorker(){
+  const LW=1810,LH=620;
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  function sample(a,w,h,x,y){
+    x=clamp(x,0,w-1);y=clamp(y,0,h-1);
+    const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
+    const j=iy*w+ix,k=iy*w+Math.min(w-1,ix+1),d=Math.min(h-1,iy+1)*w;
+    return (a[j]*(1-fx)+a[k]*fx)*(1-fy)+(a[d+ix]*(1-fx)+a[d+Math.min(w-1,ix+1)]*fx)*fy;
+  }
+  self.onmessage=({data:d})=>{
+    try{
+      const {id,p,w,h,W,H,stops,colors}=d;
+      const start=performance.now(),mask=new Float32Array(d.mask);
+      const field=p.view==="mask"?mask:spatialGaussianDiffusion(mask,w,h,LW,p);
+      const pix=new Uint8ClampedArray(W*H*4);
+      const heat=p.view==="heat",rnd=createXorshift32(p.seed,0);
+      const norm=()=>(rnd()+rnd()+rnd()+rnd()-2)*1.73205;
+      // Same seeded lattice and draw order as the calibrated material.
+      // Bilinear interpolation makes these fixed-scale fields continuous.
+      const pigment=heat?new Float32Array(LW*LH):null;
+      const paper=heat?new Float32Array(LW*LH):null;
+      const lut=new Float32Array(4096*3);
+      if(heat){
+        for(let i=0;i<pigment.length;i++){pigment[i]=norm();paper[i]=norm();}
+        for(let i=0,j=0;i<4096;i++){
+          const t=i/4095;
+          while(j<stops.length-2&&t>stops[j+1])j++;
+          const f=(t-stops[j])/(stops[j+1]-stops[j]);
+          for(let k=0;k<3;k++)lut[i*3+k]=colors[j][k]*(1-f)+colors[j+1][k]*f;
+        }
+      }
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+        const c=clamp(sample(field,w,h,x*w/W,y*h/H)*(p.view==="mask"?1:p.gain)),i=4*(y*W+x);
+        if(!heat){pix[i]=pix[i+1]=pix[i+2]=255*(1-c);}
+        else{
+          const lx=x*LW/W,ly=y*LH/H;
+          const noiseWeight=Math.sqrt(clamp(c*8))*Math.sqrt(Math.max(.12,1-c));
+          const v=clamp(c+sample(pigment,LW,LH,lx,ly)*p.grain*noiseWeight);
+          const idx=Math.round(v*4095)*3;
+          const grain=sample(paper,LW,LH,lx,ly)*(p.paperGrain+(4+80*p.grain)*noiseWeight);
+          for(let k=0;k<3;k++)pix[i+k]=lut[idx+k]+(p.paper-248)*(1-clamp(v*10))+grain;
+        }
+        pix[i+3]=255;
+      }
+      if(heat){
+        const clusters=Array.from({length:95},()=>[rnd()*LW,rnd()*LH,5+rnd()*40]);
+        const sx=W/LW,sy=H/LH;
+        for(let n=0;n<p.flecks;n++){
+          let x=rnd()*LW,y=rnd()*LH;
+          if(rnd()<p.cluster){const a=clusters[Math.floor(rnd()*clusters.length)];x=a[0]+norm()*a[2];y=a[1]+norm()*a[2];}
+          const radius=.22+Math.pow(rnd(),5)*1.9,aspect=.5+rnd()*.8,opacity=.12+Math.pow(rnd(),2)*.7;
+          for(let yy=Math.max(0,Math.floor((y-radius-1)*sy));yy<=Math.min(H-1,Math.ceil((y+radius+1)*sy));yy++){
+            for(let xx=Math.max(0,Math.floor((x-radius-1)*sx));xx<=Math.min(W-1,Math.ceil((x+radius+1)*sx));xx++){
+              const dist=Math.hypot(((xx+.5)/sx-x)/aspect,(yy+.5)/sy-y);
+              const a=clamp(radius+.45-dist)*opacity,i=(yy*W+xx)*4;
+              for(let k=0;k<3;k++)pix[i+k]*=1-a;
+            }
+          }
+        }
+      }
+      self.postMessage({id,ms:performance.now()-start,pix:pix.buffer},[pix.buffer]);
+    }catch(e){self.postMessage({id,error:String(e)});}
+  };
+}
+
 const parameters=[
   {
     "id": "word",
@@ -246,57 +307,74 @@ const parameters=[
     "decimals": 3,
     "group": "Material"
   }
+,
+  createRasterExportParameter(quality)
 ];
 return Object.freeze({
-  parameters,
-  exports:["png"],
+  parameters,exports:["png"],
   create({stage,signal,invalidate}){
-    const doc=stage.ownerDocument;
-    const canvas=doc.createElement("canvas");canvas.width=W;canvas.height=H;
-    canvas.setAttribute("aria-label","Spectral Diffusion Typography");
-    stage.append(canvas);
-    const ctx=canvas.getContext("2d");
-    const mask=doc.createElement("canvas");mask.width=QW;mask.height=QH;
-    const mc=mask.getContext("2d",{willReadFrequently:true});
-    const source=[gaussianBlurFloat32.toString(),spatialGaussianDiffusion.toString(),"("+spectralWorker.toString()+")()"].join("\n");
-    const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
-    let worker;
-    try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
-    let revision=0,shown=0,busy=false,pending=null,disposed=false,failed=null,waiters=[];
-    function rejectAll(error){for(const waiter of waiters.splice(0))waiter.reject(error);}
+    const doc=stage.ownerDocument,canvas=doc.createElement("canvas");
+    canvas.setAttribute("aria-label","Spectral Diffusion Typography");stage.append(canvas);
+    const mask=doc.createElement("canvas"),mc=mask.getContext("2d",{willReadFrequently:true});
+    const code=[gaussianBlurFloat32FFT,spatialGaussianDiffusion,createXorshift32].map(f=>f.toString()).join("\n")+"\nconst gaussianBlurFloat32=gaussianBlurFloat32FFT;\n("+spectralHDWorker.toString()+")()";
+    const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+    let worker;try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+    let active=null,pending=null,queue=[],serial=0,latest=null,disposed=false,failed=null,lastKey="",epoch=0;
+    const abort=()=>new Error("Renderer disposed");
+    function fail(e){
+      failed=e;active?.reject(e);pending?.reject(e);for(const j of queue)j.reject(e);
+      active=pending=null;queue=[];canvas.dataset.renderError=e.message;
+    }
     function dispatch(){
-      if(busy||disposed||failed||!pending)return;
-      const {id,p}=pending;pending=null;busy=true;
-      const a=rasterizeFittedGlyphMask(mc,QW,QH,p);
-      worker.postMessage({id,p,seed:p.seed>>>0,view:p.view,w:QW,h:QH,W,H,stops:pigmentSpectrum.stops,colors:pigmentSpectrum.colors,mask:a.buffer},[a.buffer]);
+      if(active||disposed||failed)return;
+      const job=queue.shift()||pending;if(!job)return;
+      if(job===pending)pending=null;active=job;
+      try{
+        const {size,p}=job;
+        const fieldScale=p.view==="mask"?size.scale:size.scale/2;
+        const w=Math.round(W*fieldScale),h=Math.round(H*fieldScale);
+        mask.width=w;mask.height=h;
+        const a=rasterizeFittedGlyphMask(mc,w,h,p);
+        worker.postMessage({id:job.id,p,w,h,W:size.width,H:size.height,stops:pigmentSpectrum.stops,colors:pigmentSpectrum.colors,mask:a.buffer},[a.buffer]);
+      }catch(e){fail(e);}
     }
     worker.onmessage=({data:d})=>{
-      if(disposed)return;
-      busy=false;
-      if(d.id===revision){
-        ctx.putImageData(new ImageData(new Uint8ClampedArray(d.pix),W,H),0,0);shown=d.id;
-        for(const waiter of waiters.splice(0))waiter.resolve();
+      if(disposed||!active||d.id!==active.id)return;
+      const job=active;active=null;
+      if(d.error){job.reject(Error(d.error));fail(Error(d.error));return;}
+      if(job.target!==canvas||job.frame.key===latest.key){
+        job.target.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(d.pix),job.size.width,job.size.height),0,0);
+        if(job.target===canvas){
+          canvas.dataset.renderRevision=String(job.id);canvas.dataset.renderMs=String(Math.round(d.ms));
+        }
       }
-      dispatch();
+      job.resolve();dispatch();
     };
-    worker.onerror=e=>{busy=false;failed=new Error(e.message||"Diffusion worker failed");rejectAll(failed);};
-    function render({parameters:p}){
+    worker.onerror=e=>fail(Error(e.message||"Diffusion worker failed"));
+    const hd=createRasterRenderPipeline({canvas,policy:quality,draw(target,frame,size){
+      if(disposed||failed)return Promise.reject(failed||abort());
+      return new Promise((resolve,reject)=>{
+        const job={id:++serial,target,frame,p:frame.p,size,resolve,reject};
+        if(target===canvas){pending?.resolve();pending=job;}else queue.push(job);
+        dispatch();
+      });
+    }});
+    function render({parameters:p,reason}){
       if(failed)throw failed;
-      pending={id:++revision,p:{...p}};dispatch();
+      const {exportResolution,...visual}=p;
+      if(reason==="invalidate")epoch++;
+      const key=JSON.stringify([visual,epoch]);
+      latest=Object.freeze({p:Object.freeze({...visual}),exportResolution,key});
+      // Export-only changes must not invalidate a pending preview.
+      if(key===lastKey)return;
+      lastKey=key;
+      hd.renderPreview(latest).catch(e=>{if(!disposed)canvas.dataset.renderError=e.message;});
     }
-    function ready(){
-      if(disposed)return Promise.reject(Error("Renderer disposed"));
-      if(failed)return Promise.reject(failed);
-      if(shown===revision&&shown>0)return Promise.resolve();
-      return new Promise((resolve,reject)=>waiters.push({resolve,reject}));
-    }
-    doc.fonts?.ready.then(()=>{if(!signal.aborted)invalidate();});
-    return {render,async export(format){
+    doc.fonts?.ready.then(()=>{if(!signal.aborted){epoch++;invalidate();}});
+    return {render,export(format){
       if(format!=="png")throw Error("Unsupported export format");
-      // Await the latest visible generation, not a superseded worker response.
-      do{await ready();}while(shown!==revision);
-      return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("PNG export failed")),"image/png"));
-    },dispose(){disposed=true;pending=null;worker.terminate();rejectAll(Error("Renderer disposed"));}};
+      return hd.exportPNG(latest,latest.exportResolution);
+    },dispose(){disposed=true;worker.terminate();fail(abort());mask.width=mask.height=0;canvas.width=canvas.height=0;}};
   }
 });
 })();

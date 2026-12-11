@@ -7,6 +7,16 @@
     {
       "path": "experiments/gaussian-editorial-studio.html",
       "sha256": "86a3cd332a0979b8f92e354c36246079a9bbcbbabf431954131144977eb36beb"
+    },
+    {
+      "path": "experiments/gaussian-harness-rebuilt.html",
+      "sha256": "46f96ae9805e553e865c046ca71f585aa40ed2da3c73825cef978e51cbaf1ff9",
+      "role": "Owner-supplied Phase 10D baseline"
+    },
+    {
+      "path": "experiments/phase10a-renderer.js",
+      "git_blob": "8e6d2e055f2792ca8fe096db8039d5470208b576",
+      "role": "Previous canonical renderer"
     }
   ]
 }

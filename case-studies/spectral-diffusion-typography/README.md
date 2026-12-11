@@ -17,3 +17,11 @@ python3 tools/assemble.py --spec case-studies/spectral-diffusion-typography/show
 ```
 
 Assembled showcase checks also passed: default PNG equality, no playback control, no HTTP requests, editable text, exact default reset and no observed JS errors. Optional browser regression: tools/tests/spectral_diffusion_regression.py.
+
+## Revised Phase 10D — HD reconciliation
+
+The owner withdrew Particle Advection and selected the supplied Gaussian showcase. The existing specimen and case IDs are retained. The supplied historical input is preserved byte-for-byte in experiments/gaussian-harness-rebuilt.html; previous canonical renderer in experiments/phase10a-renderer.js. Phase 10A results above apply to that older implementation.
+
+MFPRE audit: finite Gaussian convolution of native glyph alpha and continuous mixing are genuine procedural mechanisms. Preserve the calibrated exposure and spectrum. No original physical mechanism or spatially varying PDE is asserted. The empirical grain curve and clustered contamination remain an artistic material model, not an established pigment deposition process. No further speculative fitting.
+
+HD preview 3620×1240, maximum fresh PNG 7240×2480, continuous scalar sampling and fixed logical texture dimensions. The earlier direct-convolution HD attempt exceeded the execution window; the equivalent FFT evaluator completed maximum export in 8.4 seconds in offline Chromium. Eighteen numerical comparisons returned zero Float32 discrepancy. Eleven browser checks passed in the local shared-runtime fixture, including font import, reseed, exact reset, latest preview after rapid edits and export independent of visible state. Smoothed normalized RGB RMSE against supplied original at matched resolution: 0.0151461 (sigma 2 per spatial axis). This is not a new original-art fit or pixel identity claim. Full repository assembler and other browser engines were not executed. The historical regression remains pinned to Phase 10A; a new optional current HD regression is supplied.

@@ -411,9 +411,13 @@
         {
           "path": "primitives/fields/separable-gaussian-blur/blur.js",
           "runtime": "Browser JavaScript"
+        },
+        {
+          "path": "primitives/fields/separable-gaussian-blur/fft.js",
+          "runtime": "Browser JavaScript"
         }
       ],
-      "applicability": "Separable Float32 Gaussian convolution with optional independent axis sigmas and finite-support multiplier; existing isotropic calls preserved.",
+      "applicability": "Separable Float32 Gaussian convolution with optional independent axis sigmas and finite-support multiplier; existing isotropic calls preserved. Explicit FFT evaluator for large finite kernels.",
       "origin": {
         "type": "legacy-reconciliation",
         "source": "gaussian-editorial-studio.html",
@@ -425,7 +429,7 @@
       },
       "dependencies": [],
       "status": "implementation-present",
-      "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records."
+      "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records. Revised Phase 10D: 18 direct/FFT comparisons matched Float32 results."
     },
     {
       "id": "primitive.fields.spatial-gaussian-diffusion",
@@ -1154,7 +1158,7 @@
           "runtime": "Browser JavaScript"
         }
       ],
-      "applicability": "The complete static subject, with original calibrated parameters, numerical material and per-instance worker",
+      "applicability": "Complete static subject with calibrated Gaussian field, logical-scale stochastic material, instance-owned worker and independent HD export.",
       "origin": {
         "type": "legacy-reconciliation",
         "source": "gaussian-editorial-studio.html",
@@ -1167,10 +1171,12 @@
         "primitive.fields.separable-gaussian-blur",
         "primitive.fields.spatial-gaussian-diffusion",
         "primitive.typography.fitted-glyph-mask",
-        "swatch.chromatic.pigment-spectrum"
+        "swatch.chromatic.pigment-spectrum",
+        "primitive.randomness.xorshift32",
+        "runtime.rendering.raster-resolution"
       ],
       "status": "implementation-present",
-      "evidence": "Phase 10A migration; see case record.",
+      "evidence": "Phase 10A and revised Phase 10D HD reconciliation; see case record.",
       "browser": {
         "role": "specimen",
         "symbol": "spectralDiffusionTypography"

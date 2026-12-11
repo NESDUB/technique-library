@@ -1,4 +1,4 @@
-"""Offline Chromium regression for Spectral Diffusion Typography."""
+"""Historical Phase 10A pixel regression pinned to the previous renderer."""
 import asyncio
 import json
 import os
@@ -16,7 +16,7 @@ def migrated_page():
     spec=CASE/"showcase.json"
     plan=resolve(ROOT,["runtime.lifecycle.specimen-host",json.loads(spec.read_text())["specimen"]],spec)
     return '<div id="mount"></div>'+'\n'.join(
-        '<script>'+(ROOT/e["path"]).read_text()+'</script>'
+        '<script>'+((CASE/"experiments/phase10a-renderer.js") if e["path"] == "specimens/typography/spectral-diffusion-typography/renderer.js" else ROOT/e["path"]).read_text()+'</script>'
         for r in plan["resources"] for e in r["entrypoints"]
         if e["runtime"]=="Browser JavaScript"
     )+'<script>const host=mountSpecimen(document.getElementById("mount"),spectralDiffusionTypography);</script>'

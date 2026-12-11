@@ -12,9 +12,13 @@
     {
       "path": "primitives/fields/separable-gaussian-blur/blur.js",
       "runtime": "Browser JavaScript"
+    },
+    {
+      "path": "primitives/fields/separable-gaussian-blur/fft.js",
+      "runtime": "Browser JavaScript"
     }
   ],
-  "applicability": "Separable Float32 Gaussian convolution with optional independent axis sigmas and finite-support multiplier; existing isotropic calls preserved.",
+  "applicability": "Separable Float32 Gaussian convolution with optional independent axis sigmas and finite-support multiplier; existing isotropic calls preserved. Explicit FFT evaluator for large finite kernels.",
   "origin": {
     "type": "legacy-reconciliation",
     "source": "gaussian-editorial-studio.html",
@@ -26,5 +30,5 @@
   },
   "dependencies": [],
   "status": "implementation-present",
-  "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records."
+  "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records. Revised Phase 10D: 18 direct/FFT comparisons matched Float32 results."
 }

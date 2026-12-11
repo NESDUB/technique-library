@@ -14,7 +14,7 @@
       "runtime": "Browser JavaScript"
     }
   ],
-  "applicability": "The complete static subject, with original calibrated parameters, numerical material and per-instance worker",
+  "applicability": "Complete static subject with calibrated Gaussian field, logical-scale stochastic material, instance-owned worker and independent HD export.",
   "origin": {
     "type": "legacy-reconciliation",
     "source": "gaussian-editorial-studio.html",
@@ -27,10 +27,12 @@
     "primitive.fields.separable-gaussian-blur",
     "primitive.fields.spatial-gaussian-diffusion",
     "primitive.typography.fitted-glyph-mask",
-    "swatch.chromatic.pigment-spectrum"
+    "swatch.chromatic.pigment-spectrum",
+    "primitive.randomness.xorshift32",
+    "runtime.rendering.raster-resolution"
   ],
   "status": "implementation-present",
-  "evidence": "Phase 10A migration; see case record.",
+  "evidence": "Phase 10A and revised Phase 10D HD reconciliation; see case record.",
   "browser": {
     "role": "specimen",
     "symbol": "spectralDiffusionTypography"

@@ -1,0 +1,49 @@
+{
+  "source_sha256": "46f96ae9805e553e865c046ca71f585aa40ed2da3c73825cef978e51cbaf1ff9",
+  "preview": [
+    3620,
+    1240
+  ],
+  "previewField": [
+    1810,
+    620
+  ],
+  "export": [
+    7240,
+    2480
+  ],
+  "exportField": [
+    3620,
+    1240
+  ],
+  "numericalComparison": {
+    "cases": 18,
+    "maxFloat32Error": 0,
+    "directMs": 1396,
+    "fftMs": 157
+  },
+  "timing": {
+    "previewMountSeconds": 3.38,
+    "maxExportSeconds": 8.4
+  },
+  "smoothedRgbRMSE": 0.015146108344197273,
+  "checks": {
+    "Preview backing": true,
+    "Independent HD export": true,
+    "Export leaves preview unchanged": true,
+    "Reseed changes texture": true,
+    "Deterministic reset": true,
+    "Font import updates native glyph geometry": true,
+    "Reset restores original typeface": true,
+    "Latest snapshot equals same-resolution preview": true,
+    "Arbitrary text": true,
+    "No playback control": true,
+    "No network or JS errors": true
+  },
+  "limits": [
+    "Offline Chromium fixture; not full checkout assembly",
+    "One installed font tested",
+    "No cross-browser or independent original-art calibration",
+    "Interpolation changes subpixel noise variance"
+  ]
+}
