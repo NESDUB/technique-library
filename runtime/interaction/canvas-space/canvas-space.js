@@ -26,3 +26,15 @@ function bindCanvasSpace(stage, control) {
     if (addedTabIndex && stage.getAttribute('tabindex') === '0') stage.removeAttribute('tabindex');
   };
 }
+
+/* Canonical playback action shared by visible and bare presentations. */
+function toggleSpecimenPlayback(host) {
+  const clock=host.timeline;
+  if(!clock)throw Error("Specimen has no playback capability");
+  const state=clock.get();
+  if(state.playing){clock.pause();return;}
+  if(state.duration!==null&&state.time>=state.duration){
+    if(state.seekable)clock.seek(0);else host.reset();
+  }
+  clock.play();
+}

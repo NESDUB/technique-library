@@ -1,4 +1,4 @@
-function mountEditorialHarness(container, definition, options={}) {
+function mountEditorialHarness(container, definition, options={}, skinClass="") {
   if(!container?.ownerDocument)throw Error("Invalid harness mount");
   const mode=options.mode||"studio", initialTheme=options.theme||"dark";
   if(!["studio","overlay"].includes(mode)||!["dark","light"].includes(initialTheme))throw Error("Invalid presentation options");
@@ -9,6 +9,8 @@ function mountEditorialHarness(container, definition, options={}) {
   const shell=el("section","et-harness et-"+mode+" surface--"+initialTheme);
   if(options.artBackground)shell.style.setProperty("--et-art-bg",options.artBackground);
   if(options.fit)shell.style.setProperty("--et-fit",options.fit);
+  // A derived skin reuses this template without changing the renderer or its bindings.
+  if(skinClass){if(!/^[a-z][a-z0-9-]*$/.test(skinClass))throw Error("Invalid skin class");shell.classList.add(skinClass);}
   container.append(shell);
   let host,disposed=false,status,themeButton,openMenu=null;
   const updates=[];
@@ -155,14 +157,7 @@ function mountEditorialHarness(container, definition, options={}) {
     if(mode==="studio")toolbar.append(el("span","bar-spacer"),el("span","tool-divider"));
     if(host.timeline){
       const clock=host.timeline;
-      const play=button("Play",()=>{
-        const state=clock.get();
-        if(state.playing){clock.pause();return;}
-        if(state.duration!==null&&state.time>=state.duration){
-          if(state.seekable)clock.seek(0);else host.reset();
-        }
-        clock.play();
-      });
+      const play=button("Play",()=>toggleSpecimenPlayback(host));
       toolbar.append(play);
       cleanups.push(bindCanvasSpace(frame,play));
       let scrub,output;

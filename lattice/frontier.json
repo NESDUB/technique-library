@@ -7,7 +7,8 @@
     "Classify reusable knowledge independently from acquisition. Existing technique definitions and scripts retain their semantics.",
     "Do not populate Ambient Intelligence or Intelligence during this frontier.",
     "Owner-approved baseline refinement: one canonical owner per reusable responsibility; open composition must accept project-local implementations without mandatory generalization, registration, runtime or presentation.",
-    "Owner authorized phases 4–6: instance-scoped specimen lifecycle, optional parameter/state/time services, and the Editorial Tension variant. Defer phases 7–8 (interchangeable variant resolution and unified assembly) and both video case studies."
+    "Owner authorized phases 4–6: instance-scoped specimen lifecycle, optional parameter/state/time services, and the Editorial Tension variant. Defer phases 7–8 (interchangeable variant resolution and unified assembly) and both video case studies.",
+    "Owner authorized phase 7: explicit interchangeable presentation adapters, derived skin and compatible layouts; phase 8 and case-study population remain deferred."
   ],
   "seams": {
     "load_bearing": [
@@ -30,7 +31,8 @@
     "Manifest-driven discovery and dependency planning support canonical and project-local resources with explicit scope, deduplication and cycle rejection.",
     "Shared interaction convention extracted independently of harness styling.",
     "Instance-scoped specimen lifecycle and optional state, parameter and time services exist with explicit cleanup and no required clock for static specimens.",
-    "Editorial Tension consumes those shared services with scoped reference-derived styling and a local two-instance demonstration; variant dispatch and universal assembly deferred."
+    "Editorial Tension consumes those shared services with scoped reference-derived styling and a local two-instance demonstration; variant dispatch and universal assembly deferred.",
+    "Select compatible loaded adapters explicitly; demonstrate a second skin, bare viewport and multi-instance board using one renderer without duplicating state or controls."
   ],
   "open_realizations": []
 }

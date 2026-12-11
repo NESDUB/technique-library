@@ -1,0 +1,26 @@
+{
+  "id": "composition.presentation.selection",
+  "name": "Explicit presentation selection",
+  "kind": "composition",
+  "domain": "presentation",
+  "tags": [
+    "presentation",
+    "selection",
+    "adapters"
+  ],
+  "path": "compositions/presentation/shared/selection/README.md",
+  "entrypoints": [
+    {
+      "path": "compositions/presentation/shared/selection/registry.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Resolve an explicitly supplied presentation adapter by type, variant and mode; accepts local adapters as well as library variants.",
+  "origin": {
+    "type": "problem-solving",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Phase 7 implementation; see presentation example and regression checks."
+}

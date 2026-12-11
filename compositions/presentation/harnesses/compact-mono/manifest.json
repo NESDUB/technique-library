@@ -1,0 +1,32 @@
+{
+  "id": "composition.presentation.harness.compact-mono",
+  "name": "Compact Mono harness",
+  "kind": "composition",
+  "domain": "presentation",
+  "tags": [
+    "presentation",
+    "harness",
+    "derived skin"
+  ],
+  "path": "compositions/presentation/harnesses/compact-mono/README.md",
+  "entrypoints": [
+    {
+      "path": "compositions/presentation/harnesses/compact-mono/styles/tokens.css",
+      "runtime": "Browser CSS"
+    },
+    {
+      "path": "compositions/presentation/harnesses/compact-mono/harness.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "A compact monochrome alternative to the Editorial Tension studio or overlay; inherits its functional anatomy.",
+  "origin": {
+    "type": "problem-solving",
+    "cases": []
+  },
+  "dependencies": [
+    "composition.presentation.harness.editorial-tension"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 7 implementation; see presentation example and regression checks."
+}

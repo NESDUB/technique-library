@@ -1,0 +1,33 @@
+{
+  "id": "composition.presentation.layout.full-bleed",
+  "name": "Full-bleed presentation",
+  "kind": "composition",
+  "domain": "presentation",
+  "tags": [
+    "presentation",
+    "full-bleed",
+    "bare"
+  ],
+  "path": "compositions/presentation/layouts/full-bleed/README.md",
+  "entrypoints": [
+    {
+      "path": "compositions/presentation/layouts/full-bleed/styles.css",
+      "runtime": "Browser CSS"
+    },
+    {
+      "path": "compositions/presentation/layouts/full-bleed/mount.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Mount a specimen without a harness. Optional playback control; static specimens have no timeline requirement.",
+  "origin": {
+    "type": "problem-solving",
+    "cases": []
+  },
+  "dependencies": [
+    "runtime.lifecycle.specimen-host",
+    "runtime.interaction.canvas-space"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 7 implementation; see presentation example and regression checks."
+}

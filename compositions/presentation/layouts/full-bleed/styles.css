@@ -1,0 +1,6 @@
+.specimen-bare {position:relative;min-width:0;overflow:hidden;}
+.specimen-bare-viewport {width:100%;height:100%;}
+.specimen-bare .specimen-stage {height:100%;}
+.specimen-bare .specimen-stage > :is(canvas,svg,img,video) {display:block;width:100%;height:100%;object-fit:var(--bare-fit,cover);}
+.specimen-bare-play:not([hidden]) {position:absolute;bottom:16px;left:50%;transform:translateX(-50%);padding:7px 14px;z-index:1;}
+.specimen-bare .specimen-stage:focus-visible {outline:2px solid currentColor;outline-offset:-2px;}

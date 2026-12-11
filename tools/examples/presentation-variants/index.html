@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Presentation variants — one specimen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Work+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="../../../compositions/presentation/harnesses/editorial-tension/styles/tokens.css">
+<link rel="stylesheet" href="../../../compositions/presentation/harnesses/editorial-tension/styles/components.css">
+<link rel="stylesheet" href="../../../compositions/presentation/harnesses/editorial-tension/styles/layout.css">
+<link rel="stylesheet" href="../../../compositions/presentation/harnesses/compact-mono/styles/tokens.css">
+<link rel="stylesheet" href="../../../compositions/presentation/layouts/full-bleed/styles.css">
+<link rel="stylesheet" href="../../../compositions/presentation/specimen-boards/grid/styles.css">
+<style>body{margin:0;background:#202223;color:#e5e5df;font:13px system-ui,sans-serif}.selection-bar{padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid #484a4b}.selection-bar strong{font:500 14px ui-monospace,monospace}.selection-bar label{display:flex;align-items:center;gap:7px}.selection-bar select{font:inherit;color:inherit;background:#292d2f;border:1px solid #64696b;padding:5px 8px;border-radius:3px}.selection-bar small{color:#b4b6b6}#preview{min-width:0}.specimen-board{padding:12px;}</style>
+</head><body>
+<div class="selection-bar"><strong>01 / PRESENTATION</strong><label>Variant <select id="variant"><option value="board">Compare / specimen board</option><option value="editorial-tension">Editorial Tension</option><option value="compact-mono">Compact Mono</option><option value="bare">Full bleed</option></select></label><label>Mode <select id="mode"><option value="studio">Studio</option><option value="overlay">Overlay</option></select></label><small>One renderer · switching mounts a fresh instance</small></div>
+<div id="preview"></div>
+<script src="../../../runtime/state/observable-state/state.js"></script>
+<script src="../../../runtime/parameters/parameter-store/parameters.js"></script>
+<script src="../../../runtime/time/timeline/timeline.js"></script>
+<script src="../../../runtime/lifecycle/specimen-host/host.js"></script>
+<script src="../../../runtime/interaction/canvas-space/canvas-space.js"></script>
+<script src="../../../compositions/presentation/harnesses/editorial-tension/harness.js"></script>
+<script src="../../../compositions/presentation/harnesses/compact-mono/harness.js"></script>
+<script src="../../../compositions/presentation/shared/selection/registry.js"></script>
+<script src="../../../compositions/presentation/layouts/full-bleed/mount.js"></script>
+<script src="../../../compositions/presentation/specimen-boards/grid/mount.js"></script>
+<script src="../editorial-runtime-demo/definition.js"></script>
+<script src="demo.js"></script></body></html>

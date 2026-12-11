@@ -1,0 +1,5 @@
+# Interchangeable presentations demonstration
+
+Open index.html from the repository checkout or serve the repository root. The local renderer definition is shared with the previous Editorial Tension demonstration. The selection bar mounts either Editorial Tension, Compact Mono, bare full bleed, or a two-column comparison board. The two harnesses support studio and overlay. Changing the selection disposes the old presentation and mounts a fresh instance; parameter and timeline state are deliberately reset. In a comparison board, each cell owns independent parameters and playback. Canvas focus + Space toggles its own timeline, not another cell.
+
+The bare viewport optionally exposes a single Play/Pause button here to demonstrate the shared action without harness CSS. In a production bare mount omit playbackControl to hide it. The demo is direct HTML with known local files; not a general assembler or a user-approved new aesthetic. The Compact Mono skin is illustrative. Font network access is optional; system fallbacks work offline.

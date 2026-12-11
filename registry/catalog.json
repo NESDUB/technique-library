@@ -4,6 +4,70 @@
   "generated_from": "resource manifests",
   "resources": [
     {
+      "id": "composition.presentation.board.grid",
+      "name": "Grid specimen board",
+      "kind": "composition",
+      "domain": "presentation",
+      "tags": [
+        "presentation",
+        "board",
+        "multi-instance"
+      ],
+      "path": "compositions/presentation/specimen-boards/grid/README.md",
+      "entrypoints": [
+        {
+          "path": "compositions/presentation/specimen-boards/grid/styles.css",
+          "runtime": "Browser CSS"
+        },
+        {
+          "path": "compositions/presentation/specimen-boards/grid/mount.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Arrange independent specimen definitions and selected presentation adapters in a responsive grid.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [
+        "composition.presentation.selection"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 7 implementation; see presentation example and regression checks."
+    },
+    {
+      "id": "composition.presentation.harness.compact-mono",
+      "name": "Compact Mono harness",
+      "kind": "composition",
+      "domain": "presentation",
+      "tags": [
+        "presentation",
+        "harness",
+        "derived skin"
+      ],
+      "path": "compositions/presentation/harnesses/compact-mono/README.md",
+      "entrypoints": [
+        {
+          "path": "compositions/presentation/harnesses/compact-mono/styles/tokens.css",
+          "runtime": "Browser CSS"
+        },
+        {
+          "path": "compositions/presentation/harnesses/compact-mono/harness.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "A compact monochrome alternative to the Editorial Tension studio or overlay; inherits its functional anatomy.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [
+        "composition.presentation.harness.editorial-tension"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 7 implementation; see presentation example and regression checks."
+    },
+    {
       "id": "composition.presentation.harness.editorial-tension",
       "name": "Editorial Tension harness",
       "kind": "composition",
@@ -44,6 +108,65 @@
       ],
       "status": "implementation-present",
       "evidence": "Reference stylesheet extracted and adapted to instance scope; see demo and test instructions."
+    },
+    {
+      "id": "composition.presentation.layout.full-bleed",
+      "name": "Full-bleed presentation",
+      "kind": "composition",
+      "domain": "presentation",
+      "tags": [
+        "presentation",
+        "full-bleed",
+        "bare"
+      ],
+      "path": "compositions/presentation/layouts/full-bleed/README.md",
+      "entrypoints": [
+        {
+          "path": "compositions/presentation/layouts/full-bleed/styles.css",
+          "runtime": "Browser CSS"
+        },
+        {
+          "path": "compositions/presentation/layouts/full-bleed/mount.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Mount a specimen without a harness. Optional playback control; static specimens have no timeline requirement.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [
+        "runtime.lifecycle.specimen-host",
+        "runtime.interaction.canvas-space"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 7 implementation; see presentation example and regression checks."
+    },
+    {
+      "id": "composition.presentation.selection",
+      "name": "Explicit presentation selection",
+      "kind": "composition",
+      "domain": "presentation",
+      "tags": [
+        "presentation",
+        "selection",
+        "adapters"
+      ],
+      "path": "compositions/presentation/shared/selection/README.md",
+      "entrypoints": [
+        {
+          "path": "compositions/presentation/shared/selection/registry.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Resolve an explicitly supplied presentation adapter by type, variant and mode; accepts local adapters as well as library variants.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 7 implementation; see presentation example and regression checks."
     },
     {
       "id": "methodology.procedural-reconstruction.kinetic-identity-reconstruction",

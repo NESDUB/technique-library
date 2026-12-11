@@ -1,0 +1,32 @@
+{
+  "id": "composition.presentation.board.grid",
+  "name": "Grid specimen board",
+  "kind": "composition",
+  "domain": "presentation",
+  "tags": [
+    "presentation",
+    "board",
+    "multi-instance"
+  ],
+  "path": "compositions/presentation/specimen-boards/grid/README.md",
+  "entrypoints": [
+    {
+      "path": "compositions/presentation/specimen-boards/grid/styles.css",
+      "runtime": "Browser CSS"
+    },
+    {
+      "path": "compositions/presentation/specimen-boards/grid/mount.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Arrange independent specimen definitions and selected presentation adapters in a responsive grid.",
+  "origin": {
+    "type": "problem-solving",
+    "cases": []
+  },
+  "dependencies": [
+    "composition.presentation.selection"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 7 implementation; see presentation example and regression checks."
+}

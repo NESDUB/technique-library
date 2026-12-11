@@ -1,7 +1,7 @@
 # Presentation compositions
 
-Interchangeable presentation systems mount compatible specimens without reimplementing their rendering. Harnesses are one family; layouts, showcases and specimen boards are other possible families. Full-bleed can use none of them.
+Interchangeable presentations mount compatible specimens without reimplementing their rendering. Use the [explicit selection registry](shared/selection/README.md) with loaded adapters or mount directly. [Harness variants](harnesses/README.md) include Editorial Tension and the illustrative Compact Mono skin, each supporting studio and overlay. [Full bleed](layouts/full-bleed/README.md) needs no harness; the [grid specimen board](specimen-boards/grid/README.md) composes independent mounts with mixed variants. Local presentation adapters are first-class and need not be registered as library resources.
 
-Use [shared runtime interaction behavior](../../runtime/README.md) where applicable. Variants own their own style tokens and presentation-specific anatomy. Do not duplicate shared functions or require presentation for independent renderers.
+Use the shared [specimen host](../../runtime/lifecycle/specimen-host/README.md) and [interaction behavior](../../runtime/interaction/canvas-space/README.md) where applicable. The renderer remains independent. The registry selects already-loaded adapters; it does not perform network fetching or HTML assembly. See the [demonstration](../../tools/examples/presentation-variants/index.html).
 
-See [harnesses](harnesses/README.md) and [architecture](../../ARCHITECTURE.md).
+Phase 8 (unified artifact assembly) remains deferred.

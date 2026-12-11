@@ -17,4 +17,4 @@ instance.timeline.play();
 instance.dispose();
 ```
 
-For a static specimen omit timeline; for a project-local renderer use the same shape without a manifest or bypass the host completely. No forced generalization. This contract is implemented for phases 4–6; variant discovery, a generic bundler and automated resolution of compatible presentation compositions are deferred.
+For a static specimen omit timeline; for a project-local renderer use the same shape without a manifest or bypass the host completely. No forced generalization. This contract supports phases 4–7. Choose an already-loaded presentation adapter using the [explicit selection registry](../compositions/presentation/shared/selection/README.md), or mount directly. A board composes independently mounted instances; a project-local adapter need not be registered. Automatic loading and general-purpose bundling remain deferred to phase 8.
