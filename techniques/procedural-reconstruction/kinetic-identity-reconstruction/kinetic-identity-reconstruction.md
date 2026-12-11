@@ -1,6 +1,8 @@
 # Kinetic Identity Reconstruction
 
-**Domain:** Motion design
+**Domain:** Procedural reconstruction
+
+**Workflow position:** Step 2 of 2. A follow-up to [Mechanism-First Procedural Reverse Engineering](../mechanism-first-procedural-reverse-engineering/mechanism-first-procedural-reverse-engineering.md), for when the first implementation matches the composition but not the motion. For a single prompt covering both, use [Mechanism-First Reconstruction (One-Shot)](../mechanism-first-reconstruction-one-shot/mechanism-first-reconstruction-one-shot.md).
 
 ## Definition
 

@@ -7,7 +7,9 @@ See [techniques/README.md](techniques/README.md) for the index.
 | Domain | Term | Definition |
 | --- | --- | --- |
 | Image processing | [Alpha Bounding Box Cropping](techniques/image-processing/alpha-bounding-box-cropping/alpha-bounding-box-cropping.md) | Crop transparent margins to the alpha bounding box, keeping every non-transparent and semi-transparent pixel (including soft shadows), with no rescaling or resampling. |
-| Motion design | [Kinetic Identity Reconstruction](techniques/motion-design/kinetic-identity-reconstruction/kinetic-identity-reconstruction.md) | Reverse-engineer a reference animation's easing, springs, choreography and secondary motion into parameterized, calibrated transition recipes instead of per-frame coordinates. |
+| Procedural reconstruction | [Mechanism-First Procedural Reverse Engineering](techniques/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/mechanism-first-procedural-reverse-engineering.md) | Treat a reference as the output of a system; infer, implement and calibrate the generating mechanisms instead of copying the visual result. |
+| Procedural reconstruction | [Kinetic Identity Reconstruction](techniques/procedural-reconstruction/kinetic-identity-reconstruction/kinetic-identity-reconstruction.md) | Follow-up: reverse-engineer a reference animation's easing, springs, choreography and secondary motion into parameterized, calibrated transition recipes. |
+| Procedural reconstruction | [Mechanism-First Reconstruction (One-Shot)](techniques/procedural-reconstruction/mechanism-first-reconstruction-one-shot/mechanism-first-reconstruction-one-shot.md) | Both of the above in one prompt, with motion treated as a first-class mechanism from the start. |
 
 ---
 
