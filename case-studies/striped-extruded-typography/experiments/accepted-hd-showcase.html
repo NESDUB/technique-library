@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Striped Extruded Typography</title>
+<style>html,body{margin:0;min-height:100%;}#showcase-root{min-width:0;}</style>
+<style>
+/* Canonical Editorial Tension tokens extracted from Gaussian studio; edit here. */
+.et-harness {
+      --surface-dark: #282828;
+      --ink-dark: #F0EFE9;
+      --surface-light: #C9C8C0;
+      --ink-light: #1A1A19;
+      --font-sans: "Work Sans", system-ui, sans-serif;
+      --font-mono: "Roboto Mono", ui-monospace, monospace;
+
+      --et-base-size: 28px;
+      --et-rail-size: 13.4px; /* 0.48x */
+      --et-primary-weight: 600;
+      --et-secondary-weight: 300;
+      --et-secondary-ink: 0.62;
+      --et-rail-ink: 0.46;
+      --et-tracking: -0.025em;
+      --et-gap: 10px;
+
+      /* Compact Pill & Dropdown Scale */
+      --pill-size: 12px;
+      --pill-rail-size: 10.5px;
+      --pill-gap: 6px;
+      --radius: 2px;
+      --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+      --et-gutter: 32px;
+  --et-header-top: 24px;
+  --et-header-bottom: 22px;
+  --et-main-top: 25px;
+  --et-main-bottom: 36px;
+  --et-main-max: 1800px;
+  --et-control-height: 28px;
+  --et-panel-title-size: 16px;
+  --et-field-gap: 15px;
+  --et-slider-track: 2px;
+  --et-slider-thumb: 8px;
+  --et-pill-blur: 14px;
+  --et-panel-blur: 18px;
+  --et-dock-bottom: 20px;
+  --et-menu-offset: 6px;
+}
+.et-harness.surface--dark {
+      --surface: var(--surface-dark);
+      --ink: var(--ink-dark);
+      --hairline: color-mix(in srgb, var(--ink-dark) 12%, transparent);
+      --pill-bg: color-mix(in srgb, var(--ink-dark) 7%, transparent);
+      --pill-bg-active: color-mix(in srgb, var(--ink-dark) 12%, transparent);
+      --pill-border-active: color-mix(in srgb, var(--ink-dark) 18%, transparent);
+      --pill-solid-bg: color-mix(in srgb, var(--ink-dark) 92%, transparent);
+      --menu-bg: color-mix(in srgb, var(--surface-dark) 82%, var(--ink-dark) 4%);
+      --menu-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+      --dock-bg: color-mix(in srgb, var(--surface-dark) 78%, transparent);
+      --dock-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+      --bead-glow: 0 0 6px 1px color-mix(in srgb, var(--ink-dark) 48%, transparent);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .et-harness.surface--light {
+      --surface: var(--surface-light);
+      --ink: var(--ink-light);
+      --hairline: color-mix(in srgb, var(--ink-light) 14%, transparent);
+      --pill-bg: color-mix(in srgb, var(--ink-light) 6%, transparent);
+      --pill-bg-active: color-mix(in srgb, var(--ink-light) 11%, transparent);
+      --pill-border-active: color-mix(in srgb, var(--ink-light) 16%, transparent);
+      --pill-solid-bg: color-mix(in srgb, var(--ink-light) 88%, transparent);
+      --menu-bg: color-mix(in srgb, var(--surface-light) 86%, var(--ink-light) 3%);
+      --menu-shadow: 0 16px 38px rgba(26, 26, 25, 0.14);
+      --dock-bg: color-mix(in srgb, var(--surface-light) 80%, transparent);
+      --dock-shadow: 0 14px 36px rgba(26, 26, 25, 0.14);
+      --bead-glow: 0 0 5px 1px color-mix(in srgb, var(--ink-light) 22%, transparent);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .et-harness.surface--dark ::selection {
+      background-color: var(--ink-dark);
+      color: var(--surface-dark);
+    }
+
+    .et-harness.surface--light ::selection {
+      background-color: var(--ink-light);
+      color: var(--surface-light);
+    }
+
+    
+
+</style>
+<style>
+/* Original component rules scoped to the variant and outside specimen-owned artwork. */
+@scope (.et-harness) to (.specimen-stage) {
+.glass-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--pill-gap);
+      padding: 6px 10px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--pill-bg);
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(var(--et-pill-blur));
+      -webkit-backdrop-filter: blur(var(--et-pill-blur));
+      transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        color 0.2s ease;
+    }
+
+    /* Zero-jitter Work Sans label reserving 600-weight width */
+    .pill-label {
+      display: inline-grid;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: var(--pill-size);
+      letter-spacing: var(--et-tracking);
+      line-height: 1;
+      text-align: left;
+    }
+
+    .pill-label-text,
+    .pill-label::after {
+      grid-area: 1 / 1;
+    }
+
+    .pill-label::after {
+      content: attr(data-label);
+      font-weight: var(--et-primary-weight);
+      visibility: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Resting state: 300 weight @ 62% ink */
+    .pill-label-text {
+      font-weight: var(--et-secondary-weight);
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+      transition: color 0.18s ease, font-weight 0.15s ease;
+    }
+
+    /* Monospace rail metadata inside pills (indices, shortcuts, arrows, counts) */
+    .pill-mono,
+    .arrow {
+      font-family: var(--font-mono);
+      font-size: var(--pill-rail-size);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      line-height: 1;
+      display: inline-block;
+      transition: transform 0.2s var(--ease-optical), color 0.18s ease;
+    }
+
+    /* Geometric 1px dropdown chevron */
+    .pill-chevron {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      transition: transform 0.22s var(--ease-optical), color 0.18s ease;
+    }
+
+    /* Active / Open Trigger State: shifts to 600 weight @ 100% ink + 1px inset frame */
+    .glass-pill.is-active,
+    .glass-pill[aria-expanded="true"] {
+      background: var(--pill-bg-active);
+      box-shadow: inset 0 0 0 1px var(--pill-border-active);
+    }
+
+    .glass-pill.is-active .pill-label-text,
+    .glass-pill[aria-expanded="true"] .pill-label-text {
+      font-weight: var(--et-primary-weight);
+      color: var(--ink);
+    }
+
+    .glass-pill.is-active .pill-mono,
+    .glass-pill.is-active .arrow,
+    .glass-pill.is-active .pill-chevron,
+    .glass-pill[aria-expanded="true"] .pill-mono,
+    .glass-pill[aria-expanded="true"] .arrow,
+    .glass-pill[aria-expanded="true"] .pill-chevron {
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    .glass-pill[aria-expanded="true"] .pill-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hover Inversion */
+    .glass-pill:hover {
+      background: var(--ink);
+      box-shadow: none;
+    }
+
+    .glass-pill:hover .pill-label-text {
+      color: var(--surface);
+    }
+
+    .glass-pill:hover .pill-mono,
+    .glass-pill:hover .pill-chevron {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    .glass-pill:hover .arrow {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+      transform: translate(1px, -1px);
+    }
+
+    .glass-pill:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Solid Primary CTA Variant */
+    .glass-pill--solid {
+      background: var(--pill-solid-bg);
+    }
+
+    .glass-pill--solid .pill-label-text {
+      font-weight: var(--et-primary-weight);
+      color: var(--surface);
+    }
+
+    .glass-pill--solid:hover {
+      background: color-mix(in srgb, var(--ink) 74%, transparent);
+    }
+
+    .glass-pill--solid:hover .pill-label-text {
+      color: var(--surface);
+    }
+
+    /* =========================================================================
+       DROPDOWN MENU PANEL & ITEM ARCHITECTURE
+       ========================================================================= */
+    .et-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glass-menu {
+      position: absolute;
+      top: calc(100% + var(--et-menu-offset));
+      left: 0;
+      z-index: 30;
+      min-width: 212px;
+      padding: 4px;
+      border-radius: var(--radius);
+      background: var(--menu-bg);
+      box-shadow:
+        inset 0 0 0 1px var(--pill-border-active),
+        var(--menu-shadow);
+      backdrop-filter: blur(var(--et-panel-blur));
+      -webkit-backdrop-filter: blur(var(--et-panel-blur));
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform-origin: top left;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        opacity 0.18s var(--ease-optical),
+        transform 0.22s var(--ease-optical),
+        visibility 0.18s linear;
+    }
+
+    .glass-menu--right {
+      left: auto;
+      right: 0;
+      transform-origin: top right;
+    }
+
+    .et-dropdown[data-open="true"] .glass-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Quiet Mono Section Label inside Dropdown */
+    .menu-section-label {
+      padding: 5px 8px 3px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      user-select: none;
+    }
+
+    /* 1px Hairline Divider inside Dropdown */
+    .menu-divider {
+      height: 1px;
+      margin: 3px 4px;
+      background: var(--hairline);
+    }
+
+    /* Menu Item Row: inherits the exact .glass-pill geometry & inversion */
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 6px 8px;
+      border: none;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--ink);
+      line-height: 1;
+      cursor: pointer;
+      text-align: left;
+      transition:
+        background-color 0.16s ease,
+        box-shadow 0.16s ease,
+        color 0.16s ease;
+    }
+
+    .menu-item:focus-visible {
+      outline: none;
+    }
+
+    /* Selected Menu Row: 600 weight @ 100% ink + frosted active pill frame */
+    .menu-item.is-selected {
+      background: var(--pill-bg-active);
+      box-shadow: inset 0 0 0 1px var(--pill-border-active);
+    }
+
+    .menu-item.is-selected .pill-label-text {
+      font-weight: var(--et-primary-weight);
+      color: var(--ink);
+    }
+
+    .menu-item.is-selected .pill-mono,
+    .menu-item.is-selected .arrow {
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    /* Hover & Keyboard-Active Row: Crisp Surface/Ink Inversion */
+    .menu-item:hover,
+    .menu-item.is-highlighted {
+      background: var(--ink);
+      box-shadow: none;
+    }
+
+    .menu-item:hover .pill-label-text,
+    .menu-item.is-highlighted .pill-label-text {
+      color: var(--surface);
+    }
+
+    .menu-item:hover .pill-mono,
+    .menu-item.is-highlighted .pill-mono {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+    }
+
+    .menu-item:hover .arrow,
+    .menu-item.is-highlighted .arrow {
+      color: color-mix(in srgb, var(--surface) calc(var(--et-secondary-ink) * 100%), transparent);
+      transform: translate(1px, -1px);
+    }
+
+    /* Optical Active Bead (Select Menu) */
+    .optical-bead {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: transparent;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .menu-item.is-selected .optical-bead {
+      background: var(--ink);
+      box-shadow: var(--bead-glow);
+    }
+
+    .menu-item:hover .optical-bead,
+    .menu-item.is-highlighted .optical-bead {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .menu-item.is-selected:hover .optical-bead,
+    .menu-item.is-selected.is-highlighted .optical-bead {
+      background: var(--surface);
+      box-shadow: none;
+    }
+
+    /* Minimal Hairline Detent Box (Multi-Select Filter Menu) */
+    .filter-box {
+      width: 9px;
+      height: 9px;
+      border-radius: 1px;
+      border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .filter-box::after {
+      content: "";
+      width: 3px;
+      height: 3px;
+      border-radius: 0.5px;
+      background: transparent;
+      transition: background-color 0.16s ease;
+    }
+
+    .menu-item.is-selected .filter-box {
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .menu-item.is-selected .filter-box::after {
+      background: var(--surface);
+    }
+
+    .menu-item:hover .filter-box,
+    .menu-item.is-highlighted .filter-box {
+      border-color: color-mix(in srgb, var(--surface) 60%, transparent);
+    }
+
+    .menu-item.is-selected:hover .filter-box,
+    .menu-item.is-selected.is-highlighted .filter-box {
+      border-color: var(--surface);
+      background: var(--surface);
+    }
+
+    .menu-item.is-selected:hover .filter-box::after,
+    .menu-item.is-selected.is-highlighted .filter-box::after {
+      background: var(--ink);
+    }
+
+    /* Menu Footer Bar (Filter Reset & Telemetry) */
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 6px 2px;
+      margin-top: 2px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .menu-micro-btn {
+      border: none;
+      background: transparent;
+      padding: 3px 5px;
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-secondary-ink) * 100%), transparent);
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .menu-micro-btn:hover {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* =========================================================================
+       SURFACE META RAIL & ANATOMY GUIDES
+       ========================================================================= */
+    .surface-rail {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ink) calc(var(--et-rail-ink) * 100%), transparent);
+      user-select: none;
+    }
+
+    .guide-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 6px;
+      border-radius: var(--radius);
+      background: var(--pill-bg);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+      color: color-mix(in srgb, var(--ink) 68%, transparent);
+    }
+
+    /* =========================================================================
+       BOTTOM-CENTER FROSTED PILL DOCK CONTAINER
+       ========================================================================= */
+    .et-dock {
+      position: absolute;
+      bottom: var(--et-dock-bottom);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--pill-gap);
+      padding: 6px;
+      max-width: 94vw;
+      border-radius: var(--radius);
+      background: var(--dock-bg);
+      box-shadow:
+        inset 0 0 0 1px var(--pill-border-active),
+        var(--dock-shadow);
+      backdrop-filter: blur(var(--et-panel-blur));
+      -webkit-backdrop-filter: blur(var(--et-panel-blur));
+      transition: background-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+    }
+
+    .et-dock-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--pill-border-active);
+      flex-shrink: 0;
+    }
+
+    /* Ensure dropdown menus stay comfortably inside mobile viewports */
+    @media (max-width: 640px) {
+      .glass-menu--right {
+        left: 0;
+        right: auto;
+        transform-origin: top left;
+      }
+    }
+  
+
+}
+
+</style>
+<style>
+/* Original studio layout with instance scoping and optional overlay. */
+@scope (.et-harness) to (.specimen-stage) {
+/* Gaussian Studio layout — surface and controls only. */
+
+
+:scope { position:relative; min-width:0; font:400 12px var(--font-sans); -webkit-font-smoothing:antialiased; }
+.et-header { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:var(--et-header-top) var(--et-gutter) var(--et-header-bottom); border-bottom:1px solid var(--hairline); }
+.identity { display:grid; gap:7px; }
+.rail, small, output { font:400 var(--pill-rail-size)/1.4 var(--font-mono); color:color-mix(in srgb,var(--ink) 46%,transparent); font-variant-numeric:tabular-nums; }
+h1 { margin:0; font:600 var(--et-base-size)/1.06 var(--font-sans); letter-spacing:var(--et-tracking); }
+h1 span { font-weight:300; color:color-mix(in srgb,var(--ink) 62%,transparent); }
+.header-right { display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+.et-main { max-width:var(--et-main-max); margin:auto; padding:var(--et-main-top) var(--et-gutter) var(--et-main-bottom); }
+.bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:13px; }
+.bar-spacer { flex:1; }
+.tool-divider { width:1px; height:15px; background:var(--hairline); margin:0 3px; }
+button,input,select { font:inherit; }
+button { -webkit-tap-highlight-color:transparent; }
+.glass-pill { min-height:var(--et-control-height); white-space:nowrap; }
+.et-text { min-width:150px; flex:1 1 175px; max-width:340px; border:0; border-radius:var(--radius); background:var(--pill-bg); color:var(--ink); padding:7px 10px; height:var(--et-control-height); box-shadow:inset 0 0 0 1px var(--hairline); font:500 12px var(--font-sans); letter-spacing:var(--et-tracking); }
+.et-text:focus { outline:1px solid var(--ink); outline-offset:1px; }
+.frame { border:1px solid var(--hairline); overflow:hidden; background:var(--et-art-bg,transparent); }
+
+.footer { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0 19px; }
+.controls { display:grid; grid-template-columns:repeat(var(--et-columns,3),minmax(0,1fr)); border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); }
+.group { padding:21px 24px 14px; min-width:0; }
+.group:first-child { padding-left:0; }
+.group:last-child { padding-right:0; }
+.group+.group { border-left:1px solid var(--hairline); }
+.group h2 { font:600 var(--et-panel-title-size)/1.2 var(--font-sans); letter-spacing:var(--et-tracking); margin:0 0 21px; display:flex; align-items:baseline; gap:9px; }
+.group h2 .rail { font-size:var(--pill-rail-size); }
+.field { margin-bottom:var(--et-field-gap); }
+.field label { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:5px; font:300 12px var(--font-sans); color:color-mix(in srgb,var(--ink) 75%,transparent); }
+.field output { color:color-mix(in srgb,var(--ink) 62%,transparent); }
+input[type=range] { appearance:none; -webkit-appearance:none; width:100%; margin:0; height:14px; background:transparent; cursor:ew-resize; display:block; }
+input[type=range]::-webkit-slider-runnable-track { height:var(--et-slider-track); background:color-mix(in srgb,var(--ink) 18%,transparent); border-radius:1px; }
+input[type=range]::-moz-range-track { height:var(--et-slider-track); background:color-mix(in srgb,var(--ink) 18%,transparent); }
+input[type=range]::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:var(--et-slider-thumb); height:var(--et-slider-thumb); border:0; background:var(--ink); border-radius:2px; margin-top:-3px; }
+input[type=range]::-moz-range-thumb { width:var(--et-slider-thumb); height:var(--et-slider-thumb); border:0; border-radius:2px; background:var(--ink); }
+input[type=range]:focus-visible { outline:1px solid var(--ink); outline-offset:3px; }
+
+details { margin-top:17px; color:color-mix(in srgb,var(--ink) 62%,transparent); line-height:1.55; max-width:740px; }
+summary { cursor:pointer; font-weight:500; color:var(--ink); }
+.et-dropdown .glass-menu { transition-property:opacity,transform; max-height:min(65vh,420px); overflow:auto; min-width:180px; }
+.menu-item { min-height:var(--et-control-height); }
+.menu-item:focus-visible { background:var(--ink); color:var(--surface); }
+.menu-item:focus-visible .pill-label-text,.menu-item:focus-visible .pill-mono { color:var(--surface); }
+.native-select { display:none; }
+.et-dropdown[data-open="false"] .glass-menu { max-width:0; min-width:0; width:0; padding:0; overflow:hidden; }
+#status { white-space:nowrap; }
+:scope.showcase .et-header,:scope.showcase .bar,:scope.showcase .footer,:scope.showcase .controls,:scope.showcase details { display:none; }
+:scope.showcase .et-main { padding:0; max-width:none; display:flex; align-items:center; min-height:100vh; background:var(--et-art-bg,transparent); }
+:scope.showcase .frame { border:none; width:100%; }
+@media(max-width:850px) { .et-header {padding:18px 20px;} .et-main{padding:20px;} .group{padding:17px 15px 10px;} .bar-spacer{display:none;} }
+@media(max-width:600px) { .et-header {align-items:flex-start; padding:16px;} h1{font-size:23px;} h1 span{display:block;} .header-right{gap:7px; flex-direction:column; align-items:flex-end;} .et-main{padding:16px;} .controls{grid-template-columns:1fr;} .group,.group:first-child,.group:last-child{padding:16px 0 8px;} .group+.group{border-left:0;border-top:1px solid var(--hairline);} .et-text{max-width:none;flex-basis:100%;} .footer{flex-wrap:wrap;} .tool-divider{display:none;} .et-dropdown .glass-menu{min-width:160px;} }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
+
+*, *::before, *::after { box-sizing:border-box; }
+[hidden] { display:none!important; }
+.et-toggle { accent-color:var(--ink); margin:0; }
+.et-toggle-label { display:inline-flex; align-items:center; gap:6px; }
+.et-dock .glass-menu { top:auto; bottom:calc(100% + var(--et-menu-offset)); transform-origin:bottom left; }
+.et-dock .field { min-width:100px; width:140px; margin:0 6px; }
+.et-dock .field label { margin-bottom:2px; }
+.et-dock .et-text { min-width:80px; width:120px; }
+.glass-pill:disabled, .menu-item:disabled { opacity:.4; cursor:not-allowed; }
+.et-header small, .footer small { white-space:normal; }
+:scope.et-overlay { min-height:100dvh; }
+:scope.et-overlay .frame { position:absolute; inset:0; border:none; }
+:scope.et-overlay .et-dock { z-index:40; }
+:scope.showcase .et-main { padding:0; min-height:100dvh; }
+:scope.showcase .frame { max-height:100dvh; }
+.frame:focus-visible { outline:1px solid var(--ink); outline-offset:2px; }
+
+}
+.et-harness .specimen-stage > :is(canvas,svg,img,video) { display:block;width:100%;height:auto; }
+.et-harness.et-overlay .specimen-stage {height:100%;}
+.et-harness.et-overlay .specimen-stage > :is(canvas,svg,img,video) {height:100%;object-fit:var(--et-fit,contain);}
+.et-harness.showcase .specimen-stage > :is(canvas,svg,img,video) {max-height:100dvh;object-fit:var(--et-fit,contain);}
+
+.et-harness .bar > .et-time {min-width:130px;flex:0 1 180px;margin:0 8px;}
+.et-harness .et-dock {max-width:min(94%,94vw);}
+
+</style>
+</head><body>
+<main id="showcase-root"></main>
+<script>
+/* Explicit, instance-local presentation selection. No implicit registration. */
+function createPresentationRegistry(entries) {
+  const adapters=new Map();
+  const valid=value=>typeof value==="string"&&/^[a-z][a-z0-9-]*$/.test(value);
+  if(!Array.isArray(entries))throw Error("Expected presentation adapters");
+  for(const raw of entries){
+    if(!valid(raw?.id)||!valid(raw.type)||typeof raw.mount!=="function"||adapters.has(raw.id))throw Error("Invalid or duplicate presentation adapter");
+    const modes=raw.modes||[];
+    if(!Array.isArray(modes)||!modes.every(valid)||new Set(modes).size!==modes.length)throw Error("Invalid presentation modes");
+    adapters.set(raw.id,Object.freeze({id:raw.id,type:raw.type,modes:Object.freeze([...modes]),mount:raw.mount}));
+  }
+  function resolve(selection){
+    if(!selection||!valid(selection.type)||!valid(selection.variant))throw Error("Explicit presentation type and variant required");
+    const adapter=adapters.get(selection.variant);
+    if(!adapter||adapter.type!==selection.type)throw Error("Unknown or incompatible presentation: "+selection.variant);
+    const mode=selection.mode??adapter.modes[0];
+    if(mode!==undefined&&!adapter.modes.includes(mode))throw Error("Unsupported presentation mode: "+mode);
+    return {adapter,mode};
+  }
+  return Object.freeze({
+    list:()=>Object.freeze([...adapters.values()].map(({id,type,modes})=>Object.freeze({id,type,modes}))),
+    mount(container,definition,selection,options={}){
+      const {adapter,mode}=resolve(selection);
+      if(Object.hasOwn(options,"mode"))throw Error("Declare mode in presentation selection only");
+      const mounted=adapter.mount(container,definition,{...options,...(mode===undefined?{}:{mode})});
+      if(!mounted?.shell||!mounted.host||typeof mounted.dispose!=="function"){
+        mounted?.dispose?.();throw Error("Adapter must return shell, host and dispose");
+      }
+      return mounted;
+    }
+  });
+}
+
+</script>
+<script>
+/* Directional orthographic extrusion of a rasterized ray-space face. */
+function raySpaceFrame(w,h,dx,dy){
+  if(!(Number.isFinite(dx)&&dx>0&&Number.isFinite(dy)))throw Error("Invalid extrusion vector");
+  const k=dy/dx,pad=Math.ceil(Math.abs(k)*w)+4;
+  return {k,shift:k>0?pad:0,rh:h+pad,depthPx:dx};
+}
+function scanRaySpaceDepth(alpha,w,rh,depthPx){
+  if(alpha.length!==4*w*rh||!(depthPx>0))throw Error("Invalid ray-space face");
+  const depth=new Float32Array(w*rh);depth.fill(2);
+  for(let y=0;y<rh;y++){
+    let edge=-1e9,base=y*w;
+    for(let x=0;x<w;x++){
+      let i=base+x,a=alpha[4*i+3]/255;
+      if(a>=.5){
+        let next=x+1<w?alpha[4*(i+1)+3]/255:0;
+        edge=x+(next<.5?Math.min(1,(a-.5)/Math.max(a-next,1e-6)):0);
+        depth[i]=0;
+      }else if(x-edge<=depthPx){depth[i]=(x-edge)/depthPx;}
+    }
+  }
+  return depth;
+}
+function sampleRaySpaceDepth(depth,w,rh,k,shift,x,y){
+  const sy=Math.round(y-k*x+shift);
+  return sy>=0&&sy<rh?depth[sy*w+x]:2;
+}
+</script>
+<script>
+/* Periodic depth-banded material and its calibrated yellow/black profile. */
+const periodicDepthStripeProfile=Object.freeze({
+  stripe_count:15.36,gap_duty:0.343,phase:0.7,background:"#f9ff4e",ink:"#181801"
+});
+function periodicDepthStripeInk(z,cycles,gap,phase){
+  return z<=1&&(z===0||(z*cycles+phase)%1>=gap);
+}
+</script>
+<script>
+
+/* Supersampled ray-space rendering with bounded-height tiles.
+   Geometry stays in logical units; pixels integrate projected coverage. */
+function renderExtrusionCoverage(doc,target,W,H,p,glyphs,o,font,bg,ink,scale,aa){
+  const w=W*scale,h=H*scale,S=scale*aa,nw=w*aa,nh=h*aa;
+  const k=p.depth_y/p.depth_x,D=p.depth_x*S;
+  const coverage=new Float32Array(w*h);
+  const shade=p.view==="depth"?new Float32Array(w*h):null;
+  const sigma=p.roundness*S,halo=Math.ceil(4*sigma)+4;
+  const pad=halo+4;
+  // Conservative bounds in the actual ray coordinates, not the screen axes.
+  let xmin=Infinity,xmax=-Infinity,qmin=Infinity,qmax=-Infinity;
+  for(const g of glyphs)for(const x of [g.left,g.right])for(const y of [g.top,g.bottom]){
+    const X=S*(o.x+o.sx*x);
+    const q=S*(o.y-k*o.x+(p.shear-k)*o.sx*x+o.sy*y);
+    xmin=Math.min(xmin,X);xmax=Math.max(xmax,X);
+    qmin=Math.min(qmin,q);qmax=Math.max(qmax,q);
+  }
+  const left=Math.floor(xmin-pad),right=Math.min(nw,Math.ceil(xmax+D+pad));
+  const top=Math.floor(qmin-pad),bottom=Math.ceil(qmax+pad);
+  const tileWidth=Math.max(0,Math.min(right,Math.ceil(xmax+pad))-left);
+  const mask=doc.createElement("canvas"),filtered=doc.createElement("canvas");
+  const m=mask.getContext("2d",{willReadFrequently:true});
+  const f=filtered.getContext("2d",{willReadFrequently:true});
+  // Precompute the vertical projection of each ray column. Fractional
+  // coverage is distributed between neighboring sample rows.
+  const xStart=Math.max(0,left);
+  const shifts=new Int32Array(Math.max(0,right-xStart));
+  const frac=new Float32Array(shifts.length),cols=new Int32Array(shifts.length);
+  for(let j=0;j<shifts.length;j++){
+    const x=xStart+j,v=k*(x+.5);
+    shifts[j]=Math.floor(v);frac[j]=v-shifts[j];cols[j]=Math.floor(x/aa);
+  }
+  const tileRows=128;
+  if(tileWidth>0&&right>xStart&&p.text.trim()){
+    for(let q0=top;q0<bottom;q0+=tileRows){
+      const rows=Math.min(tileRows,bottom-q0),height=rows+2*halo;
+      mask.width=filtered.width=tileWidth;mask.height=filtered.height=height;
+      m.font=font;m.textBaseline="alphabetic";m.fillStyle="#fff";
+      m.setTransform(S*o.sx,S*(p.shear-k)*o.sx,0,S*o.sy,
+                     S*o.x-left,S*(o.y-k*o.x)-q0+halo);
+      for(const g of glyphs)m.fillText(g.c,g.advance,0);
+      f.filter=sigma>0?`blur(${sigma}px)`:"none";f.drawImage(mask,0,0);
+      f.filter="none";
+      const alpha=f.getImageData(0,halo,tileWidth,rows).data;
+      for(let r=0;r<rows;r++){
+        const q=q0+r,base=r*tileWidth;
+        let edge=-Infinity;
+        for(let x=left;x<right;x++){
+          const u=x-left;
+          const a=u<tileWidth?alpha[4*(base+u)+3]/255:0;
+          let z=2;
+          if(a>=.5){
+            const next=u+1<tileWidth?alpha[4*(base+u+1)+3]/255:0;
+            edge=x+(next<.5?Math.min(1,(a-.5)/Math.max(a-next,1e-6)):0);
+            z=0;
+          }else if(x-edge<=D){z=(x-edge)/D;}
+          if(x<xStart||z>1)continue;
+          if(p.view==="mask"&&z!==0)continue;
+          if(p.view==="material"&&!periodicDepthStripeInk(z,p.stripe_count,p.gap_duty,p.phase))continue;
+          const j=x-xStart,y=q+shifts[j],v=frac[j],col=cols[j];
+          // Integrate sample coverage after shear; do not round the depth
+          // lookup or interpolate between the empty sentinel and real depth.
+          const a0=1-v,a1=v;
+          if(y>=0&&y<nh){
+            const index=Math.floor(y/aa)*w+col;
+            coverage[index]+=a0;if(shade)shade[index]+=a0*(1-z);
+          }
+          if(y+1>=0&&y+1<nh&&a1>0){
+            const index=Math.floor((y+1)/aa)*w+col;
+            coverage[index]+=a1;if(shade)shade[index]+=a1*(1-z);
+          }
+        }
+      }
+    }
+  }
+  mask.width=mask.height=filtered.width=filtered.height=0;
+  target.width=w;target.height=h;
+  const ctx=target.getContext("2d",{alpha:false}),im=ctx.createImageData(w,h),out=im.data;
+  const norm=1/(aa*aa);
+  for(let i=0;i<coverage.length;i++){
+    const c=Math.min(1,Math.max(0,coverage[i]*norm)),j=i*4;
+    if(shade){
+      const v=255*shade[i]*norm;
+      out[j]=bg[0]*(1-c)+v;out[j+1]=bg[1]*(1-c)+v;out[j+2]=bg[2]*(1-c)+v;
+    }else{
+      out[j]=bg[0]+(ink[0]-bg[0])*c;
+      out[j+1]=bg[1]+(ink[1]-bg[1])*c;
+      out[j+2]=bg[2]+(ink[2]-bg[2])*c;
+    }
+    out[j+3]=255;
+  }
+  ctx.putImageData(im,0,0);
+}
+
+
+/* Striped Extruded Typography — complete static reference-derived subject. */
+const stripedExtrudedTypography=(()=>{
+const W=600,H=450;
+const parameters=[{"id":"text","label":"Specimen","type":"text","default":"Ba"},{"id":"font","label":"Typeface","type":"enum","default":"DejaVu Sans","options":["DejaVu Sans","Arial","Helvetica","Inter","Roboto","Noto Sans","FreeSans","Verdana","Georgia","monospace"]},{"id":"weight","label":"Weight","type":"enum","default":"400","options":["300","400","500","600","700","800","900"]},{"id":"view","label":"Display","type":"enum","default":"material","options":[{"value":"material","label":"Striped material"},{"value":"depth","label":"Depth field"},{"value":"mask","label":"Face mask"}]},{"id":"scale_x","label":"Horizontal scale","type":"number","default":0.849,"min":0.3,"max":1.4,"step":0.001,"decimals":3,"group":"Projection"},{"id":"scale_y","label":"Vertical scale","type":"number","default":1.186,"min":0.4,"max":1.8,"step":0.001,"decimals":3,"group":"Projection"},{"id":"tracking","label":"Tracking","type":"number","default":-5.9,"min":-45,"max":50,"step":0.1,"decimals":1,"group":"Projection"},{"id":"shear","label":"Face shear","type":"number","default":0.553,"min":-0.2,"max":1,"step":0.001,"decimals":3,"group":"Projection"},{"id":"depth_x","label":"Depth X","type":"number","default":96.6,"min":10,"max":180,"step":0.1,"decimals":1,"group":"Projection"},{"id":"depth_y","label":"Depth Y","type":"number","default":-52.8,"min":-120,"max":60,"step":0.1,"decimals":1,"group":"Projection"},{"id":"offset_x","label":"Offset X","type":"number","default":0,"min":-100,"max":100,"step":0.1,"decimals":1,"group":"Projection"},{"id":"offset_y","label":"Offset Y","type":"number","default":0,"min":-100,"max":100,"step":0.1,"decimals":1,"group":"Projection"},{"id":"stripe_count","label":"Stripe cycles","type":"number","default":periodicDepthStripeProfile.stripe_count,"min":1,"max":40,"step":0.01,"decimals":2,"group":"Material"},{"id":"gap_duty","label":"Gap fraction","type":"number","default":periodicDepthStripeProfile.gap_duty,"min":0.02,"max":0.85,"step":0.001,"decimals":3,"group":"Material"},{"id":"phase","label":"Stripe phase","type":"number","default":periodicDepthStripeProfile.phase,"min":0,"max":1,"step":0.001,"decimals":3,"group":"Material"},{"id":"roundness","label":"Corner smoothing","type":"number","default":0.22,"min":0,"max":6,"step":0.01,"decimals":2,"group":"Material"},{"id":"background","label":"Surface hex","type":"text","default":periodicDepthStripeProfile.background,"group":"Material"},{"id":"ink","label":"Ink hex","type":"text","default":periodicDepthStripeProfile.ink,"group":"Material"},{"id":"exportResolution","label":"PNG resolution","type":"enum","default":"8","options":[{"value":"4","label":"2400 × 1800"},{"value":"6","label":"3600 × 2700"},{"value":"8","label":"4800 × 3600"}],"group":"Output"}];
+return Object.freeze({
+  parameters,exports:["png"],
+  create({stage,signal,invalidate}){
+    const doc=stage.ownerDocument,canvas=doc.createElement("canvas");
+    canvas.width=W*4;canvas.height=H*4;canvas.setAttribute("aria-label","Striped Extruded Typography");
+    stage.append(canvas);
+    const mask=doc.createElement("canvas"),mctx=mask.getContext("2d");
+    let lastKey="",pending=null,frame=0,fontEpoch=0;
+    const win=doc.defaultView;
+    const validHex=(value,fallback)=>/^#[0-9a-f]{6}$/i.test(value)?value:fallback;
+function cssFont(p){return `${p.weight} 256px ${p.font==='monospace'?'monospace':`"${p.font.replace(/["\\]/g,'')}"`}, Arial, sans-serif`}
+function layout(p){mctx.font=cssFont(p);let advance=0,glyphs=[];for(const c of Array.from(p.text||' ')){let m=mctx.measureText(c);glyphs.push({c,advance,left:advance-m.actualBoundingBoxLeft,right:advance+m.actualBoundingBoxRight,top:-m.actualBoundingBoxAscent,bottom:m.actualBoundingBoxDescent});advance+=m.width+p.tracking}return glyphs}
+function origin(p,glyphs){let sx=p.scale_x,sy=p.scale_y,k=p.shear;const bounds=(gx,gy)=>{let xs=[],ys=[];for(const g of glyphs){for(const x of [g.left,g.right])for(const y of [g.top,g.bottom]){xs.push(x*gx);ys.push(k*x*gx+y*gy)}}return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]};let b=bounds(sx,sy);let fit=Math.min(1,(W-64-p.depth_x)/Math.max(1,b[1]-b[0]),(H-42-Math.abs(p.depth_y))/Math.max(1,b[3]-b[2]));sx*=fit;sy*=fit;b=bounds(sx,sy);let x=301-(b[0]+b[1]+p.depth_x)/2+p.offset_x,y=221-(b[2]+b[3]+p.depth_y)/2+p.offset_y;return {x,y,sx,sy}}
+function parseHex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+
+function draw(target,p,scale,aa){
+  const glyphs=layout(p),o=origin(p,glyphs);
+  const bg=parseHex(validHex(p.background,periodicDepthStripeProfile.background));
+  const ink=parseHex(validHex(p.ink,periodicDepthStripeProfile.ink));
+  renderExtrusionCoverage(doc,target,W,H,p,glyphs,o,cssFont(p),bg,ink,scale,aa);
+}
+function flush(){
+  frame=0;
+  if(signal.aborted||!pending)return;
+  const p=pending;
+  const {exportResolution,...visual}=p;
+  const key=JSON.stringify([visual,fontEpoch]);
+  if(key===lastKey)return;
+  const t=performance.now();
+  draw(canvas,p,4,3);
+  lastKey=key;
+  canvas.dataset.renderMs=String(Math.round(performance.now()-t));
+  canvas.dataset.renderRevision=String(Number(canvas.dataset.renderRevision||0)+1);
+}
+function render({parameters:p}){
+  pending={...p};
+  if(!frame)frame=win.requestAnimationFrame(flush);
+}
+    doc.fonts?.ready.then(()=>{if(!signal.aborted){fontEpoch++;invalidate();}});
+    return {render,async export(format){
+      if(format!=="png")throw Error("Unsupported export format");
+      const p={...pending},scale=Number(p.exportResolution);
+      const target=doc.createElement("canvas");
+      // Fresh ray evaluation, not a scaled copy of the visible canvas.
+      try{
+        draw(target,p,scale,2);
+        return await new Promise((resolve,reject)=>target.toBlob(
+          blob=>blob?resolve(blob):reject(Error("PNG export failed")),"image/png"));
+      }finally{target.width=target.height=0;}
+    },dispose(){if(frame)win.cancelAnimationFrame(frame);mask.width=mask.height=0;pending=null;}};
+  }
+});
+})();
+</script>
+<script>
+function createStateStore(initial, validate = value => value) {
+  let value = Object.freeze({...validate({...initial})}), disposed = false;
+  const listeners = new Set();
+  function check(){ if(disposed) throw Error("State store disposed"); }
+  function set(patch){
+    check();
+    const next = Object.freeze({...validate({...value,...patch})});
+    if(Object.keys(next).length===Object.keys(value).length &&
+       Object.keys(next).every(key=>Object.is(next[key],value[key]))) return value;
+    value=next;
+    for(const listener of [...listeners]) listener(value);
+    return value;
+  }
+  return Object.freeze({get:()=>value,set,subscribe(listener){
+    check(); listeners.add(listener); return ()=>listeners.delete(listener);
+  },dispose(){disposed=true;listeners.clear();}});
+}
+
+</script>
+<script>
+function createParameterStore(definitions = [], initial = {}) {
+  const specs = new Map(), defaults = Object.create(null);
+  function normalize(d, value) {
+    if(d.type==="number"){
+      if(typeof value!=="number" || !Number.isFinite(value)) throw Error("Invalid number: "+d.id);
+      if((d.min!==undefined && value<d.min)||(d.max!==undefined && value>d.max)) throw Error("Out of range: "+d.id);
+      return value;
+    }
+    if(d.type==="boolean" && typeof value==="boolean") return value;
+    if(d.type==="text" && typeof value==="string") return value;
+    if(d.type==="enum" && d.options.some(o=>o.value===value)) return value;
+    throw Error("Invalid parameter: "+d.id);
+  }
+  for(const raw of definitions){
+    const d={...raw};
+    if(typeof d.id!=="string" || !/^[a-zA-Z][\w-]*$/.test(d.id) || specs.has(d.id) || ["constructor","prototype","__proto__"].includes(d.id)) throw Error("Invalid or duplicate parameter ID");
+    if(!["number","boolean","text","enum"].includes(d.type)) throw Error("Invalid parameter type: "+d.id);
+    if(d.type==="number"){
+      for(const k of ["min","max","step"]) if(d[k]!==undefined && !Number.isFinite(d[k])) throw Error("Invalid bound: "+d.id);
+      if(d.min!==undefined && d.max!==undefined && d.min>d.max || d.step!==undefined && d.step<=0) throw Error("Invalid interval: "+d.id);
+      if(d.decimals!==undefined && (!Number.isInteger(d.decimals)||d.decimals<0||d.decimals>12)) throw Error("Invalid decimals: "+d.id);
+    }
+    if(d.type==="enum"){
+      if(!Array.isArray(d.options)||!d.options.length) throw Error("Missing options: "+d.id);
+      d.options=Object.freeze(d.options.map(o=>Object.freeze(typeof o==="string"?{value:o,label:o}:{...o})));
+      if(d.options.some(o=>typeof o.value!=="string"||typeof o.label!=="string")||new Set(d.options.map(o=>o.value)).size!==d.options.length) throw Error("Invalid options: "+d.id);
+    }
+    Object.freeze(d); specs.set(d.id,d); defaults[d.id]=normalize(d,d.default);
+  }
+  const validate=values=>{
+    for(const [key,value] of Object.entries(values)){
+      if(!specs.has(key)) throw Error("Unknown parameter: "+key);
+      normalize(specs.get(key),value);
+    }
+    return values;
+  };
+  const store=createStateStore({...defaults,...initial},validate);
+  return Object.freeze({definitions:Object.freeze([...specs.values()]),get:store.get,set:store.set,
+    reset:()=>store.set(defaults),subscribe:store.subscribe,dispose:store.dispose});
+}
+
+</script>
+<script>
+function mountSpecimen(container, definition, options={}) {
+  if(!container?.ownerDocument || typeof definition?.create!=="function") throw Error("Invalid specimen mount");
+  const parameters=createParameterStore(definition.parameters||[],options.initial||{});
+  const controller=new AbortController(), cleanups=[];
+  const view=container.ownerDocument.defaultView;
+  const stage=container.ownerDocument.createElement("div");
+  stage.className="specimen-stage"; stage.style.cssText="width:100%;min-width:0;position:relative";
+  container.append(stage);
+  let disposed=false, ready=false, engine=null, timeline=null;
+  let viewport=Object.freeze({width:0,height:0,pixelRatio:view.devicePixelRatio||1});
+  function check(){if(disposed)throw Error("Specimen disposed");}
+  function render(reason="manual",delta=0){
+    check();if(!ready)return;
+    const time=timeline?.get().time||0;
+    engine.render(Object.freeze({parameters:parameters.get(),viewport,time,delta,reason}));
+  }
+  function resize(){
+    check();
+    const r=container.getBoundingClientRect();
+    const next={width:r.width,height:r.height,pixelRatio:view.devicePixelRatio||1};
+    if(Object.keys(next).every(k=>next[k]===viewport[k]))return;
+    viewport=Object.freeze(next);
+    if(ready){engine.resize?.(viewport);render("resize");}
+  }
+  function dispose(){
+    if(disposed)return;
+    disposed=true;ready=false;
+    const errors=[];
+    for(const action of [()=>timeline?.dispose(),()=>parameters.dispose(),()=>controller.abort(),...cleanups.reverse(),()=>engine?.dispose?.(),()=>stage.remove()]){
+      try{action();}catch(error){errors.push(error);}
+    }
+    if(errors.length)throw new AggregateError(errors,"Specimen disposal failed");
+  }
+  try{
+    if(definition.timeline){
+      if(typeof options.clockFactory!=="function")throw Error("An animated specimen requires an explicit clockFactory");
+      timeline=options.clockFactory(definition.timeline);
+    }
+    engine=definition.create(Object.freeze({stage,parameters,signal:controller.signal,onDispose(fn){if(typeof fn!=="function")throw Error("Invalid cleanup");check();cleanups.push(fn);},invalidate(){if(ready&&!disposed)render("invalidate");}}));
+    if(!engine||typeof engine.render!=="function")throw Error("Specimen must implement render(frame)");
+    resize();ready=true;
+    engine.resize?.(viewport);
+    cleanups.push(parameters.subscribe(()=>render("parameters")));
+    if(timeline)cleanups.push(timeline.subscribe(event=>{
+      if(["tick","seek","reset"].includes(event.reason))render(event.reason,event.delta);
+    }));
+    if(options.observeResize!==false && typeof view.ResizeObserver==="function"){
+      const observer=new view.ResizeObserver(()=>{if(!disposed)resize();});
+      observer.observe(container);cleanups.push(()=>observer.disconnect());
+    }
+    render("mount");
+  }catch(error){try{dispose();}catch(cleanupError){throw new AggregateError([error,cleanupError],"Specimen mount failed");}throw error;}
+  return Object.freeze({stage,parameters,timeline,render,resize,reset(){
+    check();timeline?.pause();engine.reset?.();parameters.reset();if(timeline)timeline.reset();else render("reset");
+  },export:typeof engine.export==="function"?(...args)=>{check();return engine.export(...args);}:undefined,
+  dispose,get disposed(){return disposed;}});
+}
+
+</script>
+<script>
+/* Canvas-focused Space toggles the canonical playback control. */
+function bindCanvasSpace(stage, control) {
+  if (!stage || !control) throw new Error('Canvas Space: missing stage or playback control');
+  if (!control.matches('button,input[type="checkbox"]')) {
+    throw new Error('Canvas Space: playback control must be a button or checkbox');
+  }
+  const editable = 'input,textarea,select,button,a[href],label,summary,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="switch"],[role="slider"],[role="textbox"],[role="listbox"],[role="option"]';
+  const controller = new AbortController();
+  const options = {signal:controller.signal};
+  const addedTabIndex = !stage.hasAttribute('tabindex');
+  if (addedTabIndex) stage.tabIndex = 0;
+  stage.addEventListener('pointerdown', event => {
+    if (event.target.closest?.(editable)) return;
+    stage.focus({preventScroll:true});
+  }, options);
+  stage.addEventListener('keydown', event => {
+    if (event.target !== stage || stage.ownerDocument.activeElement !== stage) return;
+    if (event.code !== 'Space' && event.key !== ' ') return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+    if (event.defaultPrevented || control.disabled || control.getAttribute('aria-disabled') === 'true') return;
+    event.preventDefault();
+    if (!event.repeat) control.click();
+  }, options);
+  return () => {
+    controller.abort();
+    if (addedTabIndex && stage.getAttribute('tabindex') === '0') stage.removeAttribute('tabindex');
+  };
+}
+
+/* Canonical playback action shared by visible and bare presentations. */
+function toggleSpecimenPlayback(host) {
+  const clock=host.timeline;
+  if(!clock)throw Error("Specimen has no playback capability");
+  const state=clock.get();
+  if(state.playing){clock.pause();return;}
+  if(state.duration!==null&&state.time>=state.duration){
+    if(state.seekable)clock.seek(0);else host.reset();
+  }
+  clock.play();
+}
+
+</script>
+<script>
+function mountEditorialHarness(container, definition, options={}, skinClass="") {
+  if(!container?.ownerDocument)throw Error("Invalid harness mount");
+  const mode=options.mode||"studio", initialTheme=options.theme||"dark";
+  if(!["studio","overlay"].includes(mode)||!["dark","light"].includes(initialTheme))throw Error("Invalid presentation options");
+  const doc=container.ownerDocument,view=doc.defaultView;
+  const controller=new AbortController(), signal=controller.signal, cleanups=[];
+  const el=(tag,cls="",text)=>{const node=doc.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+  const listen=(node,type,fn)=>node.addEventListener(type,fn,{signal});
+  const shell=el("section","et-harness et-"+mode+" surface--"+initialTheme);
+  if(options.artBackground)shell.style.setProperty("--et-art-bg",options.artBackground);
+  if(options.fit)shell.style.setProperty("--et-fit",options.fit);
+  // A derived skin reuses this template without changing the renderer or its bindings.
+  if(skinClass){if(!/^[a-z][a-z0-9-]*$/.test(skinClass))throw Error("Invalid skin class");shell.classList.add(skinClass);}
+  container.append(shell);
+  let host,disposed=false,status,themeButton,openMenu=null;
+  const updates=[];
+  function label(text){const outer=el("span","pill-label"),inner=el("span","pill-label-text",text);outer.dataset.label=text;outer.append(inner);return outer;}
+  function setLabel(button,text){button.replaceChildren(label(text));}
+  function button(text,action,primary=false){const b=el("button","glass-pill"+(primary?" glass-pill--solid":""));b.type="button";setLabel(b,text);listen(b,"click",action);return b;}
+  const frame=el("div","frame");
+  frame.setAttribute("aria-label",options.title?options.title+" artwork":"Artwork");
+  function closeMenu(focus=false){if(openMenu){const close=openMenu;openMenu=null;close(focus);}}
+  function theme(value){
+    if(!["dark","light"].includes(value))throw Error("Invalid theme");
+    shell.classList.toggle("surface--light",value==="light");
+    shell.classList.toggle("surface--dark",value==="dark");
+    shell.style.colorScheme=value;
+    if(themeButton){
+      setLabel(themeButton,view.getComputedStyle(shell).getPropertyValue(value==="light"?"--surface-light":"--surface-dark").trim());
+      themeButton.setAttribute("aria-label","Switch surface to "+(value==="light"?"dark":"light"));
+    }
+  }
+  function showcase(value){
+    if(mode!=="studio")return;
+    closeMenu();shell.classList.toggle("showcase",Boolean(value));
+    if(value){if(!frame.hasAttribute("tabindex"))frame.tabIndex=0;frame.focus({preventScroll:true});}
+    host?.resize();
+  }
+  function dropdown(d){
+    const wrap=el("div","et-dropdown");wrap.dataset.open="false";
+    const title=d.label||d.id;
+    const trigger=button("",()=>wrap.dataset.open==="true"?closeMenu(true):open());
+    trigger.classList.add("is-active");trigger.setAttribute("aria-haspopup","listbox");trigger.setAttribute("aria-expanded","false");
+    const menu=el("div","glass-menu");menu.setAttribute("role","listbox");menu.setAttribute("aria-label",title);
+    let id="et-menu",i=0;while(doc.getElementById(id))id="et-menu-"+(++i);
+    // The button and menu are attached before the next dropdown is created.
+    menu.id=id;trigger.setAttribute("aria-controls",id);
+    const items=d.options.map(o=>{
+      const item=el("button","menu-item");item.type="button";item.tabIndex=-1;item.setAttribute("role","option");
+      item.append(label(o.label),el("span","optical-bead"));
+      listen(item,"click",()=>{host.parameters.set({[d.id]:o.value});closeMenu(true);});
+      return {item,option:o};
+    });
+    menu.append(el("div","menu-section-label",title+" · Select"),...items.map(x=>x.item));
+    wrap.append(trigger,menu);
+    const sync=values=>{
+      const selected=d.options.find(o=>o.value===values[d.id]);
+      setLabel(trigger,selected.label);
+      trigger.insertAdjacentHTML("beforeend",'<svg aria-hidden="true" class="pill-chevron" viewBox="0 0 10 10" fill="none"><path d="M2.25 3.75L5 6.5L7.75 3.75" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      trigger.setAttribute("aria-label",title+": "+selected.label);
+      for(const {item,option} of items){const active=option.value===selected.value;item.classList.toggle("is-selected",active);item.setAttribute("aria-selected",String(active));}
+    };
+    function close(focus){wrap.dataset.open="false";trigger.setAttribute("aria-expanded","false");if(focus)trigger.focus();}
+    function open(){
+      closeMenu();openMenu=close;wrap.dataset.open="true";trigger.setAttribute("aria-expanded","true");
+      menu.style.left="";menu.style.right="";
+      if(menu.getBoundingClientRect().right>view.innerWidth-8){menu.style.left="auto";menu.style.right="0";}
+      if(menu.getBoundingClientRect().left<8){menu.style.right="auto";menu.style.left=(8-wrap.getBoundingClientRect().left)+"px";}
+      items.find(x=>x.option.value===host.parameters.get()[d.id])?.item.focus();
+    }
+    listen(trigger,"keydown",e=>{if(["ArrowDown","ArrowUp"].includes(e.key)){e.preventDefault();open();}});
+    items.forEach(({item},index)=>listen(item,"keydown",e=>{
+      let target;
+      if(e.key==="ArrowDown")target=(index+1)%items.length;
+      else if(e.key==="ArrowUp")target=(index+items.length-1)%items.length;
+      else if(e.key==="Home")target=0;
+      else if(e.key==="End")target=items.length-1;
+      else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeMenu(true);return;}
+      else if(e.key==="Tab"){closeMenu(true);return;}
+      else return;
+      e.preventDefault();items[target].item.focus();
+    }));
+    updates.push(sync);return wrap;
+  }
+  function control(d){
+    const name=d.label||d.id;
+    if(d.type==="enum")return dropdown(d);
+    const input=el("input");input.setAttribute("aria-label",name);
+    if(d.type==="boolean"){
+      input.type="checkbox";input.className="et-toggle";
+      const wrap=el("label","et-toggle-label");wrap.append(input,doc.createTextNode(name));
+      listen(input,"change",()=>host.parameters.set({[d.id]:input.checked}));
+      updates.push(values=>input.checked=values[d.id]);return wrap;
+    }
+    if(d.type==="text"){
+      input.type="text";input.className="et-text";
+      listen(input,"input",()=>host.parameters.set({[d.id]:input.value}));
+      updates.push(values=>{if(input.value!==values[d.id])input.value=values[d.id];});return input;
+    }
+    const field=el("div","field"),lab=el("label","",name),out=el("output");
+    const range=Number.isFinite(d.min)&&Number.isFinite(d.max)&&d.max>d.min;
+    input.type=range?"range":"number";
+    if(!range)input.className="et-text";
+    if(d.min!==undefined)input.min=d.min;if(d.max!==undefined)input.max=d.max;
+    input.step=d.step??"any";lab.append(out);field.append(lab,input);
+    listen(input,range?"input":"change",()=>{
+      const v=input.valueAsNumber;
+      if(!Number.isFinite(v)||(d.min!==undefined&&v<d.min)||(d.max!==undefined&&v>d.max)){input.value=host.parameters.get()[d.id];return;}
+      host.parameters.set({[d.id]:v});
+    });
+    updates.push(values=>{input.value=values[d.id];out.value=Number(values[d.id]).toFixed(d.decimals??2)+(d.unit||"");});
+    return field;
+  }
+  async function exportFile(format){
+    try{
+      const blob=await host.export(format);
+      if(disposed)return;
+      if(!(blob instanceof view.Blob))throw Error("Export must return a Blob");
+      const url=view.URL.createObjectURL(blob),link=el("a");link.href=url;link.download=(options.filename||"specimen")+"."+format;link.click();view.setTimeout(()=>view.URL.revokeObjectURL(url),1000);
+      if(status)status.textContent="Exported "+format.toUpperCase();
+    }catch(error){if(status)status.textContent=String(error.message||error);else throw error;}
+  }
+  function dispose(){
+    if(disposed)return;disposed=true;closeMenu();controller.abort();
+    const errors=[];
+    for(const action of [...cleanups.reverse(),()=>host?.dispose(),()=>shell.remove()])try{action();}catch(error){errors.push(error);}
+    if(errors.length)throw new AggregateError(errors,"Harness disposal failed");
+  }
+  try{
+    let toolbar,groups,footer;
+    if(mode==="studio"){
+      const header=el("header","et-header"),identity=el("div","identity"),h1=el("h1","",options.title||"Specimen"),right=el("div","header-right");
+      h1.append(doc.createTextNode(" "),el("span","",options.subtitle||""));
+      identity.append(el("small","rail",options.kicker||"01 · PROCEDURAL SPECIMEN"),h1);
+      status=el("small","rail","Ready");status.setAttribute("role","status");
+      themeButton=button("",()=>theme(shell.classList.contains("surface--light")?"dark":"light"));
+      right.append(status,themeButton);header.append(identity,right);
+      const main=el("main","et-main");toolbar=el("div","bar");groups=el("div","controls");footer=el("div","footer");footer.append(el("small","rail",options.footer||"LIVE PARAMETERS"),el("small","rail",""));
+      main.append(toolbar,frame,footer,groups);shell.append(header,main);
+      if(options.details){const details=el("details");details.append(el("summary","",options.details.title||"Rendering model"),el("p","",options.details.text||""));main.append(details);}
+    }else{toolbar=el("nav","et-dock");toolbar.setAttribute("aria-label","Showcase controls");shell.append(frame,toolbar);}
+    host=mountSpecimen(frame,definition,{initial:options.initial,clockFactory:options.clockFactory,observeResize:options.observeResize});
+    const selected=host.parameters.definitions.filter(d=>!options.parameters||options.parameters.includes(d.id));
+    const panels=new Map();
+    for(const d of selected){
+      const inBar=mode==="overlay"||d.type==="enum"||d.type==="text"||options.toolbar?.includes(d.id);
+      if(inBar){toolbar.append(control(d));continue;}
+      const group=d.group||"Parameters";
+      if(!panels.has(group)){
+        const section=el("section","group"),heading=el("h2");
+        heading.append(el("span","rail",String(panels.size+1).padStart(2,"0")),doc.createTextNode(group));
+        section.append(heading);groups.append(section);panels.set(group,section);
+      }
+      panels.get(group).append(control(d));
+    }
+    if(groups){groups.hidden=panels.size===0;groups.style.setProperty("--et-columns",panels.size||1);}
+    if(mode==="studio")toolbar.append(el("span","bar-spacer"),el("span","tool-divider"));
+    if(host.timeline){
+      const clock=host.timeline;
+      const play=button("Play",()=>toggleSpecimenPlayback(host));
+      toolbar.append(play);
+      cleanups.push(bindCanvasSpace(frame,play));
+      let scrub,output;
+      if(clock.get().seekable&&clock.get().duration!==null){
+        const field=el("div","field et-time"),lab=el("label","","Time"),range=el("input");
+        range.type="range";range.min=0;range.max=clock.get().duration;range.step="any";range.setAttribute("aria-label","Time");
+        output=el("output");lab.append(output);field.append(lab,range);scrub=range;
+        listen(range,"input",()=>clock.seek(range.valueAsNumber));toolbar.append(field);
+      }
+      const syncClock=state=>{const next=state.playing?"Pause":"Play";if(play.textContent!==next)setLabel(play,next);play.classList.toggle("is-active",state.playing);play.setAttribute("aria-pressed",String(state.playing));if(scrub){scrub.value=state.time;output.value=state.time.toFixed(3)+" s";}};
+      cleanups.push(clock.subscribe(syncClock));syncClock(clock.get());
+    }
+    toolbar.append(button("Reset",()=>host.reset()));
+    if(mode==="studio")toolbar.append(button("Showcase",()=>showcase(true)));
+    for(const format of definition.exports||[])if(host.export)toolbar.append(button("Export "+format.toUpperCase(),()=>exportFile(format),true));
+    const sync=values=>updates.forEach(fn=>fn(values));
+    cleanups.push(host.parameters.subscribe(sync));sync(host.parameters.get());
+    listen(doc,"pointerdown",e=>{if(!shell.contains(e.target)||!e.target.closest?.(".et-dropdown"))closeMenu();});
+    listen(shell,"keydown",e=>{if(e.key==="Escape"){if(openMenu){e.preventDefault();closeMenu(true);}else showcase(false);}});
+    listen(frame,"dblclick",e=>{if(!e.target.closest?.("button,input,select,a"))showcase(!shell.classList.contains("showcase"));});
+    theme(initialTheme);host.resize();
+  }catch(error){try{dispose();}catch(cleanupError){throw new AggregateError([error,cleanupError],"Harness mount failed");}throw error;}
+  return Object.freeze({shell,host,theme,showcase,dispose});
+}
+
+</script>
+<script>
+(()=>{const root=document.getElementById("showcase-root");
+const registry=createPresentationRegistry([{id:"editorial-tension",type:"harness",modes:["studio","overlay"],mount:mountEditorialHarness}]);
+const mounted=registry.mount(root,stripedExtrudedTypography,{type:"harness",variant:"editorial-tension",mode:"studio"},{"title": "Striped Extruded Typography", "subtitle": "", "kicker": "05 / VISUAL CASE STUDY", "footer": "2400 × 1800 PREVIEW · HIGH-RES PNG", "artBackground": "#f9ff4e", "fit": "contain", "details": {"title": "Rendering model", "text": "Native glyph geometry in ray coordinates, nearest occupied boundary, normalized visible depth and periodic depth-banded material. Oblique projection, not a general 3D mesh."}});
+window.addEventListener("pagehide",event=>{if(!event.persisted)mounted.dispose();});
+})();
+</script>
+</body></html>

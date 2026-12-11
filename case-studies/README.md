@@ -18,3 +18,5 @@ Historical labels Intelligence and Ambient Intelligence belong to provenance, no
 Phase 10A: [Spectral Diffusion Typography](spectral-diffusion-typography/README.md) reconciles the earlier Gaussian editorial showcase with the canonical architecture.
 
 Phase 10B: [Ghost Spray Typography](ghost-spray-typography/README.md) preserves the MFPRE investigation and accepted clustered optical-deposition implementation.
+
+Phase 10C: [Striped Extruded Typography](striped-extruded-typography/README.md) preserves the RGI investigation and owner-approved annotation-free HD renderer, with both reference and calibration histories.

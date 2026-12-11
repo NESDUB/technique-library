@@ -1,0 +1,24 @@
+{
+  "id": "case-study.visual.striped-extruded-typography",
+  "name": "Striped Extruded Typography",
+  "kind": "case-study",
+  "domain": "visual",
+  "tags": [
+    "typography",
+    "extrusion",
+    "MFPRE",
+    "RGI"
+  ],
+  "path": "case-studies/striped-extruded-typography/README.md",
+  "entrypoints": [],
+  "applicability": "Preserve reference-driven effect reconstruction, geometry isolation and accepted high-resolution migration.",
+  "origin": {
+    "type": "reference-investigation",
+    "source": "case-studies/striped-extruded-typography/reference/subject.webp",
+    "source_sha256": "74f758ccab7c745fad1ae12c962e96abe4563d5e3e349633d3a7c5cd8d4147dd",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Historical source, RGI scripts and metrics, accepted HD baseline and local browser comparison."
+}

@@ -9,3 +9,5 @@ Follow the [subject-centric naming standard](../schemas/naming.md). A full-subje
 [Spectral Diffusion Typography](typography/spectral-diffusion-typography/README.md) is a static, worker-backed specimen migrated in Phase 10A.
 
 [Ghost Spray Typography](typography/ghost-spray-typography/README.md) is the static clustered-deposition specimen migrated in Phase 10B.
+
+[Striped Extruded Typography](typography/striped-extruded-typography/README.md) is the static ray-space coverage specimen, with separate preview and PNG output resolutions.

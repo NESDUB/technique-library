@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Procedural Isometric Extrusion</title>
+<style>
+  :root {
+    --bg: #e8f241;
+    --ink: #101010;
+    --panel: rgba(255,255,255,0.65);
+    --panel-border: rgba(0,0,0,0.12);
+    --muted: rgba(0,0,0,0.66);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);font-family:var(--sans);color:var(--ink)}
+  body{display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:0;min-height:100vh}
+  .sidebar{padding:22px 20px 18px;border-right:1px solid rgba(0,0,0,0.08);background:linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.12));backdrop-filter: blur(10px)}
+  .title{font-size:15px;font-weight:800;letter-spacing:.02em;margin:0 0 6px}
+  .sub{font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 18px;max-width:32ch}
+  .group{margin:0 0 16px}
+  .label{display:flex;justify-content:space-between;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin:0 0 7px}
+  .value{font-family:var(--mono);text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
+  input[type="text"], select{width:100%;padding:10px 12px;border:1px solid rgba(0,0,0,0.18);background:rgba(255,255,255,0.82);border-radius:8px;font:600 14px/1 var(--sans);color:var(--ink)}
+  input[type="range"]{width:100%}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{appearance:none;border:none;border-radius:8px;padding:10px 12px;background:var(--ink);color:var(--bg);font:700 12px/1 var(--sans);cursor:pointer}
+  button.secondary{background:rgba(0,0,0,0.08);color:var(--ink)}
+  .hint{font-size:11px;line-height:1.5;color:var(--muted)}
+  .stage-wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:auto}
+  #stage{width:min(1100px, calc(100vw - 380px));aspect-ratio:4/3;display:block}
+  .artifact-caption{position:absolute;left:32px;bottom:28px;color:var(--ink);z-index:2}
+  .artifact-caption .idx{font-family:var(--mono);font-size:20px;font-weight:800;line-height:1}
+  .artifact-caption .rule{width:36px;height:2px;background:var(--ink);margin:8px 0 10px}
+  .artifact-caption .copy{font-family:var(--mono);font-size:11px;line-height:1.35;letter-spacing:.18em;text-transform:uppercase;font-weight:700;white-space:pre-line}
+  @media (max-width: 920px){
+    body{grid-template-columns:1fr}
+    .sidebar{border-right:none;border-bottom:1px solid rgba(0,0,0,0.08)}
+    .stage-wrap{min-height:unset;padding:18px 0 24px}
+    #stage{width:min(100vw,1100px)}
+    .artifact-caption{left:18px;bottom:12px}
+  }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <h1 class="title">Procedural Isometric Extrusion</h1>
+    <p class="sub">Live text → SVG glyph slices → projected extrusion. The striped volume is generated from repeated outline slices along an isometric projection vector, not from a baked image.</p>
+
+    <div class="group">
+      <label class="label" for="textInput"><span>Text</span><span class="value" id="textValue">Ba</span></label>
+      <input id="textInput" type="text" value="Ba" maxlength="10" spellcheck="false" />
+    </div>
+
+    <div class="row">
+      <div class="group">
+        <label class="label" for="fontFamily"><span>Font</span><span class="value" id="fontValue">Arial Black</span></label>
+        <select id="fontFamily">
+          <option>Arial Black</option>
+          <option>Helvetica</option>
+          <option>Impact</option>
+          <option>Trebuchet MS</option>
+          <option>Verdana</option>
+          <option>Gill Sans</option>
+        </select>
+      </div>
+      <div class="group">
+        <label class="label" for="fontWeight"><span>Weight</span><span class="value" id="weightValue">900</span></label>
+        <select id="fontWeight">
+          <option>700</option>
+          <option>800</option>
+          <option selected>900</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="group">
+      <label class="label" for="fontSize"><span>Font Size</span><span class="value" id="fontSizeValue">335</span></label>
+      <input id="fontSize" type="range" min="180" max="420" step="1" value="335" />
+    </div>
+
+    <div class="group">
+      <label class="label" for="tracking"><span>Tracking</span><span class="value" id="trackingValue">-0.045em</span></label>
+      <input id="tracking" type="range" min="-0.12" max="0.1" step="0.001" value="-0.045" />
+    </div>
+
+    <div class="group">
+      <label class="label" for="depth"><span>Extrusion Depth</span><span class="value" id="depthValue">25</span></label>
+      <input id="depth" type="range" min="8" max="48" step="1" value="25" />
+    </div>
+
+    <div class="row">
+      <div class="group">
+        <label class="label" for="stepX"><span>Step X</span><span class="value" id="stepXValue">8.8</span></label>
+        <input id="stepX" type="range" min="2" max="14" step="0.1" value="8.8" />
+      </div>
+      <div class="group">
+        <label class="label" for="stepY"><span>Step Y</span><span class="value" id="stepYValue">-4.9</span></label>
+        <input id="stepY" type="range" min="-9" max="0" step="0.1" value="-4.9" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="group">
+        <label class="label" for="strokeWidth"><span>Stripe Width</span><span class="value" id="strokeValue">3.5</span></label>
+        <input id="strokeWidth" type="range" min="1" max="8" step="0.1" value="3.5" />
+      </div>
+      <div class="group">
+        <label class="label" for="backFill"><span>Back Cap</span><span class="value" id="backFillValue">1.00</span></label>
+        <input id="backFill" type="range" min="0" max="1" step="0.01" value="1" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="group">
+        <label class="label" for="bgColor"><span>Background</span><span class="value" id="bgValue">#e8f241</span></label>
+        <input id="bgColor" type="color" value="#e8f241" />
+      </div>
+      <div class="group">
+        <label class="label" for="inkColor"><span>Ink</span><span class="value" id="inkValue">#111111</span></label>
+        <input id="inkColor" type="color" value="#111111" />
+      </div>
+    </div>
+
+    <div class="row">
+      <button id="presetBtn" type="button">Load Reference Preset</button>
+      <button id="downloadBtn" type="button" class="secondary">Export SVG</button>
+    </div>
+
+    <p class="hint">What is procedural here: the artwork is rebuilt from live typography every time the controls change. The apparent stripe field is the stack of discrete projected outline slices. Limitation: because this uses browser text rather than font-outline extraction, exact curves depend on installed fonts and may differ from the reference.</p>
+  </aside>
+
+  <main class="stage-wrap" id="stageWrap">
+    <svg id="stage" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg" aria-label="Procedural isometric text extrusion"></svg>
+    <div class="artifact-caption">
+      <div class="idx">01</div>
+      <div class="rule"></div>
+      <div class="copy">ISOMETRIC
+3D EXTRUSION
+– RIGHT</div>
+    </div>
+  </main>
+
+<script>
+const svg = document.getElementById('stage');
+const stageWrap = document.getElementById('stageWrap');
+const controls = {
+  textInput: document.getElementById('textInput'),
+  fontFamily: document.getElementById('fontFamily'),
+  fontWeight: document.getElementById('fontWeight'),
+  fontSize: document.getElementById('fontSize'),
+  tracking: document.getElementById('tracking'),
+  depth: document.getElementById('depth'),
+  stepX: document.getElementById('stepX'),
+  stepY: document.getElementById('stepY'),
+  strokeWidth: document.getElementById('strokeWidth'),
+  backFill: document.getElementById('backFill'),
+  bgColor: document.getElementById('bgColor'),
+  inkColor: document.getElementById('inkColor')
+};
+
+const outputs = {
+  textValue: document.getElementById('textValue'),
+  fontValue: document.getElementById('fontValue'),
+  weightValue: document.getElementById('weightValue'),
+  fontSizeValue: document.getElementById('fontSizeValue'),
+  trackingValue: document.getElementById('trackingValue'),
+  depthValue: document.getElementById('depthValue'),
+  stepXValue: document.getElementById('stepXValue'),
+  stepYValue: document.getElementById('stepYValue'),
+  strokeValue: document.getElementById('strokeValue'),
+  backFillValue: document.getElementById('backFillValue'),
+  bgValue: document.getElementById('bgValue'),
+  inkValue: document.getElementById('inkValue')
+};
+
+function createSvg(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function currentSettings() {
+  return {
+    text: controls.textInput.value || 'Ba',
+    family: controls.fontFamily.value,
+    weight: controls.fontWeight.value,
+    size: +controls.fontSize.value,
+    tracking: +controls.tracking.value,
+    depth: +controls.depth.value,
+    stepX: +controls.stepX.value,
+    stepY: +controls.stepY.value,
+    strokeWidth: +controls.strokeWidth.value,
+    backFill: +controls.backFill.value,
+    bg: controls.bgColor.value,
+    ink: controls.inkColor.value
+  };
+}
+
+function makeTextNode(settings, extra={}) {
+  return createSvg('text', {
+    x: extra.x ?? 0,
+    y: extra.y ?? 0,
+    fill: extra.fill ?? 'none',
+    stroke: extra.stroke ?? settings.ink,
+    'stroke-width': extra.strokeWidth ?? settings.strokeWidth,
+    'stroke-linejoin': 'round',
+    'stroke-linecap': 'round',
+    'paint-order': 'stroke fill',
+    'font-family': settings.family,
+    'font-weight': settings.weight,
+    'font-size': settings.size,
+    'letter-spacing': `${settings.tracking}em`,
+    'dominant-baseline': 'hanging',
+    'xml:space': 'preserve'
+  });
+}
+
+function render() {
+  const s = currentSettings();
+  Object.assign(document.documentElement.style, { '--bg': s.bg, '--ink': s.ink });
+  outputs.textValue.textContent = s.text;
+  outputs.fontValue.textContent = s.family;
+  outputs.weightValue.textContent = s.weight;
+  outputs.fontSizeValue.textContent = s.size;
+  outputs.trackingValue.textContent = `${s.tracking.toFixed(3)}em`;
+  outputs.depthValue.textContent = s.depth;
+  outputs.stepXValue.textContent = s.stepX.toFixed(1);
+  outputs.stepYValue.textContent = s.stepY.toFixed(1);
+  outputs.strokeValue.textContent = s.strokeWidth.toFixed(1);
+  outputs.backFillValue.textContent = s.backFill.toFixed(2);
+  outputs.bgValue.textContent = s.bg;
+  outputs.inkValue.textContent = s.ink;
+
+  svg.innerHTML = '';
+  const bg = createSvg('rect', {x:0,y:0,width:1200,height:900,fill:s.bg});
+  svg.appendChild(bg);
+
+  const defs = createSvg('defs');
+  const filter = createSvg('filter', {id:'softShadow', x:'-20%', y:'-20%', width:'140%', height:'140%'});
+  filter.appendChild(createSvg('feDropShadow', {'dx':'0.8','dy':'2.2','stdDeviation':'1.4','flood-color':s.ink,'flood-opacity':'0.08'}));
+  defs.appendChild(filter);
+  svg.appendChild(defs);
+
+  const measureGroup = createSvg('g', {visibility:'hidden'});
+  const measureText = makeTextNode(s, {x:0,y:0,stroke:'none',fill:s.ink});
+  measureText.textContent = s.text;
+  measureGroup.appendChild(measureText);
+  svg.appendChild(measureGroup);
+  const bb = measureText.getBBox();
+  measureGroup.remove();
+
+  const totalW = bb.width + s.depth * Math.abs(s.stepX);
+  const totalH = bb.height + s.depth * Math.abs(s.stepY) + 40;
+  const originX = (1200 - totalW) / 2 - bb.x + 10;
+  const originY = (900 - totalH) / 2 - bb.y + s.depth * Math.max(0, -s.stepY) + 8;
+
+  const art = createSvg('g', {filter:'url(#softShadow)'});
+  svg.appendChild(art);
+
+  // Back cap provides mass at the far end of the extrusion.
+  const backCap = makeTextNode(s, {
+    x: originX + s.depth * s.stepX,
+    y: originY + s.depth * s.stepY,
+    fill: s.ink,
+    stroke: 'none'
+  });
+  backCap.setAttribute('fill-opacity', s.backFill);
+  backCap.textContent = s.text;
+  art.appendChild(backCap);
+
+  // Stripe field: repeated outline slices projected along the extrusion vector.
+  for (let i = s.depth; i >= 0; i--) {
+    const slice = makeTextNode(s, {
+      x: originX + i * s.stepX,
+      y: originY + i * s.stepY,
+      fill: 'none',
+      stroke: s.ink,
+      strokeWidth: s.strokeWidth
+    });
+    slice.textContent = s.text;
+    art.appendChild(slice);
+  }
+
+  // Dark front silhouette to anchor the letterform.
+  const frontSilhouette = makeTextNode(s, {
+    x: originX,
+    y: originY,
+    fill: s.ink,
+    stroke: 'none'
+  });
+  frontSilhouette.setAttribute('fill-opacity', '1');
+  art.appendChild(frontSilhouette);
+
+  // Carve the internal line field back into the front by overdrawing a lighter slice stack.
+  // This keeps the face visibly striped instead of becoming a flat filled glyph.
+  const carveCount = Math.max(4, Math.round(s.depth * 0.88));
+  for (let i = carveCount; i >= 0; i--) {
+    const slice = makeTextNode(s, {
+      x: originX + i * s.stepX,
+      y: originY + i * s.stepY,
+      fill: 'none',
+      stroke: s.bg,
+      strokeWidth: Math.max(0.7, s.strokeWidth - 0.9)
+    });
+    slice.textContent = s.text;
+    art.appendChild(slice);
+  }
+
+  // Final black line pass restores crisp slice edges over the carved face.
+  for (let i = s.depth; i >= 0; i--) {
+    const slice = makeTextNode(s, {
+      x: originX + i * s.stepX,
+      y: originY + i * s.stepY,
+      fill: 'none',
+      stroke: s.ink,
+      strokeWidth: s.strokeWidth * 0.78
+    });
+    slice.textContent = s.text;
+    art.appendChild(slice);
+  }
+}
+
+Object.values(controls).forEach(el => el.addEventListener('input', render));
+document.getElementById('presetBtn').addEventListener('click', () => {
+  controls.textInput.value = 'Ba';
+  controls.fontFamily.value = 'Arial Black';
+  controls.fontWeight.value = '900';
+  controls.fontSize.value = '335';
+  controls.tracking.value = '-0.045';
+  controls.depth.value = '25';
+  controls.stepX.value = '8.8';
+  controls.stepY.value = '-4.9';
+  controls.strokeWidth.value = '3.5';
+  controls.backFill.value = '1';
+  controls.bgColor.value = '#e8f241';
+  controls.inkColor.value = '#111111';
+  render();
+});
+
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  const s = currentSettings();
+  const serializer = new XMLSerializer();
+  const source = serializer.serializeToString(svg);
+  const blob = new Blob([source], {type:'image/svg+xml;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${(s.text || 'extrusion').replace(/[^a-z0-9_-]+/gi,'-').toLowerCase()}-procedural.svg`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2500);
+});
+
+render();
+</script>
+</body>
+</html>

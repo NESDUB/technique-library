@@ -1,0 +1,86 @@
+{
+  "subject": "Striped Extruded Typography",
+  "currentReference": {
+    "filename": "Neon Striped Extruded Ba Typography.webp",
+    "path": "reference/subject.webp",
+    "sha256": "74f758ccab7c745fad1ae12c962e96abe4563d5e3e349633d3a7c5cd8d4147dd",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "role": "Owner-approved replacement reference; generated annotation-free derivative, not the historical original."
+  },
+  "historicalNames": [
+    "Isometric striped geometry",
+    "Isometric extrusion"
+  ],
+  "acceptedBaseline": "experiments/accepted-hd-showcase.html",
+  "historicalArtifacts": [
+    {
+      "path": "experiments/isometric-ray-studio.html",
+      "sha256": "e7552ec6db781955966f46df100f62ea7cf268db0f7deb39b88308d9d44bb8fb"
+    },
+    {
+      "path": "experiments/isometric-calibration.ipynb",
+      "sha256": "7c947d3e5b16992e2b5aca27a992ebda7f40ce5aabde8b3a5540861b8be9f27b"
+    },
+    {
+      "path": "experiments/procedural-isometric-extrusion.html",
+      "sha256": "00a652dd57ef95a7732ca5b68fcbbf371bc286fd97495eb987a3146c3fcf4859"
+    },
+    {
+      "path": "experiments/test-isometric-studio.py",
+      "sha256": "eaf4e3308cf6dad370c05d1492341459f030b206ef1277f4ecc6ad8f1a107b05"
+    },
+    {
+      "path": "experiments/accepted-hd-showcase.html",
+      "sha256": "4e5bda088d61091baf8f8db58b71b51fa9188c97dfc02ea9e216aa017a7e75ea"
+    },
+    {
+      "path": "experiments/geometry-isolation/README.md",
+      "sha256": "30a401cd58c9a42e10caf6d1afe474dbcf02ec2d623b5fbb529fbfcded7b0a57"
+    },
+    {
+      "path": "experiments/geometry-isolation/calibrate.py",
+      "sha256": "0c0f451035ec62c268d600b14485d4fe7a9c70a0c3f54fe337875107017ed126"
+    },
+    {
+      "path": "experiments/geometry-isolation/calibration.json",
+      "sha256": "859651ac247a5de0c6286465aa9c8e601c3a015d12ca558e498ea1c9070b0c3b"
+    },
+    {
+      "path": "experiments/geometry-isolation/fixed-face-browser.html",
+      "sha256": "3af972b2495bd1411bca93b3fa9966c87a96c078625da2e1d3ca0f78e34810fc"
+    },
+    {
+      "path": "experiments/geometry-isolation/reference-face.svg",
+      "sha256": "220d33d70027d84ceeb340e07a26e2b59cbb26c1200461df0201d3ae014c05c3"
+    },
+    {
+      "path": "experiments/geometry-isolation/reference-panel.png",
+      "sha256": "60cf8f2fd60998a2f6c897f61911525b4b29fe9c5953979bb951f203c60b6483"
+    }
+  ],
+  "externalEvidence": [
+    {
+      "filename": "isometric-final-comparison.png",
+      "sha256": "3fdd08d31aba5b4ab55131cd1135a9935f6d7b71b502d98abe5fbaebc21f4980",
+      "role": "Historical comparison/evidence, external artifact"
+    },
+    {
+      "filename": "striped-rgi-audit.zip",
+      "sha256": "a749e8505d32cd2121e4c4f2f27132a5658e2220d33807f6ab5968d64bd9e35e",
+      "role": "Historical comparison/evidence, external artifact"
+    },
+    {
+      "filename": "striped-extruded-typography-rgi-candidate.html",
+      "sha256": "a5759517265cf32bfec593e5d5f7d41534da80cff75198c32152b67f956e500b",
+      "role": "Historical comparison/evidence, external artifact"
+    },
+    {
+      "filename": "striped-extruded-typography-edge-comparison.png",
+      "sha256": "515c18820923d230b5f9292706d13920a0b5da5d83d2e50ba14acb973cb9a570",
+      "role": "Historical comparison/evidence, external artifact"
+    }
+  ]
+}

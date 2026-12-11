@@ -1,0 +1,38 @@
+{
+  "environment": "Offline Chromium; existing assembled presentation/runtime fixture, exact extracted source modules",
+  "checks": {
+    "Accepted preview pixel identity": true,
+    "Accepted 4800 \u00d7 3600 export pixel identity": true,
+    "Preview backing size": true,
+    "No annotation control": true,
+    "No timeline control": true,
+    "policy": true,
+    "invalidResolution": true,
+    "arbitraryShape": true,
+    "Replacement text pixel identity": true,
+    "Reset export equality": true,
+    "Offline": true,
+    "No JS errors": true
+  },
+  "errors": [],
+  "acceptedHD": "4e5bda088d61091baf8f8db58b71b51fa9188c97dfc02ea9e216aa017a7e75ea",
+  "preview": [
+    2400,
+    1800
+  ],
+  "export": [
+    4800,
+    3600
+  ],
+  "previousHDChecks": {
+    "edge_crop_distinct_RGB": {
+      "binary": 2,
+      "preview": 397,
+      "export": 370
+    }
+  },
+  "limitations": [
+    "No full repository assembly execution in local fixture tests",
+    "Other browser engines not tested"
+  ]
+}

@@ -87,6 +87,30 @@
       "evidence": "See case documentation."
     },
     {
+      "id": "case-study.visual.striped-extruded-typography",
+      "name": "Striped Extruded Typography",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [
+        "typography",
+        "extrusion",
+        "MFPRE",
+        "RGI"
+      ],
+      "path": "case-studies/striped-extruded-typography/README.md",
+      "entrypoints": [],
+      "applicability": "Preserve reference-driven effect reconstruction, geometry isolation and accepted high-resolution migration.",
+      "origin": {
+        "type": "reference-investigation",
+        "source": "case-studies/striped-extruded-typography/reference/subject.webp",
+        "source_sha256": "74f758ccab7c745fad1ae12c962e96abe4563d5e3e349633d3a7c5cd8d4147dd",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Historical source, RGI scripts and metrics, accepted HD baseline and local browser comparison."
+    },
+    {
       "id": "composition.presentation.board.grid",
       "name": "Grid specimen board",
       "kind": "composition",
@@ -463,6 +487,36 @@
       "dependencies": [],
       "status": "implementation-present",
       "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
+    },
+    {
+      "id": "primitive.geometry.ray-space-extrusion",
+      "name": "Ray-Space Extrusion",
+      "kind": "primitive",
+      "domain": "geometry",
+      "tags": [
+        "geometry",
+        "procedural",
+        "rendering"
+      ],
+      "path": "primitives/geometry/ray-space-extrusion/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/geometry/ray-space-extrusion/coverage.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Directional raster extrusion with fractional projected pixel coverage; arbitrary face geometry and material callback.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/striped-extruded-typography/experiments/accepted-hd-showcase.html",
+        "source_sha256": "4e5bda088d61091baf8f8db58b71b51fa9188c97dfc02ea9e216aa017a7e75ea",
+        "cases": [
+          "case-study.visual.striped-extruded-typography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 10C accepted HD renderer and 12-check offline Chromium integration fixture; see case."
     },
     {
       "id": "primitive.graphs.connected-random-graph",
@@ -883,6 +937,36 @@
       "evidence": "Executable service; see runtime contract and test instructions."
     },
     {
+      "id": "runtime.rendering.raster-resolution",
+      "name": "Raster Resolution Policy",
+      "kind": "runtime",
+      "domain": "rendering",
+      "tags": [
+        "rendering",
+        "procedural",
+        "rendering"
+      ],
+      "path": "runtime/rendering/raster-resolution/README.md",
+      "entrypoints": [
+        {
+          "path": "runtime/rendering/raster-resolution/quality.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Generate consistent preview and export pixel dimensions, sampling factors and control choices from logical dimensions.",
+      "origin": {
+        "type": "implementation-reconciliation",
+        "source": "case-studies/striped-extruded-typography/experiments/accepted-hd-showcase.html",
+        "source_sha256": "4e5bda088d61091baf8f8db58b71b51fa9188c97dfc02ea9e216aa017a7e75ea",
+        "cases": [
+          "case-study.visual.striped-extruded-typography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 10C accepted HD renderer and 12-check offline Chromium integration fixture; see case."
+    },
+    {
       "id": "runtime.state.observable-state",
       "name": "Observable state",
       "kind": "runtime",
@@ -1092,6 +1176,44 @@
       }
     },
     {
+      "id": "specimen.typography.striped-extruded-typography",
+      "name": "Striped Extruded Typography",
+      "kind": "specimen",
+      "domain": "typography",
+      "tags": [
+        "typography",
+        "procedural",
+        "rendering"
+      ],
+      "path": "specimens/typography/striped-extruded-typography/README.md",
+      "entrypoints": [
+        {
+          "path": "specimens/typography/striped-extruded-typography/renderer.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Complete annotation-free, high-fidelity striped extruded typographic composition.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/striped-extruded-typography/experiments/accepted-hd-showcase.html",
+        "source_sha256": "4e5bda088d61091baf8f8db58b71b51fa9188c97dfc02ea9e216aa017a7e75ea",
+        "cases": [
+          "case-study.visual.striped-extruded-typography"
+        ]
+      },
+      "dependencies": [
+        "primitive.geometry.ray-space-extrusion",
+        "swatch.material.periodic-depth-stripes",
+        "runtime.rendering.raster-resolution"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 10C accepted HD renderer and 12-check offline Chromium integration fixture; see case.",
+      "browser": {
+        "role": "specimen",
+        "symbol": "stripedExtrudedTypography"
+      }
+    },
+    {
       "id": "swatch.chromatic.pigment-spectrum",
       "name": "Pigment Spectrum",
       "kind": "swatch",
@@ -1179,6 +1301,36 @@
       ],
       "status": "implementation-present",
       "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements."
+    },
+    {
+      "id": "swatch.material.periodic-depth-stripes",
+      "name": "Periodic Depth Stripes",
+      "kind": "swatch",
+      "domain": "material",
+      "tags": [
+        "material",
+        "procedural",
+        "rendering"
+      ],
+      "path": "swatches/material/periodic-depth-stripes/README.md",
+      "entrypoints": [
+        {
+          "path": "swatches/material/periodic-depth-stripes/stripes.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Calibrated periodic depth material independent of face geometry.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/striped-extruded-typography/experiments/accepted-hd-showcase.html",
+        "source_sha256": "4e5bda088d61091baf8f8db58b71b51fa9188c97dfc02ea9e216aa017a7e75ea",
+        "cases": [
+          "case-study.visual.striped-extruded-typography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 10C accepted HD renderer and 12-check offline Chromium integration fixture; see case."
     },
     {
       "id": "swatch.motion.organic-release",

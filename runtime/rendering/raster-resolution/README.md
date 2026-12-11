@@ -1,0 +1,3 @@
+# Raster Resolution Policy
+
+`createRasterResolutionPolicy(W,H,options)` is optional, pure and instance-independent. Positive integer dimensions and scale/sample factors are required. Defaults: preview scale 4, samples per axis 3, export choices 4/6/8, export samples 2, default export 8. Returns immutable preview descriptor, selector choices, defaultExport string and `export(value)` descriptor; unknown choices throw. Descriptors include output and internal sample dimensions. This is a policy, not a renderer or allocator; each specimen is responsible for appropriate limits, resource disposal and a fresh export evaluation. Callers may choose lower scales, different sample factors or omit the policy entirely. No forced runtime dependency for unrelated techniques.

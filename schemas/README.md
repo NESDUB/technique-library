@@ -25,3 +25,7 @@ A dependency plan reports dependency-first order, scoped paths, entrypoints and 
 One canonical owner per reusable responsibility. Reuse or configure when appropriate, explicitly adapt when necessary, and implement bespoke behavior when no suitable resource exists. Do not introduce an abstraction merely to avoid a few repeated lines. Preserve observable behavior and independent instance state.
 
 The presentation/specimen lifecycle and assembly interfaces remain provisional internal contracts despite their exercised end-to-end implementation. See [architecture](../ARCHITECTURE.md).
+
+## Rendering quality
+
+Apply the conditional [resolution-independent rendering standard](rendering-quality.md) when precision geometry or high-resolution export is material to a specimen. Use appropriate sampling and independent export evaluation, not a fixed library-wide pixel count.

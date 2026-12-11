@@ -1,0 +1,20 @@
+{
+  "title": "Striped Extruded Typography",
+  "specimen": "specimen.typography.striped-extruded-typography",
+  "presentation": {
+    "resource": "composition.presentation.harness.editorial-tension",
+    "mode": "studio",
+    "options": {
+      "title": "Striped Extruded Typography",
+      "subtitle": "",
+      "kicker": "05 / VISUAL CASE STUDY",
+      "footer": "2400 × 1800 PREVIEW · HIGH-RES PNG",
+      "artBackground": "#f9ff4e",
+      "fit": "contain",
+      "details": {
+        "title": "Rendering model",
+        "text": "Native glyph geometry, directional ray-space depth, periodic depth material and supersampled area coverage. Independent high-resolution PNG export. No reference paths or annotation."
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "native_font_prior": 0.016372665762901306,
+  "fixed_svg_prior_effect": 0.020158560946583748,
+  "fixed_svg_refined_effect": 0.004187196027487516,
+  "measured_period_px": 6.309890109890104,
+  "refined": {
+    "depth_x": 96,
+    "depth_y": -46,
+    "stripe_count": 15.214211076280055,
+    "gap_duty": 0.36,
+    "phase": 0.0
+  },
+  "Prior native": 0.016372665762901306,
+  "RGI native": 0.01921159401535988,
+  "fixed_face_browser_3x": {
+    "Prior effect": 0.020052161067724228,
+    "RGI effect": 0.003956023138016462
+  },
+  "source": {
+    "retained_comparison": "isometric-final-comparison.png",
+    "sha256": "3fdd08d31aba5b4ab55131cd1135a9935f6d7b71b502d98abe5fbaebc21f4980",
+    "crop": [
+      0,
+      0,
+      600,
+      450
+    ],
+    "trace": "Manual cubic Bezier approximation of visible projected caps; inferred joins."
+  },
+  "metric": "0.65*MSE(GaussianBlur sigma=2.8) + 0.35*MSE(GaussianBlur sigma=1), normalized red-channel darkness, x>=130",
+  "limits": [
+    "Same reference used to trace and fit; not an independent holdout.",
+    "2x numerical mask warp differs from direct 3x browser rasterization.",
+    "Projected geometry is fixed; pre-projection font and shear are not separately identifiable.",
+    "Native comparison uses Lanczos reduction; fixed-face comparison uses area reduction.",
+    "Only effect parameters transferred; native auto-centering and font geometry may differ.",
+    "Material bands are optical, not physical cutouts; no exact source mechanism claim."
+  ],
+  "browser_checks": {
+    "native_reset": true,
+    "native_png_export": true,
+    "arbitrary_text": true,
+    "reference_paths_absent": true,
+    "observed_errors": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "primitive.geometry.ray-space-extrusion",
+  "name": "Ray-Space Extrusion",
+  "kind": "primitive",
+  "domain": "geometry",
+  "tags": [
+    "geometry",
+    "procedural",
+    "rendering"
+  ],
+  "path": "primitives/geometry/ray-space-extrusion/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/geometry/ray-space-extrusion/coverage.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Directional raster extrusion with fractional projected pixel coverage; arbitrary face geometry and material callback.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/striped-extruded-typography/experiments/accepted-hd-showcase.html",
+    "source_sha256": "4e5bda088d61091baf8f8db58b71b51fa9188c97dfc02ea9e216aa017a7e75ea",
+    "cases": [
+      "case-study.visual.striped-extruded-typography"
+    ]
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Phase 10C accepted HD renderer and 12-check offline Chromium integration fixture; see case."
+}

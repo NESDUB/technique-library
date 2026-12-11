@@ -1,0 +1,23 @@
+{
+  "case": "case-study.visual.striped-extruded-typography",
+  "specimen": "specimen.typography.striped-extruded-typography",
+  "resources": [
+    {
+      "id": "primitive.geometry.ray-space-extrusion",
+      "role": "Directional raster extrusion with fractional projected pixel coverage; arbitrary face geometry and material callback."
+    },
+    {
+      "id": "swatch.material.periodic-depth-stripes",
+      "role": "Calibrated periodic depth material independent of face geometry."
+    },
+    {
+      "id": "runtime.rendering.raster-resolution",
+      "role": "Generate consistent preview and export pixel dimensions, sampling factors and control choices from logical dimensions."
+    }
+  ],
+  "showcase": "showcase.json",
+  "calibration": {
+    "native": "Accepted profile and specimen defaults",
+    "geometryIsolated": "experiments/geometry-isolation/calibration.json"
+  }
+}

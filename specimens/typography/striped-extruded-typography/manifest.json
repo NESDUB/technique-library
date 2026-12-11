@@ -1,0 +1,38 @@
+{
+  "id": "specimen.typography.striped-extruded-typography",
+  "name": "Striped Extruded Typography",
+  "kind": "specimen",
+  "domain": "typography",
+  "tags": [
+    "typography",
+    "procedural",
+    "rendering"
+  ],
+  "path": "specimens/typography/striped-extruded-typography/README.md",
+  "entrypoints": [
+    {
+      "path": "specimens/typography/striped-extruded-typography/renderer.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Complete annotation-free, high-fidelity striped extruded typographic composition.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/striped-extruded-typography/experiments/accepted-hd-showcase.html",
+    "source_sha256": "4e5bda088d61091baf8f8db58b71b51fa9188c97dfc02ea9e216aa017a7e75ea",
+    "cases": [
+      "case-study.visual.striped-extruded-typography"
+    ]
+  },
+  "dependencies": [
+    "primitive.geometry.ray-space-extrusion",
+    "swatch.material.periodic-depth-stripes",
+    "runtime.rendering.raster-resolution"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 10C accepted HD renderer and 12-check offline Chromium integration fixture; see case.",
+  "browser": {
+    "role": "specimen",
+    "symbol": "stripedExtrudedTypography"
+  }
+}
