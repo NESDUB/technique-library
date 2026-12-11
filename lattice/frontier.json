@@ -1,21 +1,28 @@
 {
   "schema_version": "1.0",
   "capability_id": "CAP-1",
-  "grounded_in_commit": null,
+  "grounded_in_commit": "c17c9589756aa53df91245af3c81f7b980b214ec",
   "architecture_notes": [
-    "Keep bottom-layer domain contracts pure in src/schema/ with zero upward imports."
+    "Owner-authorized pivot from starter geometry frontier; retain starter source, tests, harness and compiled rules unchanged.",
+    "Classify reusable knowledge independently from acquisition. Existing technique definitions and scripts retain their semantics.",
+    "Do not populate Ambient Intelligence or Intelligence during this frontier."
   ],
   "seams": {
     "load_bearing": [
-      "src/schema/geometry.ts domain types and validity predicates"
+      "Six independent knowledge classes: methodologies, techniques, primitives, swatches, compositions, case studies.",
+      "Existing alpha cropping path and implementation preserved.",
+      "Canonical resources and provenance distinct; cross-domain discovery through metadata."
     ],
     "provisional": [
-      "Starter geometry example contracts (replace with project-specific domain schema)"
+      "Internal catalog JSON representation, directory subcategories, metadata vocabulary and local validation tooling; no external API promised."
     ]
   },
   "done_predicates": [
-    "All starter schema contracts compile cleanly under strict TypeScript",
-    "Property and round-trip laws in tests/laws/invariants.law.test.ts pass deterministically"
+    "Six knowledge-class entry points and scope rules exist.",
+    "Existing four named resources have catalog entries and valid canonical links; existing prompt definitions are preserved.",
+    "Legacy methodology URLs remain resolvable; alpha cropping source is unchanged.",
+    "Resource and provenance conventions documented; both video case studies remain unpopulated.",
+    "Baseline changes delivered for owner review without editing unrelated trust boundaries."
   ],
   "open_realizations": []
 }

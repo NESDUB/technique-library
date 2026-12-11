@@ -1,15 +1,21 @@
 # Technique Library
 
-A library of named technique terms. Each term has a precise definition you can reference by name or paste into a prompt.
+A reusable, agent-readable technical knowledge library organized by the nature of reusable knowledge, independently of how that knowledge was acquired.
 
-See [techniques/README.md](techniques/README.md) for the index.
+## Discover and apply
 
-| Domain | Term | Definition |
-| --- | --- | --- |
-| Image processing | [Alpha Bounding Box Cropping](techniques/image-processing/alpha-bounding-box-cropping/alpha-bounding-box-cropping.md) | Crop transparent margins to the alpha bounding box, keeping every non-transparent and semi-transparent pixel (including soft shadows), with no rescaling or resampling. |
-| Procedural reconstruction | [Mechanism-First Procedural Reverse Engineering](techniques/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/mechanism-first-procedural-reverse-engineering.md) | Treat a reference as the output of a system; infer, implement and calibrate the generating mechanisms instead of copying the visual result. |
-| Procedural reconstruction | [Kinetic Identity Reconstruction](techniques/procedural-reconstruction/kinetic-identity-reconstruction/kinetic-identity-reconstruction.md) | Follow-up: reverse-engineer a reference animation's easing, springs, choreography and secondary motion into parameterized, calibrated transition recipes. |
-| Procedural reconstruction | [Mechanism-First Reconstruction (One-Shot)](techniques/procedural-reconstruction/mechanism-first-reconstruction-one-shot/mechanism-first-reconstruction-one-shot.md) | Both of the above in one prompt, with motion treated as a first-class mechanism from the start. |
+Start with [AGENTS.md](AGENTS.md) and current Lattice state, then consult the [catalog](registry/catalog.json) and [discovery guide](registry/README.md). Match the task to applicable resources; read definitions and scripts before adapting or executing them. Routine techniques do not require extraction or reverse engineering. For investigations select appropriate methodologies and techniques; for creative reuse select primitives, swatches and compositions. Preserve origin independently from classification.
+
+| Knowledge class | Responsibility |
+| --- | --- |
+| [Methodologies](methodologies/README.md) | How to investigate or govern a workflow |
+| [Techniques](techniques/README.md) | How to perform a recurring operation |
+| [Primitives](primitives/README.md) | Fundamental computational mechanisms |
+| [Swatches](swatches/README.md) | Portable aesthetic/behavioral specimens and data |
+| [Compositions](compositions/README.md) | Compatible combinations of resources |
+| [Case studies](case-studies/README.md) | Empirical history, extraction jobs and per-case collections |
+
+[Resource conventions](schemas/README.md). The optional [catalog check](tools/check_catalog.py) has no third-party dependencies and is not a prerequisite under Lattice. Both video case studies are deferred; the gallery is a reserved directory, not an implemented application.
 
 ---
 

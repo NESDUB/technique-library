@@ -10,18 +10,18 @@
     "executable_contracts_and_laws",
     "active_task_scope"
   ],
-  "concept": "Replace with the current one-sentence statement of what this project is. It may evolve; record each change in concept_history.",
+  "concept": "A reusable, agent-readable technical knowledge library organized by the nature of reusable knowledge, independently of how that knowledge was acquired.",
   "concept_history": [],
   "pillars": [
     {
       "id": "PIL-1",
-      "name": "Deterministic Tested Core",
-      "done_when": "Core domain contracts and mutations execute headlessly through typed actions with deterministic automated laws passing."
+      "name": "Discoverable Executable Knowledge",
+      "done_when": "Resources are classified by knowledge type and domain, discoverable through named invocation and an explicit catalog, and accompanied by applicable instructions, implementations and evidence without unsupported claims."
     },
     {
       "id": "PIL-2",
       "name": "Safe Evolvable Architecture",
-      "done_when": "Dependencies flow strictly forward along layer_order and provisional seams remain isolated behind typed contracts."
+      "done_when": "Canonical resources are independently reusable, dependencies and provenance are explicit, project instances are distinct from generalized knowledge, and existing trust boundaries and domain contracts are preserved."
     }
   ],
   "non_goals": [

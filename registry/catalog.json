@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "provisional-internal",
+  "resources": [
+    {
+      "id": "technique.image-processing.alpha-bounding-box-cropping",
+      "name": "Alpha Bounding Box Cropping",
+      "kind": "technique",
+      "domain": "image-processing",
+      "tags": [
+        "alpha",
+        "cropping",
+        "spatial bounds",
+        "thresholding"
+      ],
+      "path": "techniques/image-processing/alpha-bounding-box-cropping/alpha-bounding-box-cropping.md",
+      "entrypoints": [
+        {
+          "path": "techniques/image-processing/alpha-bounding-box-cropping/alpha_crop.py",
+          "runtime": "Python 3 + Pillow"
+        }
+      ],
+      "applicability": "Crop transparent margins without resampling; threshold 0 preserves all nonzero-alpha pixels.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Existing script inspected; not executed in this migration."
+    },
+    {
+      "id": "methodology.procedural-reconstruction.mechanism-first-procedural-reverse-engineering",
+      "name": "Mechanism-First Procedural Reverse Engineering",
+      "kind": "methodology",
+      "domain": "procedural-reconstruction",
+      "tags": [
+        "reference analysis",
+        "mechanism discovery"
+      ],
+      "path": "methodologies/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/mechanism-first-procedural-reverse-engineering.md",
+      "entrypoints": [],
+      "applicability": "Reconstruct generating mechanisms from observable output.",
+      "origin": {
+        "type": "existing-library",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
+    },
+    {
+      "id": "methodology.procedural-reconstruction.kinetic-identity-reconstruction",
+      "name": "Kinetic Identity Reconstruction",
+      "kind": "methodology",
+      "domain": "procedural-reconstruction",
+      "tags": [
+        "motion",
+        "animation",
+        "temporal analysis"
+      ],
+      "path": "methodologies/procedural-reconstruction/kinetic-identity-reconstruction/kinetic-identity-reconstruction.md",
+      "entrypoints": [],
+      "applicability": "Use when motion fidelity requires analysis of timing, easing and choreography.",
+      "origin": {
+        "type": "existing-library",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
+    },
+    {
+      "id": "methodology.procedural-reconstruction.mechanism-first-reconstruction-one-shot",
+      "name": "Mechanism-First Reconstruction (One-Shot)",
+      "kind": "methodology",
+      "domain": "procedural-reconstruction",
+      "tags": [
+        "motion",
+        "procedural reconstruction"
+      ],
+      "path": "methodologies/procedural-reconstruction/mechanism-first-reconstruction-one-shot/mechanism-first-reconstruction-one-shot.md",
+      "entrypoints": [],
+      "applicability": "Use for moving references when mechanism and motion analysis should start together.",
+      "origin": {
+        "type": "existing-library",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Existing definition preserved byte-for-byte; no new execution claim."
+    }
+  ]
+}
