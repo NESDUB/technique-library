@@ -21,6 +21,10 @@ Select the process according to the task's objective and unresolved uncertainty,
 | Legacy migration or reuse of an established implementation | Preserve intended behavior and audit procedural integrity where relevant. Invoke MFPRE only for unresolved reference-driven mechanism questions. Do not repeat an entire investigation solely because a resource is being reorganized. |
 | Mixed task | Apply the relevant methodology to the uncertain subproblem and ordinary techniques to the known operations. Do not extend reconstruction analysis to unrelated components. |
 
+### Conditional reference geometry isolation
+
+For applicable MFPRE investigations, [Reference Geometry Isolation](procedural-reconstruction/mechanism-first-procedural-reverse-engineering/reference-geometry-isolation.md) separates recoverable input geometry from the effect being calibrated. This is a conditional experimental technique, not a requirement for every visual reconstruction or deterministic operation.
+
 ### MFPRE scope and stopping rule
 
 For applicable reconstruction work, distinguish observable evidence, plausible mechanisms, calibrated assumptions and limitations. Investigate alternatives when they could materially affect the requested result, rather than treating every possible alternative as a new mandatory phase.

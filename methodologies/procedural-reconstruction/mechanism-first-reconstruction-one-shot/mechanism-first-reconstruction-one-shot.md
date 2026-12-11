@@ -67,3 +67,7 @@ The reference should function as empirical evidence for discovering and calibrat
 The final implementation should reproduce the reference's defining characteristics — its appearance and its kinetic identity — as a natural consequence of its underlying computational architecture.
 
 **Reverse-engineer the process, not merely the product. Reconstruct the cause, rather than manually reproducing its consequences.**
+
+## Conditional reference geometry isolation
+
+When source geometry can be reliably separated from the effect, apply [Reference Geometry Isolation](../mechanism-first-procedural-reverse-engineering/reference-geometry-isolation.md) during mechanism calibration. Use recovered geometry only as controlled experimental evidence, then demonstrate generalization on independent inputs. Skip it when source boundaries are not reliably recoverable.

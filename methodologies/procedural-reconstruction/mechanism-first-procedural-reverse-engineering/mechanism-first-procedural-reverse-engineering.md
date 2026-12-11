@@ -35,6 +35,10 @@ The final implementation should reproduce the reference's defining characteristi
 
 **Reverse-engineer the process, not merely the product. Reconstruct the cause, rather than manually reproducing its consequences.**
 
+## Conditional reference geometry isolation
+
+When the effect operates on recoverable source geometry, apply [Reference Geometry Isolation](reference-geometry-isolation.md) before calibrating the effect. Reference-specific geometry may be used as an explicitly bounded experimental fixture, never as a replacement for the generalized procedural mechanism. Skip this method when reliable geometry isolation is not possible or not relevant.
+
 ## Visual mimicry vs. mechanism-first reconstruction
 
 | Visual mimicry | Mechanism-first reconstruction |
