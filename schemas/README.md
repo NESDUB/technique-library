@@ -6,6 +6,10 @@ The six knowledge classes remain methodology, technique, primitive, swatch, comp
 
 Status vocabulary: documented (instructions/data only), implementation-present (code exists; no new test claim), experimental (candidate mechanism), tested (state scope and actual results). A simple palette can be data-only. For parameterized resources record units, defaults, valid range, limitations and input/output contract. For cases retain source locator/hash when available, observations, hypotheses, experiments including rejected approaches, implementation and evidence; extracted collections reference canonical IDs plus instance-specific overrides.
 
+## Methodology selection
+
+Follow the [methodology applicability standard](../methodologies/README.md#methodology-applicability-standard). Apply reconstruction methodologies to unresolved generating mechanisms, not to every visual resource or deterministic technique. Record relevant evidence and limitations using existing resource conventions.
+
 ## Naming
 
 Use the [subject-centric naming standard](naming.md) for case studies, specimens, showcases and extracted resources. Preserve original filenames and working labels as provenance rather than canonical subject identities.

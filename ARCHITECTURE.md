@@ -32,6 +32,10 @@ Canonical resources can depend on other canonical IDs. Projects may consume cano
 
 Resource manifests are authoritative; indexes are generated. Do not independently maintain generated inventories. For assets that require multiple representations, designate a single editable source and generate derived representations. Preserve released standalone HTML snapshots when useful; do not edit them instead of their sources.
 
+## Methodology applicability
+
+Choose the appropriate process using the [methodology applicability standard](methodologies/README.md#methodology-applicability-standard). MFPRE is the standard for reference-driven mechanism discovery, not known deterministic operations or routine migration. Limit investigation to the requested objective and preserve adequately supported mechanisms with their limitations.
+
 ## Subject identity
 
 The [subject-centric naming standard](schemas/naming.md) separates the complete visual subject from implementation mechanisms, presentation choices, and experimental history. Keep canonical identities stable across refinements and preserve original working names as provenance.
