@@ -1,0 +1,20 @@
+{
+  "title": "Dynamic Textual Cartography",
+  "specimen": "specimen.typography.dynamic-textual-cartography",
+  "presentation": {
+    "resource": "composition.presentation.harness.editorial-tension",
+    "mode": "studio",
+    "options": {
+      "title": "Dynamic Textual Cartography",
+      "kicker": "02 / VISUAL CASE STUDY",
+      "footer": "1920 × 1080 · 24 FPS REFERENCE · 3.208 S",
+      "artBackground": "#000000",
+      "fit": "contain",
+      "filename": "dynamic-textual-cartography",
+      "details": {
+        "title": "Rendering model",
+        "text": "Native phrase geometry, retained weighted selection, connected random graphs and calibrated Organic Release. No recorded frame states."
+      }
+    }
+  }
+}

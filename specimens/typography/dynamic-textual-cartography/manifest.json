@@ -1,0 +1,41 @@
+{
+  "id": "specimen.typography.dynamic-textual-cartography",
+  "name": "Dynamic Textual Cartography",
+  "kind": "specimen",
+  "domain": "typography",
+  "tags": [
+    "typography",
+    "procedural"
+  ],
+  "path": "specimens/typography/dynamic-textual-cartography/README.md",
+  "entrypoints": [
+    {
+      "path": "specimens/typography/dynamic-textual-cartography/renderer.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Complete text-and-graph visual, with independent state, two-shot camera choreography, and editable text.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "ambient-camera-refined.html",
+    "source_sha256": "3fec235cdcba1f1e9c67e402dcd9bd87f8a240aa88aac5d2f92b91ea90b89ca0",
+    "cases": [
+      "case-study.visual.dynamic-textual-cartography"
+    ]
+  },
+  "dependencies": [
+    "primitive.randomness.seeded-integer-stream",
+    "primitive.temporal.organic-release",
+    "swatch.motion.organic-release",
+    "primitive.typography.text-phrase-layout",
+    "primitive.graphs.connected-random-graph",
+    "primitive.graphs.retained-weighted-selection",
+    "runtime.time.timeline"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 9B: see the case investigation and migration regression.",
+  "browser": {
+    "role": "specimen",
+    "symbol": "dynamicTextualCartography"
+  }
+}

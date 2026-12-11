@@ -4,6 +4,24 @@
   "generated_from": "resource manifests",
   "resources": [
     {
+      "id": "case-study.visual.dynamic-textual-cartography",
+      "name": "Dynamic Textual Cartography",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [],
+      "path": "case-studies/dynamic-textual-cartography/README.md",
+      "entrypoints": [],
+      "applicability": "Dynamic Textual Cartography",
+      "origin": {
+        "type": "reference-investigation",
+        "source": "ShieldFont-black-sequence.mp4",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Source metadata, historical artifacts and local renderer/graph regressions."
+    },
+    {
       "id": "case-study.visual.kinetic-editorial-typography",
       "name": "Kinetic Editorial Typography",
       "kind": "case-study",
@@ -314,6 +332,96 @@
       "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
     },
     {
+      "id": "primitive.graphs.connected-random-graph",
+      "name": "Connected Random Graph",
+      "kind": "primitive",
+      "domain": "graphs",
+      "tags": [
+        "graphs",
+        "procedural"
+      ],
+      "path": "primitives/graphs/connected-random-graph/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/graphs/connected-random-graph/graph.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Random spanning tree with additional sampled edges to achieve target density.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "ambient-camera-refined.html",
+        "source_sha256": "3fec235cdcba1f1e9c67e402dcd9bd87f8a240aa88aac5d2f92b91ea90b89ca0",
+        "cases": [
+          "case-study.visual.dynamic-textual-cartography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 9B: see the case investigation and migration regression."
+    },
+    {
+      "id": "primitive.graphs.retained-weighted-selection",
+      "name": "Retained Weighted Selection",
+      "kind": "primitive",
+      "domain": "graphs",
+      "tags": [
+        "graphs",
+        "procedural"
+      ],
+      "path": "primitives/graphs/retained-weighted-selection/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/graphs/retained-weighted-selection/selection.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Seeded, weighted selection with retention, overlap rejection and optional required-region candidates.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "ambient-camera-refined.html",
+        "source_sha256": "3fec235cdcba1f1e9c67e402dcd9bd87f8a240aa88aac5d2f92b91ea90b89ca0",
+        "cases": [
+          "case-study.visual.dynamic-textual-cartography"
+        ]
+      },
+      "dependencies": [
+        "primitive.randomness.seeded-integer-stream",
+        "primitive.graphs.connected-random-graph"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 9B: see the case investigation and migration regression."
+    },
+    {
+      "id": "primitive.randomness.seeded-integer-stream",
+      "name": "Seeded Integer Stream",
+      "kind": "primitive",
+      "domain": "randomness",
+      "tags": [
+        "randomness",
+        "procedural"
+      ],
+      "path": "primitives/randomness/seeded-integer-stream/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/randomness/seeded-integer-stream/stream.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "A deterministic uint32 mixer and independent seed/tick/stream keyed random generator.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "intelligence-stable-glyphs.html; ambient-camera-refined.html",
+        "cases": [
+          "case-study.visual.kinetic-editorial-typography",
+          "case-study.visual.dynamic-textual-cartography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 9B: see the case investigation and migration regression."
+    },
+    {
       "id": "primitive.temporal.analytic-motion-responses",
       "name": "Analytic Motion Responses",
       "kind": "primitive",
@@ -343,6 +451,35 @@
       "dependencies": [],
       "status": "implementation-present",
       "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
+    },
+    {
+      "id": "primitive.temporal.organic-release",
+      "name": "Organic Release",
+      "kind": "primitive",
+      "domain": "temporal",
+      "tags": [
+        "temporal",
+        "procedural"
+      ],
+      "path": "primitives/temporal/organic-release/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/temporal/organic-release/release.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Integrated smoothstep rate ramp followed by exponential release.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "ambient-camera-refined.html",
+        "source_sha256": "3fec235cdcba1f1e9c67e402dcd9bd87f8a240aa88aac5d2f92b91ea90b89ca0",
+        "cases": [
+          "case-study.visual.dynamic-textual-cartography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 9B: see the case investigation and migration regression."
     },
     {
       "id": "primitive.temporal.phased-row-reflow",
@@ -403,7 +540,9 @@
           "case-study.visual.kinetic-editorial-typography"
         ]
       },
-      "dependencies": [],
+      "dependencies": [
+        "primitive.randomness.seeded-integer-stream"
+      ],
       "status": "implementation-present",
       "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
     },
@@ -439,6 +578,35 @@
       ],
       "status": "implementation-present",
       "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
+    },
+    {
+      "id": "primitive.typography.text-phrase-layout",
+      "name": "Text Phrase Layout",
+      "kind": "primitive",
+      "domain": "typography",
+      "tags": [
+        "typography",
+        "procedural"
+      ],
+      "path": "primitives/typography/text-phrase-layout/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/typography/text-phrase-layout/layout.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Native Canvas text wrapping and weighted word/phrase candidate geometry.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "ambient-camera-refined.html",
+        "source_sha256": "3fec235cdcba1f1e9c67e402dcd9bd87f8a240aa88aac5d2f92b91ea90b89ca0",
+        "cases": [
+          "case-study.visual.dynamic-textual-cartography"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Phase 9B: see the case investigation and migration regression."
     },
     {
       "id": "runtime.interaction.canvas-space",
@@ -574,6 +742,47 @@
       "evidence": "Executable service; see runtime contract and test instructions."
     },
     {
+      "id": "specimen.typography.dynamic-textual-cartography",
+      "name": "Dynamic Textual Cartography",
+      "kind": "specimen",
+      "domain": "typography",
+      "tags": [
+        "typography",
+        "procedural"
+      ],
+      "path": "specimens/typography/dynamic-textual-cartography/README.md",
+      "entrypoints": [
+        {
+          "path": "specimens/typography/dynamic-textual-cartography/renderer.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Complete text-and-graph visual, with independent state, two-shot camera choreography, and editable text.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "ambient-camera-refined.html",
+        "source_sha256": "3fec235cdcba1f1e9c67e402dcd9bd87f8a240aa88aac5d2f92b91ea90b89ca0",
+        "cases": [
+          "case-study.visual.dynamic-textual-cartography"
+        ]
+      },
+      "dependencies": [
+        "primitive.randomness.seeded-integer-stream",
+        "primitive.temporal.organic-release",
+        "swatch.motion.organic-release",
+        "primitive.typography.text-phrase-layout",
+        "primitive.graphs.connected-random-graph",
+        "primitive.graphs.retained-weighted-selection",
+        "runtime.time.timeline"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 9B: see the case investigation and migration regression.",
+      "browser": {
+        "role": "specimen",
+        "symbol": "dynamicTextualCartography"
+      }
+    },
+    {
       "id": "specimen.typography.kinetic-editorial-typography",
       "name": "Kinetic Editorial Typography",
       "kind": "specimen",
@@ -644,6 +853,37 @@
       "dependencies": [],
       "status": "implementation-present",
       "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
+    },
+    {
+      "id": "swatch.motion.organic-release",
+      "name": "Organic Release — Motion Profile",
+      "kind": "swatch",
+      "domain": "motion",
+      "tags": [
+        "motion",
+        "procedural"
+      ],
+      "path": "swatches/motion/organic-release/README.md",
+      "entrypoints": [
+        {
+          "path": "swatches/motion/organic-release/profile.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Reference-calibrated decay and attack duration for Organic Release.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "ambient-camera-refined.html",
+        "source_sha256": "3fec235cdcba1f1e9c67e402dcd9bd87f8a240aa88aac5d2f92b91ea90b89ca0",
+        "cases": [
+          "case-study.visual.dynamic-textual-cartography"
+        ]
+      },
+      "dependencies": [
+        "primitive.temporal.organic-release"
+      ],
+      "status": "implementation-present",
+      "evidence": "Phase 9B: see the case investigation and migration regression."
     },
     {
       "id": "technique.image-processing.alpha-bounding-box-cropping",

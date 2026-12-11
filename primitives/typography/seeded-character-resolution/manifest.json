@@ -25,7 +25,9 @@
       "case-study.visual.kinetic-editorial-typography"
     ]
   },
-  "dependencies": [],
+  "dependencies": [
+    "primitive.randomness.seeded-integer-stream"
+  ],
   "status": "implementation-present",
   "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests."
 }

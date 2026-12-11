@@ -1,0 +1,68 @@
+{
+  "duration": 3.2083333333333335,
+  "fps": 24,
+  "width": 960,
+  "height": 540,
+  "paragraphs": [
+    [
+      "For most of modern history, technology lived in our hands. Then it moved to our pockets. Then it faded into our surroundings. Now, in the mid-21st century, it no longer feels accurate to say we “use” technology at all. We inhabit it.",
+      "What researchers now call the Ambient Intelligence Era describes a world where computation is not a device, but a layer embedded into reality itself. Instead of interacting with screens, people interact with respond continuously in the background of daily life.",
+      "The most visible change is also the least visible: the systems that anticipate needs, interpret intent, and disappearance of traditional interfaces. Smartphones, once the center of personal computing, have largely become obsolete. Early versions were replaced by wearable neural bands and later by non-invasive bio-sensors that read subtle cognitive signals. These systems allow users to send messages."
+    ],
+    [
+      "Urban environments have become active participants in this transformation. Roads, buildings, and utilities now operate through distributed AI networks that constantly negotiate between human behavior and environmental conditions.",
+      "Traffic lights, for example, are no longer fixed systems. They are dynamic decision nodes that respond to pedestrian emotion patterns, vehicle density, emergency predictions, and even weather-driven mood shifts. Public transport has evolved into fluid routing systems that assemble on demand, rather than following rigid schedules.",
+      "To residents, this creates a strange sensation: The city feels less like a place and more like a responsive presence."
+    ]
+  ],
+  "layout": {
+    "left": 37,
+    "right": 507,
+    "baseline": 46.7,
+    "lineHeight": 21.85,
+    "columnWidths": [
+      410,
+      372
+    ],
+    "fontSize": 17.5,
+    "paragraphGap": 1
+  },
+  "camera": {
+    "cut": 0.8333333333333334,
+    "closeScale": 2.5486,
+    "scaleDrift": -0.03193984962406164,
+    "panX": [
+      -38.65793426678185,
+      94.69053268735883,
+      5.957603193235496
+    ],
+    "panY": [
+      -397.75,
+      8.67
+    ],
+    "wideScale": [
+      1.0162637894683009,
+      0.16478573356420365,
+      5.3236263511578565,
+      -0.013310641086156844
+    ]
+  },
+  "graph": {
+    "seed": 412,
+    "rate": 24,
+    "retention": 0.385,
+    "density": 0.55,
+    "count": [
+      7,
+      8
+    ],
+    "phraseProbability": 0.28,
+    "maxPhraseWords": 3
+  },
+  "ink": {
+    "body": 63,
+    "highlight": 255,
+    "line": 135,
+    "stroke": 0.65
+  }
+}

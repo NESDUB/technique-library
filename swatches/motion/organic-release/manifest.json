@@ -1,0 +1,31 @@
+{
+  "id": "swatch.motion.organic-release",
+  "name": "Organic Release — Motion Profile",
+  "kind": "swatch",
+  "domain": "motion",
+  "tags": [
+    "motion",
+    "procedural"
+  ],
+  "path": "swatches/motion/organic-release/README.md",
+  "entrypoints": [
+    {
+      "path": "swatches/motion/organic-release/profile.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Reference-calibrated decay and attack duration for Organic Release.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "ambient-camera-refined.html",
+    "source_sha256": "3fec235cdcba1f1e9c67e402dcd9bd87f8a240aa88aac5d2f92b91ea90b89ca0",
+    "cases": [
+      "case-study.visual.dynamic-textual-cartography"
+    ]
+  },
+  "dependencies": [
+    "primitive.temporal.organic-release"
+  ],
+  "status": "implementation-present",
+  "evidence": "Phase 9B: see the case investigation and migration regression."
+}

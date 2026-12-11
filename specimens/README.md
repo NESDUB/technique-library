@@ -2,6 +2,6 @@
 
 Portable independently mountable implementations. A specimen owns actual rendering and state, not harness styling. Project-local specimens are equally valid and need not be registered here.
 
-Use the implemented [specimen lifecycle contract](../schemas/specimen.md) where appropriate. The [local wave example](../tools/examples/editorial-runtime-demo/README.md) demonstrates two independent instances without registering the project-local renderer. The first full-subject specimen is [Kinetic Editorial Typography](typography/kinetic-editorial-typography/README.md). Dynamic Textual Cartography remains deferred.
+Use the implemented [specimen lifecycle contract](../schemas/specimen.md) where appropriate. The [local wave example](../tools/examples/editorial-runtime-demo/README.md) demonstrates two independent instances without registering the project-local renderer. The first full-subject specimen is [Kinetic Editorial Typography](typography/kinetic-editorial-typography/README.md). [Dynamic Textual Cartography](typography/dynamic-textual-cartography/README.md) is the second full-subject specimen.
 
 Follow the [subject-centric naming standard](../schemas/naming.md). A full-subject specimen describes the visual being reconstructed; partial specimens describe their own scope rather than inheriting an entire case's identity.

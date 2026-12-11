@@ -15,7 +15,7 @@
       "depends_on": [
         "CAP-1"
       ],
-      "state": "active"
+      "state": "settled"
     },
     {
       "id": "CAP-3",
@@ -24,7 +24,7 @@
       "depends_on": [
         "CAP-2"
       ],
-      "state": "uncommitted"
+      "state": "active"
     },
     {
       "id": "CAP-4",

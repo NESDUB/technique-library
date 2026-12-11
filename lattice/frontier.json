@@ -1,29 +1,29 @@
 {
   "schema_version": "1.0",
-  "capability_id": "CAP-2",
-  "grounded_in_commit": "ce3b67fa08d8902ab4f47cae2bb88c9dbe91a55d",
+  "capability_id": "CAP-3",
+  "grounded_in_commit": "f4a5709d34b6cff1bebbb6e265ce19d10f28f874",
   "architecture_notes": [
-    "Owner authorized separate Phase 9A and 9B passes and subsequently requested beginning Phase 9A. CAP-1 implementation is settled on this review branch, not merged.",
-    "Subject identity: Kinetic Editorial Typography; prior Intelligence names are provenance.",
-    "Preserve the historical stable-glyph model and prior experiments. Extract only independently useful functions; retain case-specific choreography in the complete specimen.",
-    "Phase 9B and legacy project standardization remain uncommitted."
+    "Owner authorized Phase 9B and subsequent refactoring passes. CAP-2 is settled on the review branch.",
+    "Subject identity: Dynamic Textual Cartography. Ambient Intelligence and old filenames are provenance.",
+    "Preserve graph and camera behavior; extract independently reusable mechanisms. Share the existing integer mixer, keeping the 9A character-resolution behavior unchanged.",
+    "Phase 10 remains uncommitted until this case is delivered."
   ],
   "seams": {
     "load_bearing": [
-      "Existing canonical naming, ownership, provenance and dependency contracts remain in force.",
-      "No recorded frame states or historical HTML in the executable specimen's dependency graph.",
-      "Preserve visual behavior of the previous stable-glyph implementation; distinguish regression against that implementation from fidelity to source footage."
+      "Preserve canonical ownership, explicit dependencies and subject-centric naming.",
+      "Historical footage and frame-state artifacts are evidence only, not executable dependencies.",
+      "Graph sampling and camera choreography remain independent; report migration comparison separately from source fidelity."
     ],
     "provisional": [
-      "Internal extraction package boundaries and ASCII glyph-slot API; no public API promised.",
-      "Use Editorial Tension as default subject showcase; fonts use installed fallback; original footage retained externally."
+      "Internal text and graph primitive interfaces; seeded English token heuristics, installed font fallback.",
+      "Use Editorial Tension and existing parameter controls; encode paragraph breaks in text fields."
     ]
   },
   "done_predicates": [
-    "Case evidence and historical artifacts preserved under the approved canonical subject identity.",
-    "Reusable mechanisms registered with explicit provenance; complete specimen assembled from those resources and existing runtime.",
-    "Generated showcase uses existing presentation, seeking and export; report actual comparison and test results without asserting unmeasured source-video fidelity.",
-    "Only Phase 9A is populated; deliver through the existing review branch without writing main."
+    "Preserve historical artifacts and provenance.",
+    "Register reusable primitives, Organic Release swatch, and full-subject specimen; generate catalog from manifests.",
+    "Assemble canonical showcase and exercise renderer comparison, graph laws and shared controls; verify shared RNG does not regress 9A.",
+    "Deliver through existing review branch; no direct main write."
   ],
   "open_realizations": []
 }

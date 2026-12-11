@@ -1,0 +1,46 @@
+{
+  "subject": "Dynamic Textual Cartography",
+  "historicalNames": [
+    "Ambient Intelligence"
+  ],
+  "reference": {
+    "filename": "ShieldFont-black-sequence.mp4",
+    "sha256": "6b8779202050bac4181d95efed70eaf1279ce6b996740c346487cb226dd5969e",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frames": 77,
+    "durationSeconds": 3.2083333333333335,
+    "storage": "External reference, not embedded"
+  },
+  "source": {
+    "filename": "ShieldFont.mp4",
+    "sha256": "a89e8cbb813c48c936a6842f2fc5e9ada37b1ad76dc82cd3f3ba72e448633447"
+  },
+  "historicalArtifacts": [
+    {
+      "path": "experiments/ambient-procedural-studio.html",
+      "sha256": "06d847786c12e4dc32911dc3bd9c32b81a1d5d814ff60d884f31d1b5b318f765"
+    },
+    {
+      "path": "experiments/ambient-generative-studio.html",
+      "sha256": "fe4fd906dcfa7651741f70c2929da3c2d5c389a00aed4c5b485fc9889be22beb"
+    },
+    {
+      "path": "experiments/ambient-temporal-studio.html",
+      "sha256": "8100a6dffb521c6bf02e65b2600f1c202f5cecce6f113b89418092cb1f6792e9"
+    },
+    {
+      "path": "experiments/ambient-camera-refined.html",
+      "sha256": "3fec235cdcba1f1e9c67e402dcd9bd87f8a240aa88aac5d2f92b91ea90b89ca0"
+    },
+    {
+      "path": "experiments/ambient-generative-spec.json",
+      "sha256": "89953c30cba319a5523b455b27d433e94aa3c05d74375f2195325729df9da1c1"
+    },
+    {
+      "path": "experiments/ambient-sequence-data.json",
+      "sha256": "9d16fc76f4c0d4b5fba8c7acc509bc27ad5f1db576a07a54c6c65b9e35347ee3"
+    }
+  ]
+}

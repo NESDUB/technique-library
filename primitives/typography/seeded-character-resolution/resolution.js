@@ -3,7 +3,7 @@ const seededCharacterResolution=(()=>{
 const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 // Stateless integer hash: each character and refresh tick has its own stream.
 // Seeking backwards, changing FPS, or rendering out of order cannot change it.
-function hash(n){n=n>>>0;n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^(n>>>16))>>>0}
+const {hash}=seededIntegerStream;
 function randomLetter(seed,stream,index,tick){
   return alphabet[hash(seed^Math.imul(stream+1,0x9e3779b1)^Math.imul(index+1,0x85ebca6b)^Math.imul(tick+1,0xc2b2ae35))%26];
 }

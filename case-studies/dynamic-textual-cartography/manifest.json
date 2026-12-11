@@ -1,0 +1,18 @@
+{
+  "id": "case-study.visual.dynamic-textual-cartography",
+  "name": "Dynamic Textual Cartography",
+  "kind": "case-study",
+  "domain": "visual",
+  "tags": [],
+  "path": "case-studies/dynamic-textual-cartography/README.md",
+  "entrypoints": [],
+  "applicability": "Dynamic Textual Cartography",
+  "origin": {
+    "type": "reference-investigation",
+    "source": "ShieldFont-black-sequence.mp4",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Source metadata, historical artifacts and local renderer/graph regressions."
+}

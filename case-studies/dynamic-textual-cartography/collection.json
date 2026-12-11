@@ -1,0 +1,31 @@
+{
+  "case": "case-study.visual.dynamic-textual-cartography",
+  "specimen": "specimen.typography.dynamic-textual-cartography",
+  "resources": [
+    {
+      "id": "primitive.randomness.seeded-integer-stream",
+      "role": "A deterministic uint32 mixer and independent seed/tick/stream keyed random generator."
+    },
+    {
+      "id": "primitive.temporal.organic-release",
+      "role": "Integrated smoothstep rate ramp followed by exponential release."
+    },
+    {
+      "id": "swatch.motion.organic-release",
+      "role": "Reference-calibrated decay and attack duration for Organic Release."
+    },
+    {
+      "id": "primitive.typography.text-phrase-layout",
+      "role": "Native Canvas text wrapping and weighted word/phrase candidate geometry."
+    },
+    {
+      "id": "primitive.graphs.connected-random-graph",
+      "role": "Random spanning tree with additional sampled edges to achieve target density."
+    },
+    {
+      "id": "primitive.graphs.retained-weighted-selection",
+      "role": "Seeded, weighted selection with retention, overlap rejection and optional required-region candidates."
+    }
+  ],
+  "showcase": "showcase.json"
+}

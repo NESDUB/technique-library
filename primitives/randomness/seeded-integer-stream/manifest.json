@@ -1,0 +1,29 @@
+{
+  "id": "primitive.randomness.seeded-integer-stream",
+  "name": "Seeded Integer Stream",
+  "kind": "primitive",
+  "domain": "randomness",
+  "tags": [
+    "randomness",
+    "procedural"
+  ],
+  "path": "primitives/randomness/seeded-integer-stream/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/randomness/seeded-integer-stream/stream.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "A deterministic uint32 mixer and independent seed/tick/stream keyed random generator.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "intelligence-stable-glyphs.html; ambient-camera-refined.html",
+    "cases": [
+      "case-study.visual.kinetic-editorial-typography",
+      "case-study.visual.dynamic-textual-cartography"
+    ]
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Phase 9B: see the case investigation and migration regression."
+}

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambient — Generative Graph</title>
+<style>
+:root{--surface:#282828;--ink:#f0efe9;--muted:color-mix(in srgb,var(--ink) 62%,transparent);--rail:color-mix(in srgb,var(--ink) 46%,transparent);--line:color-mix(in srgb,var(--ink) 12%,transparent);--fill:color-mix(in srgb,var(--ink) 7%,transparent);font-family:"Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--surface);font-size:12px}
+*{box-sizing:border-box}body{margin:0}header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}h1{font-size:28px;letter-spacing:-.025em;font-weight:600;margin:2px 0}h1 span{font-weight:300;color:var(--muted)}small,.mono,output{font:10.5px "Roboto Mono",monospace;color:var(--rail)}button,select,input{font:inherit;color:var(--ink);accent-color:var(--ink)}button,select{background:var(--fill);border:0;border-radius:2px;padding:8px 10px;cursor:pointer}button:hover,button:focus-visible{background:var(--ink);color:var(--surface)}button.primary{background:var(--ink);color:var(--surface);font-weight:600}select option{background:var(--surface);color:var(--ink)}main{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 100px)}aside{border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}section{border-bottom:1px solid var(--line);padding-bottom:18px}h2{font-size:13px;font-weight:600;margin:0 0 12px}label{display:flex;justify-content:space-between;align-items:center;color:var(--muted);gap:8px;margin:9px 0}input[type=range]{width:100%;margin:0}select{width:100%}.stage{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}.transport{display:flex;align-items:center;gap:8px}.transport input{flex:1;min-width:40px}.meta{display:flex;justify-content:space-between;gap:12px}.light{--surface:#c9c8c0;--ink:#1a1a19}.showcase header,.showcase aside,.showcase .meta,.showcase .transport{display:none}.showcase main{display:block}.showcase .stage{padding:0;height:100vh;background:#000}.showcase canvas{max-height:100vh;object-fit:contain}.status{color:var(--muted);line-height:1.55}.active{box-shadow:inset 0 0 0 1px var(--rail)}@media(max-width:750px){main{grid-template-columns:1fr}aside{border-right:0;display:grid;grid-template-columns:1fr 1fr}.stage{grid-row:1;padding:12px}header{padding:14px}}
+</style></head>
+<body><header><div><small>01 / TEMPORAL TYPOGRAPHY</small><h1>Ambient <span>Generative Graph</span></h1></div><div><button id="theme">Surface</button> <button id="showcase">Showcase</button> <button id="reset">Reset</button> <button class="primary" id="save">Export frame ↗</button></div></header>
+<main><aside>
+<section><h2>01 · Sequence</h2><label>Playback speed <output id="speedout">1.00×</output></label><input id="speed" type="range" min=".25" max="2" step=".25" value="1"><label>Loop <input id="loop" type="checkbox" checked></label><label>Seed <input id="seed" type="number" value="412" min="0" style="width:80px;background:var(--fill);border:0;padding:5px"></label><button id="reroll">Generate new graph ↗</button>
+<label>Refresh rate <output id="rateout">24 Hz</output></label><input id="rate" type="range" min="2" max="48" step="1" value="24">
+<label>Node retention <output id="retainout">39%</output></label><input id="retain" type="range" min="0" max="100" step="1" value="39">
+</section>
+<section><h2>02 · Typography</h2><label>Typeface</label><select id="font"><option>Inter Display</option><option>Inter</option><option>Arial</option><option>Helvetica</option><option>Roboto</option><option>Work Sans</option></select><label>Weight <output id="weightout">400</output></label><input id="weight" type="range" min="300" max="600" step="100" value="400"><button id="import">Import local font ↗</button><input id="fontfile" type="file" accept=".ttf,.otf,.woff,.woff2" hidden><label>Body ink <output id="bodyout">63</output></label><input id="body" type="range" min="10" max="120" value="63"><label>Highlight ink <output id="hiout">255</output></label><input id="hi" type="range" min="90" max="255" value="255"></section>
+<section><h2>03 · Connections</h2><label>Graph density <output id="densityout">55%</output></label><input id="density" type="range" min="15" max="100" value="55"><label>Line ink <output id="lineout">135</output></label><input id="line" type="range" min="20" max="255" value="135"><label>Stroke width <output id="widthout">0.65</output></label><input id="width" type="range" min=".15" max="1.8" step=".01" value=".65"><label>Rectangles <input id="rects" type="checkbox" checked></label><label>Connections <input id="links" type="checkbox" checked></label></section>
+<section><h2>04 · Document</h2><details><summary>Edit document text</summary>
+<label>Left column</label><textarea id="doc0" rows="7" style="width:100%;background:var(--fill);color:var(--ink);border:1px solid var(--line);font:inherit"></textarea>
+<label>Right column</label><textarea id="doc1" rows="7" style="width:100%;background:var(--fill);color:var(--ink);border:1px solid var(--line);font:inherit"></textarea>
+<button id="applyDoc">Typeset document</button></details></section><div class="status">Seeded stochastic graph · Analytic camera<br>Native text layout · Zero recorded frame states.</div></aside>
+<div class="stage"><div class="meta"><small>PLATE 01 / LIVE CANVAS</small><small>1920 × 1080 · 24 FPS</small></div><canvas id="art" width="1920" height="1080"></canvas><div class="transport"><button id="play">Play</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><input id="scrub" aria-label="Frame" type="range" min="0" max="76" step="1" value="0"><output id="time">00.000 / 03.208</output></div><div class="meta"><small id="state">FRAME 000</small><small>SPACE · PLAY / PAUSE &nbsp; ESC · EXIT SHOWCASE</small></div></div></main>
+<script>
+const SPEC={"duration":3.2083333333333335,"fps":24,"width":960,"height":540,"paragraphs":[["For most of modern history, technology lived in our hands. Then it moved to our pockets. Then it faded into our surroundings. Now, in the mid-21st century, it no longer feels accurate to say we “use” technology at all. We inhabit it.","What researchers now call the Ambient Intelligence Era describes a world where computation is not a device, but a layer embedded into reality itself. Instead of interacting with screens, people interact with respond continuously in the background of daily life.","The most visible change is also the least visible: the systems that anticipate needs, interpret intent, and disappearance of traditional interfaces. Smartphones, once the center of personal computing, have largely become obsolete. Early versions were replaced by wearable neural bands and later by non-invasive bio-sensors that read subtle cognitive signals. These systems allow users to send messages."],["Urban environments have become active participants in this transformation. Roads, buildings, and utilities now operate through distributed AI networks that constantly negotiate between human behavior and environmental conditions.","Traffic lights, for example, are no longer fixed systems. They are dynamic decision nodes that respond to pedestrian emotion patterns, vehicle density, emergency predictions, and even weather-driven mood shifts. Public transport has evolved into fluid routing systems that assemble on demand, rather than following rigid schedules.","To residents, this creates a strange sensation: The city feels less like a place and more like a responsive presence."]],"layout":{"left":37,"right":507,"baseline":46.7,"lineHeight":21.85,"columnWidths":[410,372],"fontSize":17.5,"paragraphGap":1},"camera":{"cut":0.8333333333333334,"closeScale":2.5486,"scaleDrift":-0.03193984962406164,"panX":[-38.65793426678185,94.69053268735883,5.957603193235496],"panY":[-397.75,8.67],"wideScale":[1.0162637894683009,0.16478573356420365,5.3236263511578565,-0.013310641086156844]},"graph":{"seed":412,"rate":24,"retention":0.385,"density":0.55,"count":[7,8],"phraseProbability":0.28,"maxPhraseWords":3},"ink":{"body":63,"highlight":255,"line":135,"stroke":0.65}};
+const $=id=>document.getElementById(id);
+const art=$('art'),ctx=art.getContext('2d',{alpha:false});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rgb=v=>`rgb(${v},${v},${v})`;
+let time=0,playing=false,raf=0,epoch=0,offset=0,doc=null,cacheKey='',history=[];
+const paragraphs=SPEC.paragraphs.map(p=>p.join('\n\n'));
+$('doc0').value=paragraphs[0];$('doc1').value=paragraphs[1];
+function hash(x){x=x>>>0;x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return (x^(x>>>16))>>>0}
+function rng(seed,tick,stream=0){let s=hash(seed^Math.imul(tick+1,0x9e3779b1)^Math.imul(stream+1,0x85ebca6b));return ()=>{s=(s+0x9e3779b9)>>>0;return hash(s)/4294967296}}
+function font(){return `${$('weight').value} ${SPEC.layout.fontSize}px "${$('font').value}", Arial, sans-serif`}
+function setFont(){ctx.font=font();ctx.textAlign='left';ctx.textBaseline='alphabetic'}
+function typeset(){
+  const cfg=SPEC.layout,lines=[],nodes=[];
+  setFont();
+  for(let col=0;col<2;col++){
+    const x=col?cfg.right:cfg.left;let y=cfg.baseline;
+    for(const paragraph of paragraphs[col].trim().split(/\n\s*\n/)){
+      const words=paragraph.trim().split(/\s+/).filter(Boolean);
+      let row=[];
+      function flush(){
+        if(!row.length)return;
+        const text=row.join(' '),line={text,x,y,col,index:lines.length};lines.push(line);
+        // Generate semantic word and phrase candidates from live text.
+        for(let a=0;a<row.length;a++)for(let n=1;n<=Math.min(SPEC.graph.maxPhraseWords,row.length-a);n++){
+          const label=row.slice(a,a+n).join(' ');
+          const prefix=a?row.slice(0,a).join(' ')+' ':'';
+          const left=x+ctx.measureText(prefix).width;
+          const m=ctx.measureText(label),w=m.width;
+          if(n>1&&w>205)continue;
+          const stop=/^(the|a|an|in|of|to|and|or|it|is|at|we|our|with|on|but|as)$/i.test(label.replace(/[.,:]/g,''));
+          const b=[left-2.5,y-15.5,left+w+2.5,y+4.0];
+          nodes.push({id:nodes.length,line:line.index,col,a,n,label,x:left,y,b,
+                      weight:(stop?.32:1)*(n>1?.63:1)});
+        }
+        y+=cfg.lineHeight;row=[];
+      }
+      for(const token of words){
+        const proposed=[...row,token].join(' ');
+        if(row.length&&ctx.measureText(proposed).width>cfg.columnWidths[col])flush();
+        row.push(token);
+      }
+      flush();y+=cfg.paragraphGap*cfg.lineHeight;
+    }
+  }
+  doc={lines,nodes};history=[];cacheKey='';
+}
+function camera(t){
+  const c=SPEC.camera;
+  if(t<c.cut){
+    const [base,amp,k]=c.panX;
+    return [c.closeScale+c.scaleDrift*t,base+amp*Math.exp(-k*t),c.panY[0]+c.panY[1]*t];
+  }
+  const u=t-c.cut,[base,amp,k,drift]=c.wideScale;
+  const s=base+amp*Math.exp(-k*u)+drift*u;
+  // A single camera pivot makes pan and scale coherent.
+  return [s,480*(1-s),270*(1-s)];
+}
+function center(n){return [(n.b[0]+n.b[2])/2,(n.b[1]+n.b[3])/2]}
+function overlaps(a,b){return a.line===b.line&&a.b[0]<b.b[2]+3&&b.b[0]<a.b[2]+3}
+function visible(n,c){
+  const [s,x,y]=c,[a,b,d,e]=n.b;
+  return d*s+x>0&&a*s+x<960&&e*s+y>0&&b*s+y<540;
+}
+function pick(pool,rand,phrase){
+  let candidates=pool.filter(n=>phrase?n.n>1:n.n===1);
+  if(!candidates.length)candidates=pool;
+  if(!candidates.length)return null;
+  let v=rand()*candidates.reduce((s,n)=>s+n.weight,0);
+  for(const n of candidates){v-=n.weight;if(v<=0)return n}
+  return candidates[candidates.length-1];
+}
+function nextGraph(tick,prev,seed,rate,retain,density){
+  const t=tick/rate,r=rng(seed,tick),c=camera(t),close=t<SPEC.camera.cut;
+  const count=7+(r()<.5?1:0);
+  let nodes=[];
+  for(const n of prev?.nodes||[])if(r()<retain&&nodes.length<count&&!nodes.some(m=>overlaps(n,m)))nodes.push(n);
+  const candidates=doc.nodes;
+  // In the close-up, the camera reveals a local region of the global graph.
+  // Ensure at least one visible highlight, but retain off-screen vertices.
+  if(close&&!nodes.some(n=>visible(n,c))){
+    const pool=candidates.filter(n=>visible(n,c)&&!nodes.some(m=>overlaps(n,m)));
+    const n=pick(pool,r,r()<SPEC.graph.phraseProbability);if(n)nodes.push(n);
+  }
+  while(nodes.length<count){
+    const pool=candidates.filter(n=>!nodes.some(m=>n.id===m.id||overlaps(n,m)));
+    const n=pick(pool,r,r()<SPEC.graph.phraseProbability);if(!n)break;nodes.push(n);
+  }
+  // Sample an undirected connected graph: random spanning tree, then
+  // uniformly sampled extra edges until the desired density is reached.
+  const edges=[],seen=new Set(),pairs=[];
+  function connect(a,b){if(a>b)[a,b]=[b,a];const key=a+':'+b;if(seen.has(key))return;seen.add(key);edges.push([a,b])}
+  const order=nodes.map((_,i)=>i);
+  for(let j=order.length-1;j>0;j--){const k=Math.floor(r()*(j+1));[order[j],order[k]]=[order[k],order[j]]}
+  for(let j=1;j<order.length;j++)connect(order[j],order[Math.floor(r()*j)]);
+  for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++)if(!seen.has(a+':'+b))pairs.push([a,b]);
+  for(let j=pairs.length-1;j>0;j--){const k=Math.floor(r()*(j+1));[pairs[j],pairs[k]]=[pairs[k],pairs[j]]}
+  const target=Math.max(nodes.length-1,Math.round(density*nodes.length*(nodes.length-1)/2));
+  for(const [a,b] of pairs){if(edges.length>=target)break;connect(a,b)}
+  return {nodes,edges};
+}
+function graphAt(t){
+  if(!doc)typeset();
+  const seed=(+$('seed').value)>>>0,rate=+$('rate').value,retain=+$('retain').value/100,density=+$('density').value/100;
+  const key=[seed,rate,retain,density,$('font').value].join('|');
+  if(key!==cacheKey){history=[];cacheKey=key}
+  const tick=Math.max(0,Math.floor(t*rate+1e-8));
+  // Generated states are cached only for seeking performance. They are
+  // computed from the seed and graph rules, never loaded from a reference.
+  while(history.length<=tick)history.push(nextGraph(history.length,history.at(-1),seed,rate,retain,density));
+  return history[tick];
+}
+function footer(){
+  ctx.save();ctx.strokeStyle='#e7e7e7';ctx.fillStyle='#e7e7e7';ctx.lineWidth=.6;
+  ctx.strokeRect(509,450,9,12);
+  for(let y=453;y<460;y+=3){ctx.beginPath();ctx.moveTo(511,y);ctx.lineTo(516,y);ctx.stroke()}
+  ctx.font='600 5.7px Arial,sans-serif';ctx.fillText('John Smith in Article Writing',522,454);ctx.fillText('The Evolution',522,460);
+  ctx.translate(939,298);ctx.rotate(-Math.PI/2);ctx.fillText('30 min read · Select',0,0);ctx.restore();
+}
+function render(t=time,ui=true){
+  time=clamp(t,0,SPEC.duration-1/240);
+  if(!doc)typeset();
+  const graph=graphAt(time),[s,x,y]=camera(time);
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,1920,1080);
+  ctx.setTransform(2*s,0,0,2*s,2*x,2*y);
+  setFont();ctx.fillStyle=rgb(+$('body').value);
+  for(const l of doc.lines)ctx.fillText(l.text,l.x,l.y);
+  footer();
+  // Edges are actual graph geometry. The canvas viewport clips them.
+  ctx.lineWidth=+$('width').value;ctx.strokeStyle=rgb(+$('line').value);
+  if($('links').checked){
+    ctx.beginPath();for(const [a,b] of graph.edges){
+      const p=center(graph.nodes[a]),q=center(graph.nodes[b]);ctx.moveTo(...p);ctx.lineTo(...q)
+    }ctx.stroke();
+  }
+  setFont();
+  for(const n of graph.nodes){
+    const [a,b,c,d]=n.b;
+    ctx.fillStyle='#000';ctx.fillRect(a,b,c-a,d-b);
+    ctx.save();ctx.beginPath();ctx.rect(a,b,c-a,d-b);ctx.clip();
+    const l=doc.lines[n.line];ctx.fillStyle=rgb(+$('hi').value);ctx.fillText(l.text,l.x,l.y);ctx.restore();
+    if($('rects').checked){ctx.strokeStyle=rgb(+$('line').value);ctx.strokeRect(a,b,c-a,d-b)}
+  }
+  if(ui){
+    $('scrub').value=Math.min(76,Math.floor(time*24+1e-8));
+    $('time').value=`${time.toFixed(3).padStart(6,'0')} / 03.208`;
+    $('state').textContent=`SEED ${$('seed').value} · ${graph.nodes.length} NODES · ${graph.edges.length} EDGES · ${s.toFixed(3)}×`;
+  }
+}
+function pause(){playing=false;cancelAnimationFrame(raf);$('play').textContent='Play'}
+function tick(t){if(!playing)return;let u=offset+(t-epoch)*+$('speed').value/1000;if(u>=SPEC.duration){if($('loop').checked)u%=SPEC.duration;else{render(76/24);pause();return}}render(u);raf=requestAnimationFrame(tick)}
+function toggle(){if(playing){pause();return}playing=true;offset=time>=76/24?0:time;epoch=performance.now();$('play').textContent='Pause';raf=requestAnimationFrame(tick)}
+$('play').onclick=toggle;$('prev').onclick=()=>{pause();render(Math.max(0,(Math.floor(time*24+1e-8)-1)/24))};
+$('next').onclick=()=>{pause();render(Math.min(76,Math.floor(time*24+1e-8)+1)/24)};
+$('scrub').oninput=()=>{pause();render(+$('scrub').value/24)};
+function readouts(){
+ for(const k of ['body','hi','line','width'])$(k+'out').value=$(k).value;
+ $('rateout').value=$('rate').value+' Hz';$('retainout').value=$('retain').value+'%';$('densityout').value=$('density').value+'%';
+}
+for(const id of ['seed','rate','retain','density','body','hi','line','width','rects','links'])$(id).oninput=()=>{readouts();render()};
+$('font').oninput=$('weight').oninput=()=>{$('weightout').value=$('weight').value;typeset();render()};
+$('reroll').onclick=()=>{pause();$('seed').value=crypto.getRandomValues(new Uint32Array(1))[0];render(0);toggle()};
+$('applyDoc').onclick=()=>{paragraphs[0]=$('doc0').value;paragraphs[1]=$('doc1').value;typeset();render()};
+$('speed').oninput=()=>{offset=time;epoch=performance.now();$('speedout').value=(+$('speed').value).toFixed(2)+'×'};
+$('theme').onclick=()=>document.documentElement.classList.toggle('light');
+$('showcase').onclick=()=>document.body.classList.toggle('showcase');
+$('reset').onclick=()=>{pause();for(const [k,v] of Object.entries({font:'Inter Display',weight:400,body:63,hi:255,line:135,width:.65,speed:1,seed:412,rate:24,retain:39,density:55}))$(k).value=v;
+ for(const k of ['rects','links','loop'])$(k).checked=true;
+ for(let j=0;j<2;j++)$('doc'+j).value=paragraphs[j]=SPEC.paragraphs[j].join('\n\n');
+ readouts();$('weightout').value='400';$('speedout').value='1.00×';typeset();render(0)};
+$('save').onclick=()=>art.toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ambient-generative.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$('import').onclick=()=>$('fontfile').click();$('fontfile').onchange=async()=>{const f=$('fontfile').files[0];if(!f)return;try{const font=new FontFace('Imported specimen',await f.arrayBuffer());await font.load();document.fonts.add(font);if(!$('font').querySelector('option[value="Imported specimen"]'))$('font').add(new Option('Imported specimen'));$('font').value='Imported specimen';typeset();render()}catch(e){alert(e.message)}};
+addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('showcase');if(e.code==='Space'&&!['INPUT','SELECT','BUTTON','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();toggle()}});
+window.sequence={render,getTime:()=>time,getSpec:()=>SPEC,graphAt,camera,getDocument:()=>doc};
+typeset();render(0);document.fonts.ready.then(()=>{typeset();render(time)});
+</script></body></html>
