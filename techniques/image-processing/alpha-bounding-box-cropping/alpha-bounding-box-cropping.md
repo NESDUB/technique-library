@@ -1,6 +1,6 @@
 # Alpha Bounding Box Cropping
 
-**Category:** Image processing / transparency
+**Domain:** Image processing
 
 ## Definition
 

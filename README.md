@@ -4,9 +4,10 @@ A library of named technique terms. Each term has a precise definition you can r
 
 See [techniques/README.md](techniques/README.md) for the index.
 
-| Term | Definition |
-| --- | --- |
-| [Alpha Bounding Box Cropping](techniques/alpha-bounding-box-cropping/alpha-bounding-box-cropping.md) | Crop transparent margins to the alpha bounding box, keeping every non-transparent and semi-transparent pixel (including soft shadows), with no rescaling or resampling. |
+| Domain | Term | Definition |
+| --- | --- | --- |
+| Image processing | [Alpha Bounding Box Cropping](techniques/image-processing/alpha-bounding-box-cropping/alpha-bounding-box-cropping.md) | Crop transparent margins to the alpha bounding box, keeping every non-transparent and semi-transparent pixel (including soft shadows), with no rescaling or resampling. |
+| Motion design | [Kinetic Identity Reconstruction](techniques/motion-design/kinetic-identity-reconstruction/kinetic-identity-reconstruction.md) | Reverse-engineer a reference animation's easing, springs, choreography and secondary motion into parameterized, calibrated transition recipes instead of per-frame coordinates. |
 
 ---
 
