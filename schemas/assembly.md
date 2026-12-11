@@ -59,3 +59,7 @@ python3 tools/tests/browser_assembly.py
 ```
 
 The browser check uses an offline Chromium context; set CHROMIUM to your executable path if necessary. These are ordinary project checks, not Lattice gates.
+
+## Default rendering quality
+
+Visual specimens follow the [HD rendering baseline](rendering-quality.md). Declare the shared raster-resolution resource as an explicit dependency where applicable. The assembler includes declared sources only; it does not automatically insert rendering code or alter specimen resolution. Native vector and compatible project-local pipelines may implement equivalent quality directly.

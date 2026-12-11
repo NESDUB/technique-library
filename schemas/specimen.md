@@ -18,3 +18,7 @@ instance.dispose();
 ```
 
 For a static specimen omit timeline; for a project-local renderer use the same shape without a manifest or bypass the host completely. No forced generalization. This contract supports phases 4–8. Choose an already-loaded presentation adapter using the [explicit selection registry](../compositions/presentation/shared/selection/README.md), or mount directly. A board composes independently mounted instances; a project-local adapter need not be registered. The [standalone assembler](assembly.md) resolves explicitly declared classic browser sources and constructs the mount; it does not require specimen registration or provide general-purpose module bundling.
+
+## Rendering baseline
+
+Follow the [HD rendering baseline](rendering-quality.md) for new or revised visual specimens. The shared raster-resolution resource provides policy, output parameter and preview/PNG evaluation; the specimen supplies its mechanism, frame snapshot, sampling and scheduling. Preserve accepted legacy behavior and document renderer-specific adaptations. No changes to the host lifecycle or capability contract.

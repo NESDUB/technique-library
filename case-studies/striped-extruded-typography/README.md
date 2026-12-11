@@ -24,4 +24,8 @@ Twelve local offline Chromium checks passed when comparing the accepted HD page 
 python3 tools/assemble.py --spec case-studies/striped-extruded-typography/showcase.json --output dist/striped-extruded-typography.html --report
 ```
 
-The optional [resolution standard](../../schemas/rendering-quality.md) applies when crisp geometric output is material to the task. The investigation is closed at the owner's accepted HD result; no speculative refitting is required.
+The [HD rendering baseline](../../schemas/rendering-quality.md) now uses this accepted specimen as its worked implementation and defaults to independent preview/export rendering for new or revised visual specimens. The investigation is closed at the owner's accepted HD result; no speculative refitting is required.
+
+## Shared HD baseline follow-up
+
+The common resolution selector and preview/export evaluation now reside in the raster-resolution runtime. Eleven additional local offline Chromium fixture checks passed, including pixel-identical approved preview and 4800×3600 PNG, independent output dimensions, fresh export evaluation, sample descriptors, temporary canvas release after success and failure, asynchronous draw completion, standard parameter and no observed JS errors. This fixture compared exact source modules, not a new full repository assembly run.

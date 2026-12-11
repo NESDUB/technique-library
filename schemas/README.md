@@ -28,4 +28,4 @@ The presentation/specimen lifecycle and assembly interfaces remain provisional i
 
 ## Rendering quality
 
-Apply the conditional [resolution-independent rendering standard](rendering-quality.md) when precision geometry or high-resolution export is material to a specimen. Use appropriate sampling and independent export evaluation, not a fixed library-wide pixel count.
+Follow the [HD rendering baseline](rendering-quality.md) by default for new or revised procedural visual specimens. Use the shared resolution and preview/export implementation where compatible, and explicitly document appropriate adaptations. Preserve intended fidelity rather than enforce a fixed library-wide pixel count.

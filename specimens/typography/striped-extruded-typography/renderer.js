@@ -2,7 +2,7 @@
 const stripedExtrudedTypography=(()=>{
 const W=600,H=450;
 const quality=createRasterResolutionPolicy(W,H);
-const parameters=[{"id":"text","label":"Specimen","type":"text","default":"Ba"},{"id":"font","label":"Typeface","type":"enum","default":"DejaVu Sans","options":["DejaVu Sans","Arial","Helvetica","Inter","Roboto","Noto Sans","FreeSans","Verdana","Georgia","monospace"]},{"id":"weight","label":"Weight","type":"enum","default":"400","options":["300","400","500","600","700","800","900"]},{"id":"view","label":"Display","type":"enum","default":"material","options":[{"value":"material","label":"Striped material"},{"value":"depth","label":"Depth field"},{"value":"mask","label":"Face mask"}]},{"id":"scale_x","label":"Horizontal scale","type":"number","default":0.849,"min":0.3,"max":1.4,"step":0.001,"decimals":3,"group":"Projection"},{"id":"scale_y","label":"Vertical scale","type":"number","default":1.186,"min":0.4,"max":1.8,"step":0.001,"decimals":3,"group":"Projection"},{"id":"tracking","label":"Tracking","type":"number","default":-5.9,"min":-45,"max":50,"step":0.1,"decimals":1,"group":"Projection"},{"id":"shear","label":"Face shear","type":"number","default":0.553,"min":-0.2,"max":1,"step":0.001,"decimals":3,"group":"Projection"},{"id":"depth_x","label":"Depth X","type":"number","default":96.6,"min":10,"max":180,"step":0.1,"decimals":1,"group":"Projection"},{"id":"depth_y","label":"Depth Y","type":"number","default":-52.8,"min":-120,"max":60,"step":0.1,"decimals":1,"group":"Projection"},{"id":"offset_x","label":"Offset X","type":"number","default":0,"min":-100,"max":100,"step":0.1,"decimals":1,"group":"Projection"},{"id":"offset_y","label":"Offset Y","type":"number","default":0,"min":-100,"max":100,"step":0.1,"decimals":1,"group":"Projection"},{"id":"stripe_count","label":"Stripe cycles","type":"number","default":periodicDepthStripeProfile.stripe_count,"min":1,"max":40,"step":0.01,"decimals":2,"group":"Material"},{"id":"gap_duty","label":"Gap fraction","type":"number","default":periodicDepthStripeProfile.gap_duty,"min":0.02,"max":0.85,"step":0.001,"decimals":3,"group":"Material"},{"id":"phase","label":"Stripe phase","type":"number","default":periodicDepthStripeProfile.phase,"min":0,"max":1,"step":0.001,"decimals":3,"group":"Material"},{"id":"roundness","label":"Corner smoothing","type":"number","default":0.22,"min":0,"max":6,"step":0.01,"decimals":2,"group":"Material"},{"id":"background","label":"Surface hex","type":"text","default":periodicDepthStripeProfile.background,"group":"Material"},{"id":"ink","label":"Ink hex","type":"text","default":periodicDepthStripeProfile.ink,"group":"Material"},{"id":"exportResolution","label":"PNG resolution","type":"enum","default":quality.defaultExport,"options":quality.choices,"group":"Output"}];
+const parameters=[{"id":"text","label":"Specimen","type":"text","default":"Ba"},{"id":"font","label":"Typeface","type":"enum","default":"DejaVu Sans","options":["DejaVu Sans","Arial","Helvetica","Inter","Roboto","Noto Sans","FreeSans","Verdana","Georgia","monospace"]},{"id":"weight","label":"Weight","type":"enum","default":"400","options":["300","400","500","600","700","800","900"]},{"id":"view","label":"Display","type":"enum","default":"material","options":[{"value":"material","label":"Striped material"},{"value":"depth","label":"Depth field"},{"value":"mask","label":"Face mask"}]},{"id":"scale_x","label":"Horizontal scale","type":"number","default":0.849,"min":0.3,"max":1.4,"step":0.001,"decimals":3,"group":"Projection"},{"id":"scale_y","label":"Vertical scale","type":"number","default":1.186,"min":0.4,"max":1.8,"step":0.001,"decimals":3,"group":"Projection"},{"id":"tracking","label":"Tracking","type":"number","default":-5.9,"min":-45,"max":50,"step":0.1,"decimals":1,"group":"Projection"},{"id":"shear","label":"Face shear","type":"number","default":0.553,"min":-0.2,"max":1,"step":0.001,"decimals":3,"group":"Projection"},{"id":"depth_x","label":"Depth X","type":"number","default":96.6,"min":10,"max":180,"step":0.1,"decimals":1,"group":"Projection"},{"id":"depth_y","label":"Depth Y","type":"number","default":-52.8,"min":-120,"max":60,"step":0.1,"decimals":1,"group":"Projection"},{"id":"offset_x","label":"Offset X","type":"number","default":0,"min":-100,"max":100,"step":0.1,"decimals":1,"group":"Projection"},{"id":"offset_y","label":"Offset Y","type":"number","default":0,"min":-100,"max":100,"step":0.1,"decimals":1,"group":"Projection"},{"id":"stripe_count","label":"Stripe cycles","type":"number","default":periodicDepthStripeProfile.stripe_count,"min":1,"max":40,"step":0.01,"decimals":2,"group":"Material"},{"id":"gap_duty","label":"Gap fraction","type":"number","default":periodicDepthStripeProfile.gap_duty,"min":0.02,"max":0.85,"step":0.001,"decimals":3,"group":"Material"},{"id":"phase","label":"Stripe phase","type":"number","default":periodicDepthStripeProfile.phase,"min":0,"max":1,"step":0.001,"decimals":3,"group":"Material"},{"id":"roundness","label":"Corner smoothing","type":"number","default":0.22,"min":0,"max":6,"step":0.01,"decimals":2,"group":"Material"},{"id":"background","label":"Surface hex","type":"text","default":periodicDepthStripeProfile.background,"group":"Material"},{"id":"ink","label":"Ink hex","type":"text","default":periodicDepthStripeProfile.ink,"group":"Material"},createRasterExportParameter(quality)];
 return Object.freeze({
   parameters,exports:["png"],
   create({stage,signal,invalidate}){
@@ -41,6 +41,8 @@ function draw(target,p,scale,aa){
   renderRaySpaceCoverage(doc,target,W,H,p,face,bg,ink,scale,aa,
     z=>periodicDepthStripeInk(z,p.stripe_count,p.gap_duty,p.phase));
 }
+const hd=createRasterRenderPipeline({canvas,policy:quality,
+  draw(target,p,size){draw(target,p,size.scale,size.samples);}});
 function flush(){
   frame=0;
   if(signal.aborted||!pending)return;
@@ -49,7 +51,7 @@ function flush(){
   const key=JSON.stringify([visual,fontEpoch]);
   if(key===lastKey)return;
   const t=performance.now();
-  draw(canvas,p,quality.preview.scale,quality.preview.samples);
+  hd.renderPreview(p);
   lastKey=key;
   canvas.dataset.renderMs=String(Math.round(performance.now()-t));
   canvas.dataset.renderRevision=String(Number(canvas.dataset.renderRevision||0)+1);
@@ -61,14 +63,8 @@ function render({parameters:p}){
     doc.fonts?.ready.then(()=>{if(!signal.aborted){fontEpoch++;invalidate();}});
     return {render,async export(format){
       if(format!=="png")throw Error("Unsupported export format");
-      const p={...pending},size=quality.export(p.exportResolution);
-      const target=doc.createElement("canvas");
-      // Fresh ray evaluation, not a scaled copy of the visible canvas.
-      try{
-        draw(target,p,size.scale,size.samples);
-        return await new Promise((resolve,reject)=>target.toBlob(
-          blob=>blob?resolve(blob):reject(Error("PNG export failed")),"image/png"));
-      }finally{target.width=target.height=0;}
+      const p={...pending};
+      return hd.exportPNG(p,p.exportResolution);
     },dispose(){if(frame)win.cancelAnimationFrame(frame);mask.width=mask.height=0;pending=null;}};
   }
 });

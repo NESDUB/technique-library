@@ -16,3 +16,31 @@ function createRasterResolutionPolicy(W,H,{previewScale=4,previewSamples=3,expor
     }
   });
 }
+
+/* Default HD raster pipeline. Drawing remains a specimen responsibility.
+   The caller owns frame snapshots, scheduling and simulation state. */
+function createRasterExportParameter(policy){
+  return {id:"exportResolution",label:"PNG resolution",type:"enum",
+    default:policy.defaultExport,options:policy.choices,group:"Output"};
+}
+function createRasterRenderPipeline({canvas,policy,draw}){
+  if(!canvas?.ownerDocument||typeof draw!=="function"||!policy?.preview)
+    throw Error("Invalid raster pipeline");
+  function evaluate(target,frame,size){
+    if(target.width!==size.width)target.width=size.width;
+    if(target.height!==size.height)target.height=size.height;
+    return draw(target,frame,size);
+  }
+  return Object.freeze({
+    renderPreview(frame){return evaluate(canvas,frame,policy.preview);},
+    async exportPNG(frame,value=policy.defaultExport){
+      const size=policy.export(value);
+      const target=canvas.ownerDocument.createElement("canvas");
+      try{
+        await evaluate(target,frame,size);
+        return await new Promise((resolve,reject)=>target.toBlob(
+          blob=>blob?resolve(blob):reject(Error("PNG export failed")),"image/png"));
+      }finally{target.width=target.height=0;}
+    }
+  });
+}

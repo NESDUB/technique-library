@@ -11,3 +11,5 @@ Follow the [subject-centric naming standard](../schemas/naming.md). A full-subje
 [Ghost Spray Typography](typography/ghost-spray-typography/README.md) is the static clustered-deposition specimen migrated in Phase 10B.
 
 [Striped Extruded Typography](typography/striped-extruded-typography/README.md) is the static ray-space coverage specimen, with separate preview and PNG output resolutions.
+
+The [HD rendering baseline](../schemas/rendering-quality.md) applies by default to new and revised visual specimens. Striped Extruded Typography is its worked implementation; keep specimen-specific mechanisms and resource budgets separate from shared preview/export orchestration.

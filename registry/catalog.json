@@ -944,7 +944,8 @@
       "tags": [
         "rendering",
         "procedural",
-        "rendering"
+        "high-resolution",
+        "export"
       ],
       "path": "runtime/rendering/raster-resolution/README.md",
       "entrypoints": [
@@ -953,7 +954,7 @@
           "runtime": "Browser JavaScript"
         }
       ],
-      "applicability": "Generate consistent preview and export pixel dimensions, sampling factors and control choices from logical dimensions.",
+      "applicability": "Default HD raster resolution policy, output parameter and independent preview/PNG rendering pipeline for applicable visual specimens.",
       "origin": {
         "type": "implementation-reconciliation",
         "source": "case-studies/striped-extruded-typography/experiments/accepted-hd-showcase.html",
@@ -964,7 +965,7 @@
       },
       "dependencies": [],
       "status": "implementation-present",
-      "evidence": "Phase 10C accepted HD renderer and 12-check offline Chromium integration fixture; see case."
+      "evidence": "Phase 10C accepted HD renderer; 11/11 subsequent local Chromium fixture checks for shared pipeline, including exact approved preview and export."
     },
     {
       "id": "runtime.state.observable-state",
