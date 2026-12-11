@@ -32,6 +32,10 @@ Canonical resources can depend on other canonical IDs. Projects may consume cano
 
 Resource manifests are authoritative; indexes are generated. Do not independently maintain generated inventories. For assets that require multiple representations, designate a single editable source and generate derived representations. Preserve released standalone HTML snapshots when useful; do not edit them instead of their sources.
 
+## Subject identity
+
+The [subject-centric naming standard](schemas/naming.md) separates the complete visual subject from implementation mechanisms, presentation choices, and experimental history. Keep canonical identities stable across refinements and preserve original working names as provenance.
+
 ## Renderer–presentation decoupling
 
 A specimen owns its rendering, parameters, simulation state and capabilities. Presentation owns arrangement, control representation and styling, not project logic. The implemented [specimen contract](schemas/specimen.md) supports instance-scoped mount, resize, render, parameter updates, reset, dispose and optional playback, seek and export. Static implementations do not require clocks. A renderer can be project-local, canonical, or entirely standalone. A parameter contract is authoritative for defaults, valid ranges, units and reset behavior. Multiple views must not duplicate parameter state.

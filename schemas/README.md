@@ -6,6 +6,10 @@ The six knowledge classes remain methodology, technique, primitive, swatch, comp
 
 Status vocabulary: documented (instructions/data only), implementation-present (code exists; no new test claim), experimental (candidate mechanism), tested (state scope and actual results). A simple palette can be data-only. For parameterized resources record units, defaults, valid range, limitations and input/output contract. For cases retain source locator/hash when available, observations, hypotheses, experiments including rejected approaches, implementation and evidence; extracted collections reference canonical IDs plus instance-specific overrides.
 
+## Naming
+
+Use the [subject-centric naming standard](naming.md) for case studies, specimens, showcases and extracted resources. Preserve original filenames and working labels as provenance rather than canonical subject identities.
+
 ## Open composition
 
 A project can refer to canonical resources and/or provide its own files. The provisional dependency-plan contract uses a project JSON file with `requires` (array of root resource IDs) and optional `local` (array of local descriptors: id, path, runtime, dependencies). Local IDs start with `local.` and are scoped to that project. Local paths are relative to the project file's directory; canonical paths are relative to the library root. Neither scope may escape its root. Local files are not registered or generalized automatically. Canonical resources never depend on project-local files. See [the executable resolver](../tools/library.py).

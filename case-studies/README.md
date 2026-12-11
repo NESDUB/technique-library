@@ -2,4 +2,15 @@
 
 Instance-oriented empirical records, separate from canonical reusable resources. Use one canonical case per investigation; preserve the reference locator and evidence, observed phenomena, hypotheses, analysis scripts, rejected alternatives, implementation and tested limitations as applicable. Small extraction jobs can have a minimal record. The per-case extracted collection references canonical resources by ID, preserving instance settings and linking to evidence. Never require case studies for unrelated recurring operational techniques.
 
-Ambient Intelligence and Intelligence population is explicitly deferred to the next authorized pass. No source footage, case data, or extracted mechanisms are registered in this baseline.
+## Naming
+
+Follow the [subject-centric naming standard](../schemas/naming.md). The identity of a case study describes the complete visual phenomenon, not the filename of an experiment or the selected implementation.
+
+The owner approved the following names for the two existing investigations:
+
+| Canonical subject | Case directory slug | Subject-level showcase filename | Historical working artifact |
+| --- | --- | --- | --- |
+| Kinetic Editorial Typography | `kinetic-editorial-typography` | `kinetic-editorial-typography.html` | `intelligence-motion-recipes.html` |
+| Dynamic Textual Cartography | `dynamic-textual-cartography` | `dynamic-textual-cartography.html` | `ambient-camera-refined.html` |
+
+Historical labels Intelligence and Ambient Intelligence belong to provenance, not canonical case identity. These names are approved for the subsequent population pass. No source footage, case packages, extracted mechanisms or new case manifests have been added in this baseline naming update.

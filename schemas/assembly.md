@@ -4,6 +4,8 @@
 
 The builder consumes the existing project descriptor and canonical manifests. It generates one UTF-8 HTML file, embedding explicitly declared classic JavaScript and CSS in dependency order, each physical file once. It does not execute source at build time, fetch remote resources, install packages or require a build framework. The report records resolved IDs, included scoped file paths and SHA-256 digests, output size and output digest. Build output is not editable source.
 
+For visual-subject deliverables, follow the [subject-centric naming standard](naming.md): use the subject's approved title in the descriptor and visible presentation, and the subject slug for the generated HTML filename. Presentation selection and experiment history do not redefine the subject. The generic command above remains a usage example.
+
 ## Mounted specimen
 
 ```json

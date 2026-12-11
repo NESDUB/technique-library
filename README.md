@@ -15,7 +15,7 @@ Start with [AGENTS.md](AGENTS.md) and current Lattice state, then consult the [c
 | [Compositions](compositions/README.md) | Compatible combinations of resources |
 | [Case studies](case-studies/README.md) | Empirical history, extraction jobs and per-case collections |
 
-[Resource conventions](schemas/README.md). The [manifest-driven registry and resolver](tools/library.py) have no third-party dependencies. The catalog check is optional under Lattice. Both video case studies are deferred; the gallery is a reserved directory, not an implemented application.
+[Resource conventions](schemas/README.md) · [Subject-centric naming standard](schemas/naming.md). The [manifest-driven registry and resolver](tools/library.py) have no third-party dependencies. The catalog check is optional under Lattice. Both video case studies are deferred; the gallery is a reserved directory, not an implemented application.
 
 
 ## Executable architecture
