@@ -4,3 +4,7 @@
 # OS & package artifacts
 .DS_Store
 node_modules/
+
+# Generated HTML deliverables and Python cache
+/dist/
+__pycache__/

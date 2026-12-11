@@ -33,7 +33,11 @@
         "composition.presentation.selection"
       ],
       "status": "implementation-present",
-      "evidence": "Phase 7 implementation; see presentation example and regression checks."
+      "evidence": "Phase 7 implementation; see presentation example and regression checks.",
+      "browser": {
+        "role": "board",
+        "symbol": "mountSpecimenBoard"
+      }
     },
     {
       "id": "composition.presentation.harness.compact-mono",
@@ -65,7 +69,17 @@
         "composition.presentation.harness.editorial-tension"
       ],
       "status": "implementation-present",
-      "evidence": "Phase 7 implementation; see presentation example and regression checks."
+      "evidence": "Phase 7 implementation; see presentation example and regression checks.",
+      "browser": {
+        "role": "adapter",
+        "symbol": "mountCompactMonoHarness",
+        "id": "compact-mono",
+        "type": "harness",
+        "modes": [
+          "studio",
+          "overlay"
+        ]
+      }
     },
     {
       "id": "composition.presentation.harness.editorial-tension",
@@ -107,7 +121,17 @@
         "runtime.interaction.canvas-space"
       ],
       "status": "implementation-present",
-      "evidence": "Reference stylesheet extracted and adapted to instance scope; see demo and test instructions."
+      "evidence": "Reference stylesheet extracted and adapted to instance scope; see demo and test instructions.",
+      "browser": {
+        "role": "adapter",
+        "symbol": "mountEditorialHarness",
+        "id": "editorial-tension",
+        "type": "harness",
+        "modes": [
+          "studio",
+          "overlay"
+        ]
+      }
     },
     {
       "id": "composition.presentation.layout.full-bleed",
@@ -140,7 +164,14 @@
         "runtime.interaction.canvas-space"
       ],
       "status": "implementation-present",
-      "evidence": "Phase 7 implementation; see presentation example and regression checks."
+      "evidence": "Phase 7 implementation; see presentation example and regression checks.",
+      "browser": {
+        "role": "adapter",
+        "symbol": "mountFullBleed",
+        "id": "bare",
+        "type": "full-bleed",
+        "modes": []
+      }
     },
     {
       "id": "composition.presentation.selection",

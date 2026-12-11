@@ -28,5 +28,15 @@
     "composition.presentation.harness.editorial-tension"
   ],
   "status": "implementation-present",
-  "evidence": "Phase 7 implementation; see presentation example and regression checks."
+  "evidence": "Phase 7 implementation; see presentation example and regression checks.",
+  "browser": {
+    "role": "adapter",
+    "symbol": "mountCompactMonoHarness",
+    "id": "compact-mono",
+    "type": "harness",
+    "modes": [
+      "studio",
+      "overlay"
+    ]
+  }
 }

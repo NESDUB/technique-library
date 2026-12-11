@@ -10,10 +10,10 @@ Status vocabulary: documented (instructions/data only), implementation-present (
 
 A project can refer to canonical resources and/or provide its own files. The provisional dependency-plan contract uses a project JSON file with `requires` (array of root resource IDs) and optional `local` (array of local descriptors: id, path, runtime, dependencies). Local IDs start with `local.` and are scoped to that project. Local paths are relative to the project file's directory; canonical paths are relative to the library root. Neither scope may escape its root. Local files are not registered or generalized automatically. Canonical resources never depend on project-local files. See [the executable resolver](../tools/library.py).
 
-A dependency plan reports dependency-first order, scoped paths, entrypoints and file digests. Resolution is read-only, does not execute source, and is not yet a runtime linker or HTML bundler. No library dependencies are mandatory for a one-off project.
+A dependency plan reports dependency-first order, scoped paths, entrypoints and file digests. Resolution is read-only, does not execute source, and does not itself link or bundle HTML. The separate [assembly contract](assembly.md) consumes the plan. Optional browser metadata describes the specimen, adapter or board role and its classic-script symbol. No library dependencies are mandatory for a one-off project.
 
 ## Ownership
 
 One canonical owner per reusable responsibility. Reuse or configure when appropriate, explicitly adapt when necessary, and implement bespoke behavior when no suitable resource exists. Do not introduce an abstraction merely to avoid a few repeated lines. Preserve observable behavior and independent instance state.
 
-The presentation/specimen lifecycle and assembly interfaces are deliberately provisional until an end-to-end implementation is exercised. See [architecture](../ARCHITECTURE.md).
+The presentation/specimen lifecycle and assembly interfaces remain provisional internal contracts despite their exercised end-to-end implementation. See [architecture](../ARCHITECTURE.md).

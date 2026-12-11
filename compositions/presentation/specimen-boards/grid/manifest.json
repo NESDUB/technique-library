@@ -28,5 +28,9 @@
     "composition.presentation.selection"
   ],
   "status": "implementation-present",
-  "evidence": "Phase 7 implementation; see presentation example and regression checks."
+  "evidence": "Phase 7 implementation; see presentation example and regression checks.",
+  "browser": {
+    "role": "board",
+    "symbol": "mountSpecimenBoard"
+  }
 }

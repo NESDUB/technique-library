@@ -22,7 +22,7 @@ Start with [AGENTS.md](AGENTS.md) and current Lattice state, then consult the [c
 
 [Architecture and ownership](ARCHITECTURE.md) · [Runtime](runtime/README.md) · [Specimens](specimens/README.md) · [Presentation](compositions/presentation/README.md).
 
-Reuse existing resources when appropriate; local one-off implementations are valid without generalization. Generate the discovery catalog from package manifests and resolve canonical/local dependencies with `python3 tools/library.py`. The resolver is not an HTML assembler yet.
+Reuse existing resources when appropriate; local one-off implementations are valid without generalization. Generate the discovery catalog from package manifests and resolve canonical/local dependencies with `python3 tools/library.py`. The resolver is consumed by the [standalone HTML assembler](tools/assemble.py); see the [assembly contract and examples](schemas/assembly.md). Both mounted specimens and entirely bespoke pages are supported.
 
 ---
 

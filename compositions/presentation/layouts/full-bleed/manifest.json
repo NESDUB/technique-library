@@ -29,5 +29,12 @@
     "runtime.interaction.canvas-space"
   ],
   "status": "implementation-present",
-  "evidence": "Phase 7 implementation; see presentation example and regression checks."
+  "evidence": "Phase 7 implementation; see presentation example and regression checks.",
+  "browser": {
+    "role": "adapter",
+    "symbol": "mountFullBleed",
+    "id": "bare",
+    "type": "full-bleed",
+    "modes": []
+  }
 }

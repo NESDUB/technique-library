@@ -1,0 +1,54 @@
+{
+  "title": "Presentation board",
+  "local": [
+    {
+      "id": "local.wave",
+      "path": "definition.js",
+      "runtime": "Browser JavaScript",
+      "dependencies": [
+        "runtime.time.timeline"
+      ],
+      "browser": {
+        "role": "specimen",
+        "symbol": "definition"
+      }
+    }
+  ],
+  "presentation": {
+    "resource": "composition.presentation.board.grid",
+    "options": {
+      "columns": 2
+    }
+  },
+  "items": [
+    {
+      "specimen": "local.wave",
+      "label": "Editorial Tension",
+      "presentation": {
+        "resource": "composition.presentation.harness.editorial-tension",
+        "mode": "studio",
+        "options": {
+          "title": "Specimen",
+          "artBackground": "#F0EFE9"
+        }
+      }
+    },
+    {
+      "specimen": "local.wave",
+      "label": "Compact Mono",
+      "presentation": {
+        "resource": "composition.presentation.harness.compact-mono",
+        "mode": "studio",
+        "options": {
+          "title": "Specimen",
+          "theme": "light",
+          "initial": {
+            "amplitude": 92,
+            "frequency": 3.2
+          },
+          "artBackground": "#F0EFE9"
+        }
+      }
+    }
+  ]
+}

@@ -4,4 +4,4 @@ Interchangeable presentations mount compatible specimens without reimplementing 
 
 Use the shared [specimen host](../../runtime/lifecycle/specimen-host/README.md) and [interaction behavior](../../runtime/interaction/canvas-space/README.md) where applicable. The renderer remains independent. The registry selects already-loaded adapters; it does not perform network fetching or HTML assembly. See the [demonstration](../../tools/examples/presentation-variants/index.html).
 
-Phase 8 (unified artifact assembly) remains deferred.
+Phase 8 assembles selected canonical and local browser resources into standalone HTML. See the [assembly contract](../../schemas/assembly.md); the direct integration API remains available.

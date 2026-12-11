@@ -136,6 +136,8 @@ def resolve(root=ROOT, requested=(), project_file=None):
                             "entrypoints": [{"path": resource["path"],
                                              "runtime": resource.get("runtime", "unspecified")}],
                             "dependencies": deps}
+            if "browser" in resource:
+                records[key]["browser"] = resource["browser"]
     # Reject invalid local graphs even if a broken node isn't selected.
     dependency_order(records, sorted(records))
     plan = []
@@ -149,6 +151,8 @@ def resolve(root=ROOT, requested=(), project_file=None):
                      "dependencies": record["dependencies"],
                      "files": [{"path": value, "sha256": hashlib.sha256(
                          safe_file(owner, value).read_bytes()).hexdigest()} for value in files]})
+        if "browser" in record:
+            plan[-1]["browser"] = record["browser"]
     return {"schema_version": 1, "resources": plan}
 
 

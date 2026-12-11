@@ -38,5 +38,15 @@
     "runtime.interaction.canvas-space"
   ],
   "status": "implementation-present",
-  "evidence": "Reference stylesheet extracted and adapted to instance scope; see demo and test instructions."
+  "evidence": "Reference stylesheet extracted and adapted to instance scope; see demo and test instructions.",
+  "browser": {
+    "role": "adapter",
+    "symbol": "mountEditorialHarness",
+    "id": "editorial-tension",
+    "type": "harness",
+    "modes": [
+      "studio",
+      "overlay"
+    ]
+  }
 }
