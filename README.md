@@ -1,3 +1,17 @@
+# Technique Library
+
+A library of named technique terms. Each term has a precise definition you can reference by name or paste into a prompt.
+
+See [techniques/README.md](techniques/README.md) for the index.
+
+| Term | Definition |
+| --- | --- |
+| [Alpha Bounding Box Cropping](techniques/alpha-bounding-box-cropping.md) | Crop transparent margins to the alpha bounding box, keeping every non-transparent and semi-transparent pixel (including soft shadows), with no rescaling or resampling. |
+
+---
+
+The rest of this README documents the Lattice harness this repository is built on.
+
 # Lattice
 
 > **One lightweight, zero-dependency organism that fuses a proof-carrying AI safety harness, Adaptive Horizon project navigation, and Zero-Hidden-Info Single-Command Host Verification (SCIVP).**
