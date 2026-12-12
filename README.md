@@ -15,7 +15,7 @@ Start with [AGENTS.md](AGENTS.md) and current Lattice state, then consult the [c
 | [Compositions](compositions/README.md) | Compatible combinations of resources |
 | [Case studies](case-studies/README.md) | Empirical history, extraction jobs and per-case collections |
 
-[Resource conventions](schemas/README.md) · [Subject-centric naming standard](schemas/naming.md). The [manifest-driven registry and resolver](tools/library.py) have no third-party dependencies. The catalog check is optional under Lattice. Phase 9A adds [Kinetic Editorial Typography](case-studies/kinetic-editorial-typography/README.md); Phase 9B adds [Dynamic Textual Cartography](case-studies/dynamic-textual-cartography/README.md). Legacy reconciliations include [Spectral Diffusion Typography](case-studies/spectral-diffusion-typography/README.md) and [Ghost Spray Typography](case-studies/ghost-spray-typography/README.md). The gallery remains a reserved directory.
+[Resource conventions](schemas/README.md) · [Subject-centric naming standard](schemas/naming.md). The [manifest-driven registry and resolver](tools/library.py) have no third-party dependencies. The catalog check is optional under Lattice. Phase 9A adds [Kinetic Editorial Typography](case-studies/kinetic-editorial-typography/README.md); Phase 9B adds [Dynamic Textual Cartography](case-studies/dynamic-textual-cartography/README.md). Legacy reconciliations include [Spectral Diffusion Typography](case-studies/spectral-diffusion-typography/README.md) and [Ghost Spray Typography](case-studies/ghost-spray-typography/README.md). The optional [Library Gallery](gallery/README.md) is an offline consumer of these resources. Build it with `python3 gallery/build.py`, then open `dist/gallery.html`.
 
 
 ## Executable architecture

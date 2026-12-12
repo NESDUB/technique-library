@@ -1,0 +1,30 @@
+{
+  "baseCommit": "9e51a570103305955897c4f681bab825b53a41cb",
+  "localBuild": {
+    "resources": 46,
+    "specimens": 5,
+    "variants": 26
+  },
+  "galleryChecks": {
+    "Initial preview mounted": true,
+    "Variant remount": true,
+    "Worker-backed preview": true,
+    "Project ZIP has local adapter": true,
+    "Descriptor is valid JSON": true,
+    "Export is actual assembled HTML": true,
+    "Assembly detail": true,
+    "Search filters resources": true,
+    "Source inspection": true,
+    "Theme toggle": true,
+    "No page errors": true,
+    "No HTTP requests": true
+  },
+  "errors": [],
+  "scope": "Offline Chromium and the Phase 11 assembly mirror; all five descriptors and executable sources from the prior hash-matched mirror. Descriptive metadata is partial.",
+  "limits": [
+    "Exhaustive variant runtime sweep interrupted; no completion claim",
+    "No full private checkout or cross-browser test",
+    "Live edits not serialized to HTML/project ZIP",
+    "No standalone primitive demonstrations"
+  ]
+}
