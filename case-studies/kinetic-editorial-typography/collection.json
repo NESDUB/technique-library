@@ -25,6 +25,10 @@
     {
       "id": "swatch.chromatic.warm-cool-spectral-sweep",
       "role": "calibrated chromatic sweep"
+    },
+    {
+      "id": "runtime.rendering.raster-resolution",
+      "role": "Independent HD frame export and resolution policy"
     }
   ],
   "calibration": "See the canonical specimen's source-specific score and the historical recipes in experiments. Runtime parameters are owned by the specimen.",

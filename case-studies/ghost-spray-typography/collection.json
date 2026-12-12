@@ -21,6 +21,10 @@
     {
       "id": "swatch.material.clustered-pigment-profile",
       "role": "Accepted calibration"
+    },
+    {
+      "id": "runtime.rendering.raster-resolution",
+      "role": "Fresh evaluation on the calibrated intrinsic lattice"
     }
   ],
   "showcase": "showcase.json"

@@ -5,7 +5,7 @@ function gaussianBlurFloat32FFT(src,w,h,sigmaX,sigmaY=sigmaX,truncate=3.7){
   function pass(input,sigma,vertical){
     if(sigma<.2)return input.slice();
     const length=vertical?h:w,lines=vertical?w:h;
-    const radius=Math.ceil(truncate*sigma);
+    const {radius,weights}=createGaussianKernel(sigma,truncate);
     let n=1;while(n<length+2*radius)n*=2;
     const reverse=new Uint32Array(n),cos=new Float64Array(n/2),sin=new Float64Array(n/2);
     for(let i=1;i<n;i++)reverse[i]=(reverse[i>>1]>>1)|((i&1)?n/2:0);
@@ -25,11 +25,7 @@ function gaussianBlurFloat32FFT(src,w,h,sigmaX,sigmaY=sigmaX,truncate=3.7){
       }
       if(inverse)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n;}
     }
-    const weights=new Float32Array(2*radius+1);let sum=0;
-    for(let k=-radius;k<=radius;k++){const v=Math.exp(-.5*(k/sigma)**2);weights[k+radius]=v;sum+=v;}
-    for(let k=-radius;k<=radius;k++){
-      weights[k+radius]/=sum;re[(k+n)%n]=weights[k+radius];
-    }
+    for(let k=-radius;k<=radius;k++)re[(k+n)%n]=weights[k+radius];
     fft(false);const spectrum=re.slice();
     const out=new Float32Array(input.length);
     for(let line=0;line<lines;line+=2){

@@ -24,3 +24,7 @@ python3 tools/assemble.py --spec case-studies/dynamic-textual-cartography/showca
 ```
 
 Use the same specimen with any compatible presentation. See the specimen README for controls and font limitations.
+
+## Phase 11 consolidation
+
+Phase 11: the shared HD raster pipeline retains accepted 1920×1080 playback. Independent target-local evaluation supports 1920×1080, 3840×2160 (default), or 5760×3240 PNG, without changing timeline, graph history or preview. Native Canvas antialiasing and the existing logical 960×540 geometry are retained. See [consolidation results](../../tools/tests/phase11-consolidation-results.json) for testing scope. Historical evidence remains tied to its original revision.

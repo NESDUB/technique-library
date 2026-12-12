@@ -429,7 +429,7 @@
       },
       "dependencies": [],
       "status": "implementation-present",
-      "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records. Revised Phase 10D: 18 direct/FFT comparisons matched Float32 results."
+      "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records. Revised Phase 10D: 18 direct/FFT comparisons matched Float32 results. Phase 11: 144 direct and FFT old/new configurations matched exactly at Float32 output."
     },
     {
       "id": "primitive.fields.spatial-gaussian-diffusion",
@@ -1053,10 +1053,11 @@
         "primitive.typography.text-phrase-layout",
         "primitive.graphs.connected-random-graph",
         "primitive.graphs.retained-weighted-selection",
-        "runtime.time.timeline"
+        "runtime.time.timeline",
+        "runtime.rendering.raster-resolution"
       ],
       "status": "implementation-present",
-      "evidence": "Phase 9B: see the case investigation and migration regression.",
+      "evidence": "Phase 9B: see the case investigation and migration regression. Phase 11 consolidation: accepted preview equality and shared pipeline regression.",
       "browser": {
         "role": "specimen",
         "symbol": "dynamicTextualCartography"
@@ -1091,10 +1092,11 @@
         "primitive.fields.separable-gaussian-blur",
         "primitive.typography.fitted-glyph-mask",
         "primitive.fields.clustered-optical-deposition",
-        "swatch.material.clustered-pigment-profile"
+        "swatch.material.clustered-pigment-profile",
+        "runtime.rendering.raster-resolution"
       ],
       "status": "implementation-present",
-      "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements.",
+      "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements. Phase 11 consolidation: fresh intrinsic-lattice export and accepted preview equality.",
       "browser": {
         "role": "specimen",
         "symbol": "ghostSprayTypography"
@@ -1133,10 +1135,11 @@
         "primitive.typography.stable-glyph-slots",
         "primitive.geometry.power-lens",
         "swatch.chromatic.warm-cool-spectral-sweep",
-        "runtime.time.timeline"
+        "runtime.time.timeline",
+        "runtime.rendering.raster-resolution"
       ],
       "status": "implementation-present",
-      "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests.",
+      "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests. Phase 11 consolidation: accepted preview equality and shared pipeline regression.",
       "browser": {
         "role": "specimen",
         "symbol": "kineticEditorialTypography"
@@ -1176,7 +1179,7 @@
         "runtime.rendering.raster-resolution"
       ],
       "status": "implementation-present",
-      "evidence": "Phase 10A and revised Phase 10D HD reconciliation; see case record.",
+      "evidence": "Phase 10A and revised Phase 10D HD reconciliation; see case record. Phase 11 consolidation: accepted preview equality and shared pipeline regression.",
       "browser": {
         "role": "specimen",
         "symbol": "spectralDiffusionTypography"

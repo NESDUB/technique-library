@@ -9,3 +9,7 @@ The same operator now accepts gaussianBlurFloat32(src,w,h,sigmaX,sigmaY=sigmaX,t
 ## FFT evaluation
 
 `gaussianBlurFloat32FFT(src,w,h,sigmaX,sigmaY=sigmaX,truncate=3.7)` evaluates the same normalized finite separable Gaussian kernel using zero-padded FFT convolution. Packs two real scanlines into one complex transform. Retains zero extension and the small-sigma copy behavior. The direct implementation is unchanged. Require positive integer dimensions, matching finite Float32 input and finite nonnegative sigmas. Numerical equivalence is not a universal bitwise guarantee. 18 deterministic direct/FFT comparisons returned maximum Float32 error 0. At 1810×620, sigma 25.5, one local Node comparison measured 1396 ms direct and 157 ms FFT. Memory and performance depend on dimensions and environment.
+
+## Shared kernel definition
+
+`createGaussianKernel(sigma, truncate=3.7)` in `blur.js` is the canonical finite normalized Float32 kernel constructor for both direct and FFT evaluators. Load `blur.js` before `fft.js`. When serializing either evaluator into a worker, include the constructor explicitly. The evaluators remain distinct strategies; no approximation or recalibration was introduced.

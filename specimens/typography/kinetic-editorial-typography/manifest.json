@@ -31,10 +31,11 @@
     "primitive.typography.stable-glyph-slots",
     "primitive.geometry.power-lens",
     "swatch.chromatic.warm-cool-spectral-sweep",
-    "runtime.time.timeline"
+    "runtime.time.timeline",
+    "runtime.rendering.raster-resolution"
   ],
   "status": "implementation-present",
-  "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests.",
+  "evidence": "Extracted from the byte-preserved stable-glyph reconstruction; see the case investigation and ordinary regression tests. Phase 11 consolidation: accepted preview equality and shared pipeline regression.",
   "browser": {
     "role": "specimen",
     "symbol": "kineticEditorialTypography"

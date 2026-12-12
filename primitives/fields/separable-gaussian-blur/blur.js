@@ -1,12 +1,18 @@
+/* Single finite, normalized Float32 Gaussian kernel for both evaluators. */
+function createGaussianKernel(sigma,truncate=3.7){
+  const radius=Math.ceil(truncate*sigma),weights=new Float32Array(2*radius+1);
+  let total=0;
+  for(let j=-radius;j<=radius;j++){const z=Math.exp(-.5*(j/sigma)**2);weights[j+radius]=z;total+=z;}
+  for(let j=0;j<weights.length;j++)weights[j]/=total;
+  return {radius,weights};
+}
+
 /* Separable finite-support Gaussian convolution; zero extension; independent axis sigmas. */
 function gaussianBlurFloat32(src,w,h,sigmaX,sigmaY=sigmaX,truncate=3.7){
     if(sigmaX<.2&&sigmaY<.2)return src.slice();
     function pass(src,sigma,vertical){
       if(sigma<.2)return src.slice();
-      const r=Math.ceil(truncate*sigma),weights=new Float32Array(2*r+1);
-      let total=0;
-      for(let j=-r;j<=r;j++){const z=Math.exp(-.5*(j/sigma)**2);weights[j+r]=z;total+=z;}
-      for(let j=0;j<weights.length;j++)weights[j]/=total;
+      const {radius:r,weights}=createGaussianKernel(sigma,truncate);
       const out=new Float32Array(src.length);
       if(vertical){
         for(let y=0;y<h;y++){

@@ -32,7 +32,7 @@
     "runtime.rendering.raster-resolution"
   ],
   "status": "implementation-present",
-  "evidence": "Phase 10A and revised Phase 10D HD reconciliation; see case record.",
+  "evidence": "Phase 10A and revised Phase 10D HD reconciliation; see case record. Phase 11 consolidation: accepted preview equality and shared pipeline regression.",
   "browser": {
     "role": "specimen",
     "symbol": "spectralDiffusionTypography"

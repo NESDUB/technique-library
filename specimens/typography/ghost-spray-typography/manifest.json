@@ -27,10 +27,11 @@
     "primitive.fields.separable-gaussian-blur",
     "primitive.typography.fitted-glyph-mask",
     "primitive.fields.clustered-optical-deposition",
-    "swatch.material.clustered-pigment-profile"
+    "swatch.material.clustered-pigment-profile",
+    "runtime.rendering.raster-resolution"
   ],
   "status": "implementation-present",
-  "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements.",
+  "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements. Phase 11 consolidation: fresh intrinsic-lattice export and accepted preview equality.",
   "browser": {
     "role": "specimen",
     "symbol": "ghostSprayTypography"

@@ -1,5 +1,7 @@
 /* Dynamic Textual Cartography: case-specific score and instance-local renderer. */
 const dynamicTextualCartography=(()=>{
+// Native vector/text antialiasing; bounded playback pixel budget.
+const quality=createRasterResolutionPolicy(960,540,{previewScale:2,previewSamples:1,exportScales:[2,4,6],exportSamples:1,defaultExport:4});
 const SPEC={"duration":3.2083333333333335,"fps":24,"width":960,"height":540,"layout":{"left":37,"right":507,"baseline":46.7,"lineHeight":21.85,"columnWidths":[410,372],"fontSize":17.5,"paragraphGap":1},"camera":{"cut":0.8333333333333334,"closeScale":2.5486,"scaleDrift":-0.03193984962406164,"panX":[-38.65793426678185,94.69053268735883,5.957603193235496],"panY":[-397.75,8.67],"wideScale":[1.0162637894683009,0.16478573356420365,5.3236263511578565,-0.013310641086156844],"motionRecipe":{"pan":[-45.78073714133797,95.7953605350055,11.674484775366345],"zoom":[1.0191245882859072,0.15356879843976132,-0.014898025831184106],"pivot":[479.8805724164739,269.7450466768392]}},"graph":{"seed":412,"rate":24,"retention":0.385,"density":0.55,"count":[7,8],"phraseProbability":0.28,"maxPhraseWords":3},"ink":{"body":63,"highlight":255,"line":135,"stroke":0.65}};
 const parameters=[
   {
@@ -187,16 +189,15 @@ const parameters=[
     "default": "Urban environments have become active participants in this transformation. Roads, buildings, and utilities now operate through distributed AI networks that constantly negotiate between human behavior and environmental conditions.\\n\\nTraffic lights, for example, are no longer fixed systems. They are dynamic decision nodes that respond to pedestrian emotion patterns, vehicle density, emergency predictions, and even weather-driven mood shifts. Public transport has evolved into fluid routing systems that assemble on demand, rather than following rigid schedules.\\n\\nTo residents, this creates a strange sensation: The city feels less like a place and more like a responsive presence.",
     "group": "Document"
   }
-];
+,createRasterExportParameter(quality)];
 return Object.freeze({
   parameters,
   timeline:{duration:SPEC.duration,seekable:true,loop:true},
   exports:["png"],
   create({stage,signal,invalidate}){
     const canvas=stage.ownerDocument.createElement("canvas");
-    canvas.width=1920;canvas.height=1080;
-    canvas.setAttribute("aria-label","Dynamic Textual Cartography");
-    stage.append(canvas);
+    canvas.setAttribute("aria-label","Dynamic Textual Cartography");stage.append(canvas);
+    function targetEngine(canvas){
     const ctx=canvas.getContext("2d",{alpha:false});
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
     const rgb=v=>`rgb(${v},${v},${v})`;
@@ -271,8 +272,8 @@ function render({parameters,time:t,reason}){
   const time=clamp(shown,0,SPEC.duration-1/240);
   ensureDocument();
   const graph=graphAt(time),[s,x,y]=camera(time);
-  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,1920,1080);
-  ctx.setTransform(2*s,0,0,2*s,2*x,2*y);
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const S=canvas.width/960;ctx.setTransform(S*s,0,0,S*s,S*x,S*y);
   setFont();ctx.fillStyle=rgb(p.body);
   for(const l of doc.lines)ctx.fillText(l.text,l.x,l.y);
   footer();
@@ -293,11 +294,20 @@ function render({parameters,time:t,reason}){
   }
 }
 
-    stage.ownerDocument.fonts?.ready.then(()=>{if(!signal.aborted){doc=null;invalidate();}});
-    return {render,export(format){
+return {render,fontChanged(){doc=null;},dispose(){doc=null;history=[];}};
+    }
+    const preview=targetEngine(canvas);
+    const hd=createRasterRenderPipeline({canvas,policy:quality,draw(target,frame){
+      if(target===canvas)return preview.render(frame);
+      const engine=targetEngine(target);
+      try{return engine.render(frame);}finally{engine.dispose();}
+    }});
+    let latest=null;
+    stage.ownerDocument.fonts?.ready.then(()=>{if(!signal.aborted){preview.fontChanged();invalidate();}});
+    return {render(frame){latest=frame;hd.renderPreview(frame);},export(format){
       if(format!=="png")throw Error("Unsupported export format");
-      return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("PNG export failed")),"image/png"));
-    },dispose(){doc=null;history=[];}};
+      return hd.exportPNG(latest,latest.parameters.exportResolution);
+    },dispose(){preview.dispose();canvas.width=canvas.height=0;latest=null;}};
   }
 });
 })();

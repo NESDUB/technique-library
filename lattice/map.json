@@ -42,7 +42,16 @@
       "depends_on": [
         "CAP-4"
       ],
-      "state": "active"
+      "state": "settled"
+    },
+    {
+      "id": "CAP-6",
+      "pillar": "PIL-2",
+      "outcome": "Phase 11: consolidate reusable responsibilities, reconcile rendering standards, exercise assembly and interoperability, improve agent discovery and prepare the library for owner review.",
+      "depends_on": [
+        "CAP-5"
+      ],
+      "state": "settled"
     }
   ]
 }

@@ -31,3 +31,7 @@ python3 tools/assemble.py --spec case-studies/ghost-spray-typography/showcase.js
 ```
 
 The specimen can use another compatible presentation without altering the model. See collection.json for the canonical resource references.
+
+## Phase 11 consolidation
+
+Phase 11: the shared raster pipeline independently evaluates the same calibrated 1814×956 intrinsic deposition lattice on an offscreen target. Native size is deliberate: changing the discrete particle footprint and arrival lattice would change the accepted model. No enlargement of preview pixels or uncalibrated resampling. Preview and native export matched the accepted output in Chromium. Each export owns and disposes its worker. See [consolidation results](../../tools/tests/phase11-consolidation-results.json) for testing scope. Historical evidence remains tied to its original revision.

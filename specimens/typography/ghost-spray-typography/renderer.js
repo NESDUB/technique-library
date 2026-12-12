@@ -2,6 +2,7 @@
 const ghostSprayTypography=(()=>{
 const W=1814,H=956;
 const config=clusteredPigmentProfile;
+const quality=createRasterResolutionPolicy(W,H,{previewScale:1,previewSamples:1,exportScales:[1],exportSamples:1,defaultExport:1});
 const parameters=[{"id": "text", "label": "Text", "type": "text", "default": "ghost"}, {"id": "font", "label": "Typeface", "type": "enum", "default": "Roboto", "options": ["Roboto", "Arial", "Inter", "Helvetica", "Georgia", "Courier New"]}, {"id": "weight", "label": "Weight", "type": "enum", "default": "500", "options": ["300", "400", "500", "600", "700", "800", "900"]}, {"id": "view", "label": "Model output", "type": "enum", "default": "particles", "options": [{"value": "particles", "label": "Particle deposition"}, {"value": "mean", "label": "Expected transmission"}, {"value": "mask", "label": "Glyph source"}]}, {"id": "width", "label": "Ink width", "type": "number", "default": 82.65, "min": 10, "max": 95, "step": 0.01, "group": "Typography", "unit": "", "decimals": 2}, {"id": "height", "label": "Ink height", "type": "number", "default": 60.62, "min": 10, "max": 90, "step": 0.01, "group": "Typography", "unit": "", "decimals": 2}, {"id": "cx", "label": "Horizontal center", "type": "number", "default": 49.65, "min": 15, "max": 85, "step": 0.01, "group": "Typography", "unit": "", "decimals": 2}, {"id": "cy", "label": "Vertical center", "type": "number", "default": 55.41, "min": 15, "max": 85, "step": 0.01, "group": "Typography", "unit": "", "decimals": 2}, {"id": "tracking", "label": "Tracking", "type": "number", "default": -5.65, "min": -15, "max": 25, "step": 0.01, "group": "Typography", "unit": "", "decimals": 2}, {"id": "stroke", "label": "Stroke correction", "type": "number", "default": 0.13, "min": -15, "max": 25, "step": 0.01, "group": "Typography", "unit": "", "decimals": 2}, {"id": "dose", "label": "Arrival dose", "type": "number", "default": 1, "min": 0, "max": 2, "step": 0.01, "group": "Deposition", "unit": "", "decimals": 2}, {"id": "depth", "label": "Particle optical depth", "type": "number", "default": config.particleDepth, "min": 0.01, "max": 0.5, "step": 0.001, "group": "Deposition", "unit": "", "decimals": 3}, {"id": "footprint", "label": "Particle spread", "type": "number", "default": config.particleSigma, "min": 0.15, "max": 1.2, "step": 0.001, "group": "Deposition", "unit": " px", "decimals": 3}, {"id": "spread", "label": "Dispersion scale", "type": "number", "default": 1, "min": 0.25, "max": 2, "step": 0.01, "group": "Deposition", "unit": "", "decimals": 2}, {"id": "direction", "label": "Vertical dispersion multiplier", "type": "number", "default": 1, "min": 0.5, "max": 2, "step": 0.01, "group": "Deposition", "unit": "", "decimals": 2}, {"id": "seed", "label": "Seed", "type": "number", "default": 2654677362, "min": 0, "max": 4294967295, "step": 1, "group": "Material", "unit": "", "decimals": 0}, {"id": "paper", "label": "Paper brightness", "type": "number", "default": 247, "min": 200, "max": 255, "step": 1, "group": "Material", "unit": "", "decimals": 0}, {"id": "dust", "label": "Legacy substrate flecks", "type": "number", "default": 0, "min": 0, "max": 5000, "step": 1, "group": "Material", "unit": "", "decimals": 0}, {"id": "clusterShare", "label": "Cluster attenuation share", "type": "number", "default": config.clusterShare, "min": 0, "max": 100, "step": 1, "decimals": 0, "unit": "%", "group": "Clustering"}, {"id": "children", "label": "Particles per cluster", "type": "enum", "default": config.children, "options": ["2", "4", "8"], "group": "Clustering"}, {"id": "displacement", "label": "Child displacement probability", "type": "number", "default": config.displacement, "min": 0, "max": 100, "step": 1, "decimals": 0, "unit": "%", "group": "Clustering"}];
 
 function depositionWorker(){
@@ -41,8 +42,8 @@ return Object.freeze({
   parameters,exports:["png"],
   create({stage,signal,invalidate}){
     const doc=stage.ownerDocument,canvas=doc.createElement("canvas");
-    canvas.width=W;canvas.height=H;canvas.setAttribute("aria-label","Ghost Spray Typography");
-    stage.append(canvas);
+    canvas.setAttribute("aria-label","Ghost Spray Typography");stage.append(canvas);
+    function targetEngine(canvas){
     const ctx=canvas.getContext("2d",{alpha:false});
     const mask=doc.createElement("canvas");mask.width=W;mask.height=H;
     const m=mask.getContext("2d",{willReadFrequently:true});
@@ -50,7 +51,7 @@ return Object.freeze({
     const sm=small.getContext("2d",{willReadFrequently:true});
     let family;
 
-    const url=URL.createObjectURL(new Blob([[gaussianBlurFloat32.toString(),createXorshift32.toString(),opticalFootprint.toString(),opticalFootprintArea.toString(),depositClusteredOpticalField.toString(),"("+depositionWorker.toString()+")()"].join("\n")],{type:"text/javascript"}));
+    const url=URL.createObjectURL(new Blob([[createGaussianKernel.toString(),gaussianBlurFloat32.toString(),createXorshift32.toString(),opticalFootprint.toString(),opticalFootprintArea.toString(),depositClusteredOpticalField.toString(),"("+depositionWorker.toString()+")()"].join("\n")],{type:"text/javascript"}));
     let worker;try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
     let revision=0,shown=0,busy=false,pending=null,waiters=[],lastKey=null,fontEpoch=0,disposed=false,error=null;
     function reject(e){error=e;for(const w of waiters.splice(0))w.reject(e);}
@@ -93,22 +94,49 @@ return Object.freeze({
         canvas.dataset.particleCount=String(Math.round(d.count));
         canvas.dataset.mean=String(d.mean);finish(d.id);
       }
-      dispatch();
+      try{dispatch();}catch(e){reject(e);}
     };
     worker.onerror=e=>reject(Error(e.message||"Worker failed"));
     function render({parameters:p}){
       if(error)throw error;
       const key=JSON.stringify(p);
       if(key===lastKey)return;lastKey=key;
-      pending={id:++revision,p:{...p}};dispatch();
+      pending={id:++revision,p:{...p}};try{dispatch();}catch(e){reject(e);}
     }
-    doc.fonts?.ready.then(()=>{if(!signal.aborted){fontEpoch++;lastKey=null;invalidate();}});
-    return {render,async export(format){
+
+    function ready(){
+      if(disposed)return Promise.reject(Error("Renderer disposed"));
+      if(error)return Promise.reject(error);
+      if(shown===revision&&shown>0)return Promise.resolve();
+      return new Promise((resolve,reject)=>waiters.push({resolve,reject}));
+    }
+    return {render,async ready(){
+      do{await ready();}while(shown!==revision);
+    },fontChanged(){fontEpoch++;lastKey=null;},dispose(){
+      disposed=true;pending=null;worker.terminate();reject(Error("Renderer disposed"));
+      mask.width=mask.height=small.width=small.height=0;
+    }};
+
+    }
+    const preview=targetEngine(canvas),exports=new Set();
+    let latest=null;
+    const hd=createRasterRenderPipeline({canvas,policy:quality,async draw(target,frame){
+      if(target===canvas){preview.render(frame);return preview.ready();}
+      const engine=targetEngine(target);exports.add(engine);
+      try{engine.render(frame);await engine.ready();}
+      finally{if(exports.delete(engine))engine.dispose();}
+    }});
+    doc.fonts?.ready.then(()=>{if(!signal.aborted){preview.fontChanged();invalidate();}});
+    return {render(frame){
+      latest=frame;
+      hd.renderPreview(frame).catch(e=>{if(!signal.aborted)canvas.dataset.renderError=e.message;});
+    },export(format){
       if(format!=="png")throw Error("Unsupported export format");
-      do{if(error)throw error;if(shown===revision&&shown>0)break;
-        await new Promise((resolve,reject)=>waiters.push({resolve,reject}));}while(shown!==revision);
-      return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("PNG export failed")),"image/png"));
-    },dispose(){disposed=true;worker.terminate();reject(Error("Disposed"));}};
+      return hd.exportPNG(latest);
+    },dispose(){
+      preview.dispose();for(const engine of exports)engine.dispose();exports.clear();
+      canvas.width=canvas.height=0;latest=null;
+    }};
   }
 });
 })();

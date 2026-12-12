@@ -13,3 +13,7 @@ Follow the [subject-centric naming standard](../schemas/naming.md). A full-subje
 [Striped Extruded Typography](typography/striped-extruded-typography/README.md) is the static ray-space coverage specimen, with separate preview and PNG output resolutions.
 
 The [HD rendering baseline](../schemas/rendering-quality.md) applies by default to new and revised visual specimens. Striped Extruded Typography is its worked implementation; keep specimen-specific mechanisms and resource budgets separate from shared preview/export orchestration.
+
+## Consolidated baseline
+
+All five canonical visual specimens consume the shared raster pipeline. The two animations retain 1920×1080 preview with independent up to 5760×3240 PNG; Spectral Diffusion and Striped Extruded Typography retain their approved HD policies. Ghost Spray explicitly preserves its intrinsic particle lattice and freshly evaluates native-size export. See [Phase 11 report](../CONSOLIDATION.md).

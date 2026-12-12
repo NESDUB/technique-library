@@ -25,6 +25,10 @@
     {
       "id": "primitive.graphs.retained-weighted-selection",
       "role": "Seeded, weighted selection with retention, overlap rejection and optional required-region candidates."
+    },
+    {
+      "id": "runtime.rendering.raster-resolution",
+      "role": "Independent HD frame export and resolution policy"
     }
   ],
   "showcase": "showcase.json"

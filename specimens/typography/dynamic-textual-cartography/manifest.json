@@ -30,10 +30,11 @@
     "primitive.typography.text-phrase-layout",
     "primitive.graphs.connected-random-graph",
     "primitive.graphs.retained-weighted-selection",
-    "runtime.time.timeline"
+    "runtime.time.timeline",
+    "runtime.rendering.raster-resolution"
   ],
   "status": "implementation-present",
-  "evidence": "Phase 9B: see the case investigation and migration regression.",
+  "evidence": "Phase 9B: see the case investigation and migration regression. Phase 11 consolidation: accepted preview equality and shared pipeline regression.",
   "browser": {
     "role": "specimen",
     "symbol": "dynamicTextualCartography"

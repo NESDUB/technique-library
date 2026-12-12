@@ -1,0 +1,834 @@
+{
+  "baseCommit": "211ec01bb00ed3dc9fa07ea7d1da65d2b4e517f6",
+  "inventory": {
+    "resources": 46,
+    "manifestRecordsMatched": 46,
+    "entrypointsMatched": 45,
+    "dependencyCycles": 0,
+    "missingDependencyIds": 0,
+    "duplicateEntrypointBlobs": 0
+  },
+  "numerical": {
+    "gaussianConfigurations": 144,
+    "maxDirectFloat32Difference": 0,
+    "maxFFTFloat32Difference": 0
+  },
+  "animation": {
+    "kinetic-editorial-typography": {
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "timeUnchanged": true,
+      "previewFramesIdentical": 5,
+      "previewFramesCompared": 5,
+      "previewUnchanged": true,
+      "errors": []
+    },
+    "dynamic-textual-cartography": {
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "timeUnchanged": true,
+      "previewFramesIdentical": 5,
+      "previewFramesCompared": 5,
+      "previewUnchanged": true,
+      "errors": []
+    }
+  },
+  "assembly": {
+    "caseReports": {
+      "dynamic-textual-cartography": {
+        "resources": [
+          "composition.presentation.selection",
+          "primitive.randomness.seeded-integer-stream",
+          "primitive.temporal.organic-release",
+          "swatch.motion.organic-release",
+          "primitive.typography.text-phrase-layout",
+          "primitive.graphs.connected-random-graph",
+          "primitive.graphs.retained-weighted-selection",
+          "runtime.time.timeline",
+          "runtime.rendering.raster-resolution",
+          "specimen.typography.dynamic-textual-cartography",
+          "runtime.state.observable-state",
+          "runtime.parameters.parameter-store",
+          "runtime.lifecycle.specimen-host",
+          "runtime.interaction.canvas-space",
+          "composition.presentation.harness.editorial-tension"
+        ],
+        "included": [
+          {
+            "scope": "library",
+            "path": "compositions/presentation/shared/selection/registry.js",
+            "sha256": "f159d88bdce8c9ccd2bdab258cbe4dd4a183ce171bc77de5f6500b16d863806d"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/randomness/seeded-integer-stream/stream.js",
+            "sha256": "d607fc38be9c6f988d6789c4332c1648fe2661fbb4b1b66e7bdad5fe8c8bcc5c"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/temporal/organic-release/release.js",
+            "sha256": "56b074c6f348b3553e21ca036f60d8e207dcc7c60881caf1b3d929b644d83384"
+          },
+          {
+            "scope": "library",
+            "path": "swatches/motion/organic-release/profile.js",
+            "sha256": "f631514f72c1745110a58bbece83e43f095b5e8abb5f1e033e6ecbd9c6d6eb12"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/typography/text-phrase-layout/layout.js",
+            "sha256": "d8b9cc50401125c06acf931eac63c10fb279a9c87251bec04f6909aa55e54d40"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/graphs/connected-random-graph/graph.js",
+            "sha256": "36293ff671410621e68143e7f10932bf494c8511eb5e348ffd1990d644365f84"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/graphs/retained-weighted-selection/selection.js",
+            "sha256": "1da9cd7dbc558cd0c3ff05cf381d05985fb731378a095da0e5633a957e8186c2"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/time/timeline/timeline.js",
+            "sha256": "fc36931e7fe287d6727abb2fbb7058e9074b050b38f6e484fb8a8a9c4b3389e9"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/rendering/raster-resolution/quality.js",
+            "sha256": "8f6c3e3e4afa6aa3ed158e52f6e57007b79e6dc4f3672d27fb2cd28a59d863bd"
+          },
+          {
+            "scope": "library",
+            "path": "specimens/typography/dynamic-textual-cartography/renderer.js",
+            "sha256": "8c5a5d52103b74c35da1c80b313f9fc39c86b20cb7d8118a6227cc3e375834eb"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/state/observable-state/state.js",
+            "sha256": "296b49d93a9af441d85c2908063a6cc4c03354c11a842340e3216bcf4e428cb6"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/parameters/parameter-store/parameters.js",
+            "sha256": "1e76803a41fdd90d5a08a98f2d373c48aa0d2c317cde2f3dc645286bfc2e993e"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/lifecycle/specimen-host/host.js",
+            "sha256": "54cba4c469c9024ea913d31e1f7657d8db21a889777ce264df3b02169cf0dc1a"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/interaction/canvas-space/canvas-space.js",
+            "sha256": "f827cd9a4142ac3f33815fe8314ddaa4d620c6a351cdf445d70dfd733905d8eb"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/tokens.css",
+            "sha256": "0968cbffc3efda12ca1687c74d4d3cf488f37dc5cbd74eda6b930a69ef100337"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/components.css",
+            "sha256": "41642cd863d0dcc0d98ac485e478863217644d9a567346fd0d86b8f2626f37d7"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/layout.css",
+            "sha256": "863076b4c81ac368240515a0f6ecc323e5538d64643ef05b51b33a9537d9386a"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/harness.js",
+            "sha256": "9939660d0e0e237b22e24b7cd7588d6eb3a40587083956f3b88d62fac281eb82"
+          }
+        ],
+        "bytes": 69208,
+        "sha256": "e09b97facceeda32f85534afbd97a9f680da423cf2cc89e9f7b5323bb2bd8761"
+      },
+      "ghost-spray-typography": {
+        "resources": [
+          "composition.presentation.selection",
+          "primitive.randomness.xorshift32",
+          "primitive.fields.separable-gaussian-blur",
+          "primitive.typography.fitted-glyph-mask",
+          "primitive.fields.clustered-optical-deposition",
+          "swatch.material.clustered-pigment-profile",
+          "runtime.rendering.raster-resolution",
+          "specimen.typography.ghost-spray-typography",
+          "runtime.state.observable-state",
+          "runtime.parameters.parameter-store",
+          "runtime.lifecycle.specimen-host",
+          "runtime.interaction.canvas-space",
+          "composition.presentation.harness.editorial-tension"
+        ],
+        "included": [
+          {
+            "scope": "library",
+            "path": "compositions/presentation/shared/selection/registry.js",
+            "sha256": "f159d88bdce8c9ccd2bdab258cbe4dd4a183ce171bc77de5f6500b16d863806d"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/randomness/xorshift32/stream.js",
+            "sha256": "d009a11e90ea0e71ba1002f633742b52563fce067078ed8165c2d61e08ee3a87"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/fields/separable-gaussian-blur/blur.js",
+            "sha256": "1f642795049ff3e87779cfe5829f9e610db257f2d198f6da6f31ddb4ecd5eee8"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/fields/separable-gaussian-blur/fft.js",
+            "sha256": "7429dc72958f42c7683e4b11f29fd0f3920a020cdf6935d1a7b23510808ce918"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/typography/fitted-glyph-mask/mask.js",
+            "sha256": "fbd2232e055cc73ebf842a1a8b7ba2e98c63ae81d83d27d28908b11ef1ac8a76"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/fields/clustered-optical-deposition/deposition.js",
+            "sha256": "439d46807f46708a0315f1b13a49d0e788e6e5e7d4d6b923fd0ccb6a79f1c962"
+          },
+          {
+            "scope": "library",
+            "path": "swatches/material/clustered-pigment-profile/profile.js",
+            "sha256": "915cab4c5a34a24cd0ad90e8ddf461cd3599f778f881d56fc2912baaf9d07610"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/rendering/raster-resolution/quality.js",
+            "sha256": "8f6c3e3e4afa6aa3ed158e52f6e57007b79e6dc4f3672d27fb2cd28a59d863bd"
+          },
+          {
+            "scope": "library",
+            "path": "specimens/typography/ghost-spray-typography/renderer.js",
+            "sha256": "5feef9f2d6f8433ecaa63418175d8c0a70cb3e9d24fcd39cd7373edf0492b006"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/state/observable-state/state.js",
+            "sha256": "296b49d93a9af441d85c2908063a6cc4c03354c11a842340e3216bcf4e428cb6"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/parameters/parameter-store/parameters.js",
+            "sha256": "1e76803a41fdd90d5a08a98f2d373c48aa0d2c317cde2f3dc645286bfc2e993e"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/lifecycle/specimen-host/host.js",
+            "sha256": "54cba4c469c9024ea913d31e1f7657d8db21a889777ce264df3b02169cf0dc1a"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/interaction/canvas-space/canvas-space.js",
+            "sha256": "f827cd9a4142ac3f33815fe8314ddaa4d620c6a351cdf445d70dfd733905d8eb"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/tokens.css",
+            "sha256": "0968cbffc3efda12ca1687c74d4d3cf488f37dc5cbd74eda6b930a69ef100337"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/components.css",
+            "sha256": "41642cd863d0dcc0d98ac485e478863217644d9a567346fd0d86b8f2626f37d7"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/layout.css",
+            "sha256": "863076b4c81ac368240515a0f6ecc323e5538d64643ef05b51b33a9537d9386a"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/harness.js",
+            "sha256": "9939660d0e0e237b22e24b7cd7588d6eb3a40587083956f3b88d62fac281eb82"
+          }
+        ],
+        "bytes": 70693,
+        "sha256": "7a372e2afd0cd77a8ec7474c826b0ff4fe77728b667f8b9bf830844711b15559"
+      },
+      "kinetic-editorial-typography": {
+        "resources": [
+          "composition.presentation.selection",
+          "primitive.temporal.analytic-motion-responses",
+          "primitive.temporal.phased-row-reflow",
+          "primitive.randomness.seeded-integer-stream",
+          "primitive.typography.seeded-character-resolution",
+          "primitive.typography.stable-glyph-slots",
+          "primitive.geometry.power-lens",
+          "swatch.chromatic.warm-cool-spectral-sweep",
+          "runtime.time.timeline",
+          "runtime.rendering.raster-resolution",
+          "specimen.typography.kinetic-editorial-typography",
+          "runtime.state.observable-state",
+          "runtime.parameters.parameter-store",
+          "runtime.lifecycle.specimen-host",
+          "runtime.interaction.canvas-space",
+          "composition.presentation.harness.editorial-tension"
+        ],
+        "included": [
+          {
+            "scope": "library",
+            "path": "compositions/presentation/shared/selection/registry.js",
+            "sha256": "f159d88bdce8c9ccd2bdab258cbe4dd4a183ce171bc77de5f6500b16d863806d"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/temporal/analytic-motion-responses/responses.js",
+            "sha256": "09bed6b58aef99e140ddd2901ce28afd579c7d29d4022b068a4923180cb9893a"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/temporal/phased-row-reflow/reflow.js",
+            "sha256": "30734f633f25ec572a12a0e0b4a65366723d763d1784b1da98935cf939dee893"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/randomness/seeded-integer-stream/stream.js",
+            "sha256": "d607fc38be9c6f988d6789c4332c1648fe2661fbb4b1b66e7bdad5fe8c8bcc5c"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/typography/seeded-character-resolution/resolution.js",
+            "sha256": "7d237654c0b822608e2db44b1228fc7c0aa2d43809eae880a8dd48c767254ca1"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/typography/stable-glyph-slots/slots.js",
+            "sha256": "b066fe74c3ec8b049ea1869299f861c895647451d35b150619ad5a12ac4c1673"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/geometry/power-lens/lens.js",
+            "sha256": "3d3acfa752f7af13f4116e3285bd5eb3810ca4b9dd17aee543200100a0996865"
+          },
+          {
+            "scope": "library",
+            "path": "swatches/chromatic/warm-cool-spectral-sweep/sweep.js",
+            "sha256": "4d27211e9295420678569662af372888cb142d4a4b019b573cc5057a1cd8b2cc"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/time/timeline/timeline.js",
+            "sha256": "fc36931e7fe287d6727abb2fbb7058e9074b050b38f6e484fb8a8a9c4b3389e9"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/rendering/raster-resolution/quality.js",
+            "sha256": "8f6c3e3e4afa6aa3ed158e52f6e57007b79e6dc4f3672d27fb2cd28a59d863bd"
+          },
+          {
+            "scope": "library",
+            "path": "specimens/typography/kinetic-editorial-typography/renderer.js",
+            "sha256": "1e4eede8aea0b3b4351ec92a2d180e5a96b9f57fd6f7603c1fba3241ab2d672e"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/state/observable-state/state.js",
+            "sha256": "296b49d93a9af441d85c2908063a6cc4c03354c11a842340e3216bcf4e428cb6"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/parameters/parameter-store/parameters.js",
+            "sha256": "1e76803a41fdd90d5a08a98f2d373c48aa0d2c317cde2f3dc645286bfc2e993e"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/lifecycle/specimen-host/host.js",
+            "sha256": "54cba4c469c9024ea913d31e1f7657d8db21a889777ce264df3b02169cf0dc1a"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/interaction/canvas-space/canvas-space.js",
+            "sha256": "f827cd9a4142ac3f33815fe8314ddaa4d620c6a351cdf445d70dfd733905d8eb"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/tokens.css",
+            "sha256": "0968cbffc3efda12ca1687c74d4d3cf488f37dc5cbd74eda6b930a69ef100337"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/components.css",
+            "sha256": "41642cd863d0dcc0d98ac485e478863217644d9a567346fd0d86b8f2626f37d7"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/layout.css",
+            "sha256": "863076b4c81ac368240515a0f6ecc323e5538d64643ef05b51b33a9537d9386a"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/harness.js",
+            "sha256": "9939660d0e0e237b22e24b7cd7588d6eb3a40587083956f3b88d62fac281eb82"
+          }
+        ],
+        "bytes": 70976,
+        "sha256": "4b27ebf283030d7987c4bad9e86044371ee4387ea9dcd6beab2ce0946d59deaf"
+      },
+      "spectral-diffusion-typography": {
+        "resources": [
+          "composition.presentation.selection",
+          "primitive.fields.separable-gaussian-blur",
+          "primitive.fields.spatial-gaussian-diffusion",
+          "primitive.typography.fitted-glyph-mask",
+          "swatch.chromatic.pigment-spectrum",
+          "primitive.randomness.xorshift32",
+          "runtime.rendering.raster-resolution",
+          "specimen.typography.spectral-diffusion-typography",
+          "runtime.state.observable-state",
+          "runtime.parameters.parameter-store",
+          "runtime.lifecycle.specimen-host",
+          "runtime.interaction.canvas-space",
+          "composition.presentation.harness.editorial-tension",
+          "local.spectral-studio"
+        ],
+        "included": [
+          {
+            "scope": "library",
+            "path": "compositions/presentation/shared/selection/registry.js",
+            "sha256": "f159d88bdce8c9ccd2bdab258cbe4dd4a183ce171bc77de5f6500b16d863806d"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/fields/separable-gaussian-blur/blur.js",
+            "sha256": "1f642795049ff3e87779cfe5829f9e610db257f2d198f6da6f31ddb4ecd5eee8"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/fields/separable-gaussian-blur/fft.js",
+            "sha256": "7429dc72958f42c7683e4b11f29fd0f3920a020cdf6935d1a7b23510808ce918"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/fields/spatial-gaussian-diffusion/field.js",
+            "sha256": "8b9c7dab1129649996ffcc640b2273f8ddb438ad83ba084f935c32c1af1ded94"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/typography/fitted-glyph-mask/mask.js",
+            "sha256": "fbd2232e055cc73ebf842a1a8b7ba2e98c63ae81d83d27d28908b11ef1ac8a76"
+          },
+          {
+            "scope": "library",
+            "path": "swatches/chromatic/pigment-spectrum/palette.js",
+            "sha256": "26cbb1dfea9acac881e0171279a571c305c3c5f428aeb4f23d5d7c32d6fba0a9"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/randomness/xorshift32/stream.js",
+            "sha256": "d009a11e90ea0e71ba1002f633742b52563fce067078ed8165c2d61e08ee3a87"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/rendering/raster-resolution/quality.js",
+            "sha256": "8f6c3e3e4afa6aa3ed158e52f6e57007b79e6dc4f3672d27fb2cd28a59d863bd"
+          },
+          {
+            "scope": "library",
+            "path": "specimens/typography/spectral-diffusion-typography/renderer.js",
+            "sha256": "794a613f65a21e392f05b12c5b88ae4cc0dfd1ca1b9e8f3caa034fc90503a192"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/state/observable-state/state.js",
+            "sha256": "296b49d93a9af441d85c2908063a6cc4c03354c11a842340e3216bcf4e428cb6"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/parameters/parameter-store/parameters.js",
+            "sha256": "1e76803a41fdd90d5a08a98f2d373c48aa0d2c317cde2f3dc645286bfc2e993e"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/lifecycle/specimen-host/host.js",
+            "sha256": "54cba4c469c9024ea913d31e1f7657d8db21a889777ce264df3b02169cf0dc1a"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/interaction/canvas-space/canvas-space.js",
+            "sha256": "f827cd9a4142ac3f33815fe8314ddaa4d620c6a351cdf445d70dfd733905d8eb"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/tokens.css",
+            "sha256": "0968cbffc3efda12ca1687c74d4d3cf488f37dc5cbd74eda6b930a69ef100337"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/components.css",
+            "sha256": "41642cd863d0dcc0d98ac485e478863217644d9a567346fd0d86b8f2626f37d7"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/layout.css",
+            "sha256": "863076b4c81ac368240515a0f6ecc323e5538d64643ef05b51b33a9537d9386a"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/harness.js",
+            "sha256": "9939660d0e0e237b22e24b7cd7588d6eb3a40587083956f3b88d62fac281eb82"
+          },
+          {
+            "scope": "project",
+            "path": "studio.js",
+            "sha256": "53ef641aa90218312006186cc6572965605aa368f1879f8af1e1492cc542a316"
+          }
+        ],
+        "bytes": 71892,
+        "sha256": "d65e70d53cafe431348bc51bd70cee5d434d129b6d115110d2d25065a47a53a2"
+      },
+      "striped-extruded-typography": {
+        "resources": [
+          "composition.presentation.selection",
+          "primitive.geometry.ray-space-extrusion",
+          "swatch.material.periodic-depth-stripes",
+          "runtime.rendering.raster-resolution",
+          "specimen.typography.striped-extruded-typography",
+          "runtime.state.observable-state",
+          "runtime.parameters.parameter-store",
+          "runtime.lifecycle.specimen-host",
+          "runtime.interaction.canvas-space",
+          "composition.presentation.harness.editorial-tension"
+        ],
+        "included": [
+          {
+            "scope": "library",
+            "path": "compositions/presentation/shared/selection/registry.js",
+            "sha256": "f159d88bdce8c9ccd2bdab258cbe4dd4a183ce171bc77de5f6500b16d863806d"
+          },
+          {
+            "scope": "library",
+            "path": "primitives/geometry/ray-space-extrusion/coverage.js",
+            "sha256": "925adccebf9548f715231e55a1691b1b95267afc5cdbec3488b65d4a52c1ad4e"
+          },
+          {
+            "scope": "library",
+            "path": "swatches/material/periodic-depth-stripes/stripes.js",
+            "sha256": "147530f714db4f050ef55369ac67cddcbdfdc3c92afda6801d5ab7cc4714c87c"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/rendering/raster-resolution/quality.js",
+            "sha256": "8f6c3e3e4afa6aa3ed158e52f6e57007b79e6dc4f3672d27fb2cd28a59d863bd"
+          },
+          {
+            "scope": "library",
+            "path": "specimens/typography/striped-extruded-typography/renderer.js",
+            "sha256": "b2f10f2dbe4da19857656759442826540c49a16dd787a01b14934de4ba5eda4b"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/state/observable-state/state.js",
+            "sha256": "296b49d93a9af441d85c2908063a6cc4c03354c11a842340e3216bcf4e428cb6"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/parameters/parameter-store/parameters.js",
+            "sha256": "1e76803a41fdd90d5a08a98f2d373c48aa0d2c317cde2f3dc645286bfc2e993e"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/lifecycle/specimen-host/host.js",
+            "sha256": "54cba4c469c9024ea913d31e1f7657d8db21a889777ce264df3b02169cf0dc1a"
+          },
+          {
+            "scope": "library",
+            "path": "runtime/interaction/canvas-space/canvas-space.js",
+            "sha256": "f827cd9a4142ac3f33815fe8314ddaa4d620c6a351cdf445d70dfd733905d8eb"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/tokens.css",
+            "sha256": "0968cbffc3efda12ca1687c74d4d3cf488f37dc5cbd74eda6b930a69ef100337"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/components.css",
+            "sha256": "41642cd863d0dcc0d98ac485e478863217644d9a567346fd0d86b8f2626f37d7"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/styles/layout.css",
+            "sha256": "863076b4c81ac368240515a0f6ecc323e5538d64643ef05b51b33a9537d9386a"
+          },
+          {
+            "scope": "library",
+            "path": "compositions/presentation/harnesses/editorial-tension/harness.js",
+            "sha256": "9939660d0e0e237b22e24b7cd7588d6eb3a40587083956f3b88d62fac281eb82"
+          }
+        ],
+        "bytes": 60748,
+        "sha256": "e29094d0affcd2d8463650d9c01562fa6e49eb8985b38364681db7b1a2d83d08"
+      }
+    },
+    "mixedBoardReport": {
+      "resources": [
+        "composition.presentation.selection",
+        "composition.presentation.board.grid",
+        "primitive.temporal.analytic-motion-responses",
+        "primitive.temporal.phased-row-reflow",
+        "primitive.randomness.seeded-integer-stream",
+        "primitive.typography.seeded-character-resolution",
+        "primitive.typography.stable-glyph-slots",
+        "primitive.geometry.power-lens",
+        "swatch.chromatic.warm-cool-spectral-sweep",
+        "runtime.time.timeline",
+        "runtime.rendering.raster-resolution",
+        "specimen.typography.kinetic-editorial-typography",
+        "runtime.state.observable-state",
+        "runtime.parameters.parameter-store",
+        "runtime.lifecycle.specimen-host",
+        "runtime.interaction.canvas-space",
+        "composition.presentation.harness.editorial-tension",
+        "primitive.temporal.organic-release",
+        "swatch.motion.organic-release",
+        "primitive.typography.text-phrase-layout",
+        "primitive.graphs.connected-random-graph",
+        "primitive.graphs.retained-weighted-selection",
+        "specimen.typography.dynamic-textual-cartography",
+        "composition.presentation.harness.compact-mono"
+      ],
+      "included": [
+        {
+          "scope": "library",
+          "path": "compositions/presentation/shared/selection/registry.js",
+          "sha256": "f159d88bdce8c9ccd2bdab258cbe4dd4a183ce171bc77de5f6500b16d863806d"
+        },
+        {
+          "scope": "library",
+          "path": "compositions/presentation/specimen-boards/grid/styles.css",
+          "sha256": "dbc80ca08d3ae2f35f582c1895591e948e06ddbffd9b9f361897a7a6d9671a72"
+        },
+        {
+          "scope": "library",
+          "path": "compositions/presentation/specimen-boards/grid/mount.js",
+          "sha256": "e814e1e7ef648b5a3ecfc4d7e033cea0edf8fc25532cd88e9d64af6ae3c7c1fc"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/temporal/analytic-motion-responses/responses.js",
+          "sha256": "09bed6b58aef99e140ddd2901ce28afd579c7d29d4022b068a4923180cb9893a"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/temporal/phased-row-reflow/reflow.js",
+          "sha256": "30734f633f25ec572a12a0e0b4a65366723d763d1784b1da98935cf939dee893"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/randomness/seeded-integer-stream/stream.js",
+          "sha256": "d607fc38be9c6f988d6789c4332c1648fe2661fbb4b1b66e7bdad5fe8c8bcc5c"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/typography/seeded-character-resolution/resolution.js",
+          "sha256": "7d237654c0b822608e2db44b1228fc7c0aa2d43809eae880a8dd48c767254ca1"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/typography/stable-glyph-slots/slots.js",
+          "sha256": "b066fe74c3ec8b049ea1869299f861c895647451d35b150619ad5a12ac4c1673"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/geometry/power-lens/lens.js",
+          "sha256": "3d3acfa752f7af13f4116e3285bd5eb3810ca4b9dd17aee543200100a0996865"
+        },
+        {
+          "scope": "library",
+          "path": "swatches/chromatic/warm-cool-spectral-sweep/sweep.js",
+          "sha256": "4d27211e9295420678569662af372888cb142d4a4b019b573cc5057a1cd8b2cc"
+        },
+        {
+          "scope": "library",
+          "path": "runtime/time/timeline/timeline.js",
+          "sha256": "fc36931e7fe287d6727abb2fbb7058e9074b050b38f6e484fb8a8a9c4b3389e9"
+        },
+        {
+          "scope": "library",
+          "path": "runtime/rendering/raster-resolution/quality.js",
+          "sha256": "8f6c3e3e4afa6aa3ed158e52f6e57007b79e6dc4f3672d27fb2cd28a59d863bd"
+        },
+        {
+          "scope": "library",
+          "path": "specimens/typography/kinetic-editorial-typography/renderer.js",
+          "sha256": "1e4eede8aea0b3b4351ec92a2d180e5a96b9f57fd6f7603c1fba3241ab2d672e"
+        },
+        {
+          "scope": "library",
+          "path": "runtime/state/observable-state/state.js",
+          "sha256": "296b49d93a9af441d85c2908063a6cc4c03354c11a842340e3216bcf4e428cb6"
+        },
+        {
+          "scope": "library",
+          "path": "runtime/parameters/parameter-store/parameters.js",
+          "sha256": "1e76803a41fdd90d5a08a98f2d373c48aa0d2c317cde2f3dc645286bfc2e993e"
+        },
+        {
+          "scope": "library",
+          "path": "runtime/lifecycle/specimen-host/host.js",
+          "sha256": "54cba4c469c9024ea913d31e1f7657d8db21a889777ce264df3b02169cf0dc1a"
+        },
+        {
+          "scope": "library",
+          "path": "runtime/interaction/canvas-space/canvas-space.js",
+          "sha256": "f827cd9a4142ac3f33815fe8314ddaa4d620c6a351cdf445d70dfd733905d8eb"
+        },
+        {
+          "scope": "library",
+          "path": "compositions/presentation/harnesses/editorial-tension/styles/tokens.css",
+          "sha256": "0968cbffc3efda12ca1687c74d4d3cf488f37dc5cbd74eda6b930a69ef100337"
+        },
+        {
+          "scope": "library",
+          "path": "compositions/presentation/harnesses/editorial-tension/styles/components.css",
+          "sha256": "41642cd863d0dcc0d98ac485e478863217644d9a567346fd0d86b8f2626f37d7"
+        },
+        {
+          "scope": "library",
+          "path": "compositions/presentation/harnesses/editorial-tension/styles/layout.css",
+          "sha256": "863076b4c81ac368240515a0f6ecc323e5538d64643ef05b51b33a9537d9386a"
+        },
+        {
+          "scope": "library",
+          "path": "compositions/presentation/harnesses/editorial-tension/harness.js",
+          "sha256": "9939660d0e0e237b22e24b7cd7588d6eb3a40587083956f3b88d62fac281eb82"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/temporal/organic-release/release.js",
+          "sha256": "56b074c6f348b3553e21ca036f60d8e207dcc7c60881caf1b3d929b644d83384"
+        },
+        {
+          "scope": "library",
+          "path": "swatches/motion/organic-release/profile.js",
+          "sha256": "f631514f72c1745110a58bbece83e43f095b5e8abb5f1e033e6ecbd9c6d6eb12"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/typography/text-phrase-layout/layout.js",
+          "sha256": "d8b9cc50401125c06acf931eac63c10fb279a9c87251bec04f6909aa55e54d40"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/graphs/connected-random-graph/graph.js",
+          "sha256": "36293ff671410621e68143e7f10932bf494c8511eb5e348ffd1990d644365f84"
+        },
+        {
+          "scope": "library",
+          "path": "primitives/graphs/retained-weighted-selection/selection.js",
+          "sha256": "1da9cd7dbc558cd0c3ff05cf381d05985fb731378a095da0e5633a957e8186c2"
+        },
+        {
+          "scope": "library",
+          "path": "specimens/typography/dynamic-textual-cartography/renderer.js",
+          "sha256": "8c5a5d52103b74c35da1c80b313f9fc39c86b20cb7d8118a6227cc3e375834eb"
+        },
+        {
+          "scope": "library",
+          "path": "compositions/presentation/harnesses/compact-mono/styles/tokens.css",
+          "sha256": "b7d8a6c5610679a0bc0e843975cf86135530579836ef1050c6b72e3f724d43da"
+        },
+        {
+          "scope": "library",
+          "path": "compositions/presentation/harnesses/compact-mono/harness.js",
+          "sha256": "3cb82c661b5d4fc66587c7757818f4a9b973c0c8e737d4acb947c2cbc3dbd41f"
+        }
+      ],
+      "bytes": 91139,
+      "sha256": "9fa6c4b08ef3e538a41e5ac7d23b79a422488e40f556d5239ae3bd92aded86e4"
+    },
+    "repeatBuildsIdentical": 5
+  },
+  "browser": {
+    "ghost-spray-typography": {
+      "acceptedPreviewIdentical": true,
+      "pngDimensions": [
+        1814,
+        956
+      ],
+      "previewUnchanged": true,
+      "noPlaybackControl": true,
+      "FreshNativeExportIdentical": true,
+      "errors": [],
+      "networkRequests": []
+    },
+    "spectral-diffusion-typography": {
+      "acceptedPreviewIdentical": true,
+      "pngDimensions": [
+        7240,
+        2480
+      ],
+      "previewUnchanged": true,
+      "noPlaybackControl": true,
+      "errors": [],
+      "networkRequests": []
+    },
+    "striped-extruded-typography": {
+      "acceptedPreviewIdentical": true,
+      "pngDimensions": [
+        4800,
+        3600
+      ],
+      "previewUnchanged": true,
+      "noPlaybackControl": true,
+      "errors": [],
+      "networkRequests": []
+    },
+    "kinetic-editorial-typography": {
+      "acceptedPreviewIdentical": true,
+      "spacePlayback": true,
+      "pauseStable": true,
+      "pngDimensions": [
+        3840,
+        2160
+      ],
+      "previewUnchanged": true,
+      "deterministicReset": true,
+      "errors": [],
+      "networkRequests": []
+    },
+    "dynamic-textual-cartography": {
+      "acceptedPreviewIdentical": true,
+      "spacePlayback": true,
+      "pauseStable": true,
+      "pngDimensions": [
+        3840,
+        2160
+      ],
+      "previewUnchanged": true,
+      "deterministicReset": true,
+      "errors": [],
+      "networkRequests": []
+    }
+  },
+  "mixedBoard": {
+    "twoInstances": true,
+    "focusedInstanceChanged": true,
+    "otherInstanceUnchanged": true,
+    "sharedResourcesOnce": true,
+    "errors": []
+  },
+  "discovery": {
+    "assertionsPassed": 5,
+    "scope": "Assembly metadata mirror"
+  },
+  "limits": [
+    "Private repository not cloned. Exact assembler/resolver at base commit, all 45 executable entrypoints, five descriptors and spectral local adapter recovered and matched. 32 manifest bodies projected from current assembly metadata; 34 non-executable documentation placeholders in local mirror only.",
+    "Browser tests offline Chromium only; default exports tested, not every resolution or parameter combination.",
+    "Ghost Spray intrinsic lattice preserved at 1814×956. No uncalibrated spatial resampling.",
+    "Historical evidence and locked governance are not runtime inputs."
+  ]
+}

@@ -316,7 +316,7 @@ return Object.freeze({
     const doc=stage.ownerDocument,canvas=doc.createElement("canvas");
     canvas.setAttribute("aria-label","Spectral Diffusion Typography");stage.append(canvas);
     const mask=doc.createElement("canvas"),mc=mask.getContext("2d",{willReadFrequently:true});
-    const code=[gaussianBlurFloat32FFT,spatialGaussianDiffusion,createXorshift32].map(f=>f.toString()).join("\n")+"\nconst gaussianBlurFloat32=gaussianBlurFloat32FFT;\n("+spectralHDWorker.toString()+")()";
+    const code=[createGaussianKernel,gaussianBlurFloat32FFT,spatialGaussianDiffusion,createXorshift32].map(f=>f.toString()).join("\n")+"\nconst gaussianBlurFloat32=gaussianBlurFloat32FFT;\n("+spectralHDWorker.toString()+")()";
     const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
     let worker;try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
     let active=null,pending=null,queue=[],serial=0,latest=null,disposed=false,failed=null,lastKey="",epoch=0;

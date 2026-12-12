@@ -1,0 +1,36 @@
+{
+  "title": "Consolidation — mixed specimen board",
+  "presentation": {
+    "resource": "composition.presentation.board.grid",
+    "options": {
+      "columns": 2
+    }
+  },
+  "items": [
+    {
+      "specimen": "specimen.typography.kinetic-editorial-typography",
+      "label": "Kinetic",
+      "presentation": {
+        "resource": "composition.presentation.harness.editorial-tension",
+        "mode": "studio",
+        "options": {
+          "title": "Kinetic",
+          "artBackground": "#f0f0ee"
+        }
+      }
+    },
+    {
+      "specimen": "specimen.typography.dynamic-textual-cartography",
+      "label": "Cartography",
+      "presentation": {
+        "resource": "composition.presentation.harness.compact-mono",
+        "mode": "studio",
+        "options": {
+          "title": "Cartography",
+          "theme": "light",
+          "artBackground": "#000"
+        }
+      }
+    }
+  ]
+}

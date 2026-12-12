@@ -2,6 +2,8 @@
  * Derived from intelligence-stable-glyphs.html. No frame arrays, harness or clock implementation.
  */
 const kineticEditorialTypography=(()=>{
+// Native vector/text antialiasing; bounded playback pixel budget.
+const quality=createRasterResolutionPolicy(960,540,{previewScale:2,previewSamples:1,exportScales:[2,4,6],exportSamples:1,defaultExport:4});
 const SPEC={"duration":2.625,"fps":24,"width":960,"height":540,"grid":{"left":28,"right":932,"top":90,"row":80,"capHeight":59},"words":{"a":{"text":"A","x":28,"row":0,"start":0,"rate":24},"new":{"text":"NEW","x":932,"align":"right","row":0,"start":0.1675,"rate":8},"intelligence":{"text":"INTELLIGENCE","x":374,"row":1,"start":0.10118,"rate":20.125,"scramble":true,"lock":0.105},"has":{"text":"HAS","x":28,"row":2,"start":0.20917,"rate":16},"learned":{"text":"LEARNED","x":264,"row":2,"start":0.00083,"rate":12},"to":{"text":"TO","x":28,"row":3,"start":0.0425,"rate":6},"read":{"text":"READ","x":410,"row":3,"start":0.30781,"rate":6.625,"scramble":true,"lock":0.145},"too":{"text":"TOO","x":932,"align":"right","row":3,"start":0.08417,"rate":6}},"wave":{"intelligence":{"start":0.29,"speed":690,"width":534},"read":{"start":0.79,"speed":435,"width":525}},"eye":{"shape":[0.638147,0.808907,0.354864,0.797902,0.293218,0.517723,0.176153,0.328283],"x":202,"row":1,"width":102,"height":60,"recoil":[0.1596124997174292,12.129850252059823,0.25026001442232587,4.840138020920998,20.877565339518014],"fixations":[[0.333,0.417,0.37],[0.583,0.667,0.64],[0.833,0.917,0.492],[1.292,1.375,0.332],[1.792,1.917,0.631],[2.417,2.5,0.495]]},"seed":412,"motion":{"a":[[0,0,57,79,6,"attack"],[0.146,0,174,186,5.35],[0.521,0,26,27,12]],"learned":[[0.035,1,328,364,4.38],[0.146,2,254,267,4.45]],"to":[[0.075,2,96,107,10.07],[0.229,3,25,30,4.94]],"intelligence":[[0.12,2,452,491,6.67],[0.313,1,356,375,3.47]],"has":[[0.24,1,3,31,4.95],[0.646,2,null,31,4.95]],"new":[[0.2,1,693,701,12],[0.313,2,808,813,5],[0.479,0,616,619,5],[0.646,0,743,744,6]],"too":[[0.12,3,733,758,4.86]],"read":[[0.325,3,262,290,7],[0.479,3,397,416,3.27]]},"arrow":{"start":0.25,"from":158.8525966190719,"to":244.78996611855732,"rate":5.933251658108219,"attack":0.04706300226026409},"camera":{"start":2.375,"end":2.625,"amount":0.028,"power":2.7}};
 const wordLimits={a:59,new:186,intelligence:558,has:164,learned:366,to:109,read:212,too:173};
 const parameters=[
@@ -91,15 +93,15 @@ const parameters=[
     "default": true,
     "group": "Material"
   }
-];
+,createRasterExportParameter(quality)];
 return Object.freeze({
   parameters,
   timeline:{duration:SPEC.duration,seekable:true,loop:true},
   exports:["png"],
   create({stage,signal,invalidate}){
     const canvas=stage.ownerDocument.createElement("canvas");
-    canvas.width=1920;canvas.height=1080;canvas.setAttribute("aria-label","Kinetic Editorial Typography");
-    stage.append(canvas);
+    canvas.setAttribute("aria-label","Kinetic Editorial Typography");stage.append(canvas);
+    function targetEngine(canvas){
     const ctx=canvas.getContext("2d",{alpha:false});
     const {clamp,lerp,ease,attackResponse}=analyticMotion;
     const {reveal}=seededCharacterResolution;
@@ -210,7 +212,7 @@ function footer(t){
 function render({parameters,time:t}){
   p={...parameters,bg:validColor(parameters.bg,'#f0f0ee'),ink:validColor(parameters.ink,'#1b1b19')};
   const time=clamp(t,0,SPEC.duration-1/240);
-  ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle=p.bg;ctx.fillRect(0,0,960,540);
+  const S=canvas.width/960;ctx.setTransform(S,0,0,S,0,0);ctx.fillStyle=p.bg;ctx.fillRect(0,0,960,540);
   // Single camera transformation instead of modifying every object's bounds.
   const c=SPEC.camera,zoom=1-c.amount*Math.pow(clamp((time-c.start)/(c.end-c.start)),c.power);
   ctx.translate(480,270);ctx.scale(zoom,zoom);ctx.translate(-480,-270);
@@ -219,11 +221,20 @@ function render({parameters,time:t}){
   if(p.symbols){eye(time);arrow(time);footer(time)}
 }
 
-    stage.ownerDocument.fonts?.ready.then(()=>{if(!signal.aborted){fontCache.clear();clear();invalidate();}});
-    return {render,export(format){
+return {render,fontChanged(){fontCache.clear();clear();},dispose(){fontCache.clear();clear();}};
+    }
+    const preview=targetEngine(canvas);
+    const hd=createRasterRenderPipeline({canvas,policy:quality,draw(target,frame){
+      if(target===canvas)return preview.render(frame);
+      const engine=targetEngine(target);
+      try{return engine.render(frame);}finally{engine.dispose();}
+    }});
+    let latest=null;
+    stage.ownerDocument.fonts?.ready.then(()=>{if(!signal.aborted){preview.fontChanged();invalidate();}});
+    return {render(frame){latest=frame;hd.renderPreview(frame);},export(format){
       if(format!=="png")throw Error("Unsupported export format");
-      return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("PNG export failed")),"image/png"));
-    },dispose(){fontCache.clear();clear();}};
+      return hd.exportPNG(latest,latest.parameters.exportResolution);
+    },dispose(){preview.dispose();canvas.width=canvas.height=0;latest=null;}};
   }
 });
 })();

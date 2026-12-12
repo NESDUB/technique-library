@@ -114,3 +114,7 @@ Finish with `handoff clear` and commit the deletion, or explicitly relay on the 
 | `src/schema/geometry.ts`, `tests/laws/` | Minimal starter contract & zero-dep mathematical laws | `tests/` 🔒 |
 
 "Locked" means agents need your authorization (given in the conversation counts) to edit it. Nothing enforces it mechanically.
+
+## Consolidated library
+
+The five canonical cases are Kinetic Editorial Typography, Dynamic Textual Cartography, Spectral Diffusion Typography, Ghost Spray Typography and Striped Extruded Typography. Particle Advection remains excluded. Search and inspect through `python3 tools/library.py search` and `python3 tools/library.py inspect <resource-id>`. See [Phase 11 consolidation](CONSOLIDATION.md) for changes, reproducible smoke checks and evidence limits. The gallery remains outside the current implementation.

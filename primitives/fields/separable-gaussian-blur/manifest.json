@@ -30,5 +30,5 @@
   },
   "dependencies": [],
   "status": "implementation-present",
-  "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records. Revised Phase 10D: 18 direct/FFT comparisons matched Float32 results."
+  "evidence": "Phase 10A original extraction and Phase 10B compatible extension; see both case records. Revised Phase 10D: 18 direct/FFT comparisons matched Float32 results. Phase 11: 144 direct and FFT old/new configurations matched exactly at Float32 output."
 }

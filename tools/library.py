@@ -163,11 +163,53 @@ def check(root=ROOT):
     return len(json.loads(expected)["resources"])
 
 
+
+def search_resources(query="", *, kind=None, domain=None, root=ROOT):
+    """Deterministic AND-term search; exact IDs and names rank first."""
+    import re
+
+    def normalize(value):
+        return " ".join(re.findall(r"[^\W_]+", value.casefold()))
+
+    terms = normalize(query).split()
+    results = []
+    for record in generate(root)["resources"]:
+        if kind and record["kind"] != kind:
+            continue
+        if domain and record["domain"] != domain:
+            continue
+        headline = normalize(record["id"] + " " + record["name"])
+        facets = normalize(" ".join([record["kind"], record["domain"], *record["tags"]]))
+        description = normalize(record["applicability"])
+        if not all(term in headline or term in facets or term in description for term in terms):
+            continue
+        exact = query.casefold() in (record["id"].casefold(), record["name"].casefold())
+        score = sum(8 * (term in headline) + 4 * (term in facets) + (term in description)
+                    for term in terms)
+        summary = {key: record[key] for key in
+                   ("id", "name", "kind", "domain", "applicability", "path", "status")}
+        results.append((not exact, -score, record["id"], summary))
+    return [item[3] for item in sorted(results, key=lambda item: item[:3])]
+
+
+def inspect_resource(key, root=ROOT):
+    """Return the owning record and dependency-first plan without execution."""
+    records = {record["id"]: record for record in generate(root)["resources"]}
+    require(key in records, f"Unknown resource: {key}")
+    return {"resource": records[key], "plan": resolve(root, [key])}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("generate")
     sub.add_parser("check")
+    search = sub.add_parser("search")
+    search.add_argument("query", nargs="?", default="")
+    search.add_argument("--kind", choices=sorted(KINDS))
+    search.add_argument("--domain")
+    inspect = sub.add_parser("inspect")
+    inspect.add_argument("id")
     plan = sub.add_parser("resolve")
     plan.add_argument("ids", nargs="*")
     plan.add_argument("--project", type=Path)
@@ -178,6 +220,10 @@ def main():
         print(f"Generated {len(catalog['resources'])} resources")
     elif args.action == "check":
         print(f"Catalog OK: {check()} resources")
+    elif args.action == "search":
+        print(serialize(search_resources(args.query, kind=args.kind, domain=args.domain)), end="")
+    elif args.action == "inspect":
+        print(serialize(inspect_resource(args.id)), end="")
     else:
         print(serialize(resolve(requested=args.ids, project_file=args.project)), end="")
 

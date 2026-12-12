@@ -1,30 +1,12 @@
 {
   "schema_version": "1.0",
-  "capability_id": "CAP-5",
-  "grounded_in_commit": "5b2c21d93e63f66a65ce60677ec38005a612eec0",
-  "architecture_notes": [
-    "Owner authorized Phase 10B after accepting the clustered-deposition reconstruction and explicitly stopping further speculative research.",
-    "Ghost Spray Typography is the canonical subject identity; prior experiments remain evidence.",
-    "Phase 10A delivered; current frontier covers Ghost Spray only. Further legacy projects remain outside the current pass."
-  ],
+  "capability_id": null,
+  "grounded_in_commit": "211ec01bb00ed3dc9fa07ea7d1da65d2b4e517f6",
+  "architecture_notes": [],
   "seams": {
-    "load_bearing": [
-      "Preserve the accepted model and calibrated defaults; do not reopen mechanism research.",
-      "Keep reusable algorithms separate from calibration, subject geometry and presentation.",
-      "Static specimen owns canvas, worker and request queue; no forced timeline.",
-      "Historical implementations are provenance, not executable dependencies."
-    ],
-    "provisional": [
-      "Shared Gaussian operator supports independent axis sigmas; preserve isotropic default behavior.",
-      "Whole-run glyph fitting coexists with the established per-character strategy.",
-      "Installed font metrics and approximate finite-edge expectation remain limitations."
-    ]
+    "load_bearing": [],
+    "provisional": []
   },
-  "done_predicates": [
-    "Preserve historical evidence and document the MFPRE stopping decision.",
-    "Integrate Ghost Spray through canonical primitive, swatch, specimen and case manifests and assembly descriptor.",
-    "Exercise behavior-preserving migration against accepted renderer; report test and environment scope honestly.",
-    "Deliver on existing review branch without writing main."
-  ],
+  "done_predicates": [],
   "open_realizations": []
 }

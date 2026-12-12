@@ -26,4 +26,8 @@ From the library root:
 python3 tools/assemble.py --spec case-studies/kinetic-editorial-typography/showcase.json --output dist/kinetic-editorial-typography.html --report
 ```
 
-Change only the presentation selection to generate another variant. See the specimen README for limitations including font fallback and differences in the standardized controls. Browser regression compares the assembled specimen with the historical stable-glyph snapshot, not with the original footage as a pixel-perfect reproduction. 
+Change only the presentation selection to generate another variant. See the specimen README for limitations including font fallback and differences in the standardized controls. Browser regression compares the assembled specimen with the historical stable-glyph snapshot, not with the original footage as a pixel-perfect reproduction.
+
+## Phase 11 consolidation
+
+Phase 11: the shared HD raster pipeline retains accepted 1920×1080 live playback and independently evaluates the current frame for PNG at 1920×1080, 3840×2160 (default), or 5760×3240. Native Canvas text/stroke coverage is appropriate to the analytic geometry. Export owns a target-local engine and does not change playback state or preview. See [consolidation results](../../tools/tests/phase11-consolidation-results.json) for testing scope. Historical evidence remains tied to its original revision.

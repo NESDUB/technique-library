@@ -29,3 +29,7 @@ The [HD rendering baseline](../../schemas/rendering-quality.md) now uses this ac
 ## Shared HD baseline follow-up
 
 The common resolution selector and preview/export evaluation now reside in the raster-resolution runtime. Eleven additional local offline Chromium fixture checks passed, including pixel-identical approved preview and 4800×3600 PNG, independent output dimensions, fresh export evaluation, sample descriptors, temporary canvas release after success and failure, asynchronous draw completion, standard parameter and no observed JS errors. This fixture compared exact source modules, not a new full repository assembly run.
+
+## Phase 11 consolidation
+
+Phase 11: the existing shared HD pipeline remains unchanged. The canonical showcase was assembled and tested together with the other four specimens. See [consolidation results](../../tools/tests/phase11-consolidation-results.json) for testing scope. Historical evidence remains tied to its original revision.
