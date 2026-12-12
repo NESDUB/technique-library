@@ -1,0 +1,3 @@
+# Fixed-Screen Halftone
+
+renderFixedScreenHalftone(config,options,scale) returns width, height and RGBA Uint8ClampedArray. Supply the documented subject config shape: size, basis (nx,ny,tx,ty,u,v,amplitudeU,amplitudeV), carrier, width, screen pitch and origin, monotone drive input/output, radial coefficients, background and ink. Options control warp, pitch, width, gain, dot radius, grain and seed; use positive pitch/width/dot and positive integer scale. The keyed spatial hash and logical grain preserve the accepted rendering; no reference pixels or per-dot intensity table. Nearest-site radial support and sample budget are bounded by the caller.

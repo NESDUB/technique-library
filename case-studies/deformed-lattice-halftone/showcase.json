@@ -1,0 +1,20 @@
+{
+  "title": "Deformed Lattice Halftone",
+  "specimen": "specimen.fields.deformed-lattice-halftone",
+  "presentation": {
+    "resource": "composition.presentation.harness.editorial-tension",
+    "mode": "studio",
+    "options": {
+      "title": "Deformed Lattice Halftone",
+      "kicker": "06 / VISUAL CASE STUDY",
+      "footer": "FIXED SCREEN · STATIC FIELD · HD PNG",
+      "artBackground": "#171c1a",
+      "fit": "contain",
+      "filename": "deformed-lattice-halftone",
+      "details": {
+        "title": "Rendering model",
+        "text": "Two continuous fitted phase fields sampled by a stationary dot lattice. Seeded radial optical response. Static MFPRE admission; motion is intentionally deferred."
+      }
+    }
+  }
+}

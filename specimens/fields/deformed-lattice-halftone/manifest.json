@@ -1,0 +1,41 @@
+{
+  "id": "specimen.fields.deformed-lattice-halftone",
+  "name": "Deformed Lattice Halftone",
+  "kind": "specimen",
+  "domain": "fields",
+  "tags": [
+    "fields",
+    "halftone",
+    "static"
+  ],
+  "path": "specimens/fields/deformed-lattice-halftone/README.md",
+  "entrypoints": [
+    {
+      "path": "specimens/fields/deformed-lattice-halftone/calibration.js",
+      "runtime": "Browser JavaScript"
+    },
+    {
+      "path": "specimens/fields/deformed-lattice-halftone/renderer.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Owner-accepted static deformed luminous grid with editable field and optical material.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/deformed-lattice-halftone/experiments/accepted-static-showcase.html",
+    "source_sha256": "7f23bed4440e84483b213604b8d288de1d20914ee4f97ee50422ba2d6fdd53f4",
+    "cases": [
+      "case-study.visual.deformed-lattice-halftone"
+    ]
+  },
+  "dependencies": [
+    "primitive.fields.fixed-screen-halftone",
+    "runtime.rendering.raster-resolution"
+  ],
+  "status": "implementation-present",
+  "evidence": "Owner-accepted static reconstruction; four exact numerical comparisons with the original evaluator; see case.",
+  "browser": {
+    "role": "specimen",
+    "symbol": "deformedLatticeHalftone"
+  }
+}

@@ -4,6 +4,29 @@
   "generated_from": "resource manifests",
   "resources": [
     {
+      "id": "case-study.visual.deformed-lattice-halftone",
+      "name": "Deformed Lattice Halftone",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [
+        "visual",
+        "halftone",
+        "static"
+      ],
+      "path": "case-studies/deformed-lattice-halftone/README.md",
+      "entrypoints": [],
+      "applicability": "Document the accepted still-image MFPRE investigation and static admission.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/deformed-lattice-halftone/experiments/accepted-static-showcase.html",
+        "source_sha256": "7f23bed4440e84483b213604b8d288de1d20914ee4f97ee50422ba2d6fdd53f4",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Owner-accepted static reconstruction; four exact numerical comparisons with the original evaluator; see case."
+    },
+    {
       "id": "case-study.visual.dynamic-textual-cartography",
       "name": "Dynamic Textual Cartography",
       "kind": "case-study",
@@ -398,6 +421,69 @@
       "evidence": "Phase 10B migration; see case documentation and preserved experiment measurements."
     },
     {
+      "id": "primitive.fields.fixed-screen-halftone",
+      "name": "Fixed-Screen Halftone",
+      "kind": "primitive",
+      "domain": "fields",
+      "tags": [
+        "fields",
+        "halftone",
+        "static"
+      ],
+      "path": "primitives/fields/fixed-screen-halftone/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/fields/fixed-screen-halftone/render.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Sample a continuously deformed phase field on a fixed Cartesian dot lattice and evaluate radial optical coverage.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/deformed-lattice-halftone/experiments/accepted-static-showcase.html",
+        "source_sha256": "7f23bed4440e84483b213604b8d288de1d20914ee4f97ee50422ba2d6fdd53f4",
+        "cases": [
+          "case-study.visual.deformed-lattice-halftone"
+        ]
+      },
+      "dependencies": [
+        "primitive.fields.tensor-product-cubic-spline",
+        "primitive.fields.periodic-grid-response"
+      ],
+      "status": "implementation-present",
+      "evidence": "Owner-accepted static reconstruction; four exact numerical comparisons with the original evaluator; see case."
+    },
+    {
+      "id": "primitive.fields.periodic-grid-response",
+      "name": "Periodic Grid Response",
+      "kind": "primitive",
+      "domain": "fields",
+      "tags": [
+        "fields",
+        "halftone",
+        "static"
+      ],
+      "path": "primitives/fields/periodic-grid-response/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/fields/periodic-grid-response/response.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Evaluate two smooth periodic line carriers with a union response at their intersections.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/deformed-lattice-halftone/experiments/accepted-static-showcase.html",
+        "source_sha256": "7f23bed4440e84483b213604b8d288de1d20914ee4f97ee50422ba2d6fdd53f4",
+        "cases": [
+          "case-study.visual.deformed-lattice-halftone"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Owner-accepted static reconstruction; four exact numerical comparisons with the original evaluator; see case."
+    },
+    {
       "id": "primitive.fields.separable-gaussian-blur",
       "name": "Separable Gaussian Blur",
       "kind": "primitive",
@@ -461,6 +547,36 @@
       ],
       "status": "implementation-present",
       "evidence": "Phase 10A migration; see case record."
+    },
+    {
+      "id": "primitive.fields.tensor-product-cubic-spline",
+      "name": "Tensor-Product Cubic Spline",
+      "kind": "primitive",
+      "domain": "fields",
+      "tags": [
+        "fields",
+        "halftone",
+        "static"
+      ],
+      "path": "primitives/fields/tensor-product-cubic-spline/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/fields/tensor-product-cubic-spline/spline.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Evaluate continuous cubic spline fields from control coefficients.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/deformed-lattice-halftone/experiments/accepted-static-showcase.html",
+        "source_sha256": "7f23bed4440e84483b213604b8d288de1d20914ee4f97ee50422ba2d6fdd53f4",
+        "cases": [
+          "case-study.visual.deformed-lattice-halftone"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Owner-accepted static reconstruction; four exact numerical comparisons with the original evaluator; see case."
     },
     {
       "id": "primitive.geometry.power-lens",
@@ -1020,6 +1136,47 @@
       "dependencies": [],
       "status": "implementation-present",
       "evidence": "Executable service; see runtime contract and test instructions."
+    },
+    {
+      "id": "specimen.fields.deformed-lattice-halftone",
+      "name": "Deformed Lattice Halftone",
+      "kind": "specimen",
+      "domain": "fields",
+      "tags": [
+        "fields",
+        "halftone",
+        "static"
+      ],
+      "path": "specimens/fields/deformed-lattice-halftone/README.md",
+      "entrypoints": [
+        {
+          "path": "specimens/fields/deformed-lattice-halftone/calibration.js",
+          "runtime": "Browser JavaScript"
+        },
+        {
+          "path": "specimens/fields/deformed-lattice-halftone/renderer.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Owner-accepted static deformed luminous grid with editable field and optical material.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/deformed-lattice-halftone/experiments/accepted-static-showcase.html",
+        "source_sha256": "7f23bed4440e84483b213604b8d288de1d20914ee4f97ee50422ba2d6fdd53f4",
+        "cases": [
+          "case-study.visual.deformed-lattice-halftone"
+        ]
+      },
+      "dependencies": [
+        "primitive.fields.fixed-screen-halftone",
+        "runtime.rendering.raster-resolution"
+      ],
+      "status": "implementation-present",
+      "evidence": "Owner-accepted static reconstruction; four exact numerical comparisons with the original evaluator; see case.",
+      "browser": {
+        "role": "specimen",
+        "symbol": "deformedLatticeHalftone"
+      }
     },
     {
       "id": "specimen.typography.dynamic-textual-cartography",

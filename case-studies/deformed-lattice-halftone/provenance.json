@@ -1,6 +1,6 @@
 {
   "subject": "Deformed Lattice Halftone",
-  "state": "accepted-static-pending-package-integration",
+  "state": "accepted-static-integrated",
   "source": {
     "filename": "image(7).webp",
     "dimensions": [
@@ -8,7 +8,7 @@
       1268
     ],
     "sha256": "4111c309f634128aea3b2a565672b22730100fbb530f11d36da94ab94b9518e8",
-    "storage": "original conversation/local evidence; not copied into this commit"
+    "storage": "Original conversation and local static-admission evidence archive; binary reference not committed"
   },
   "accepted": {
     "path": "experiments/accepted-static-showcase.html",
@@ -16,7 +16,7 @@
     "git_blob": "0b50b970b39c1c382f65fea16954acec3f821c4b"
   },
   "motion": "deferred; no temporal reference",
-  "proposedIds": {
+  "canonicalIds": {
     "case": "case-study.visual.deformed-lattice-halftone",
     "specimen": "specimen.fields.deformed-lattice-halftone"
   }

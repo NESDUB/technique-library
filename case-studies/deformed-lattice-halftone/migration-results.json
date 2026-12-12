@@ -1,0 +1,39 @@
+{
+  "baseCommit": "dfc7eb5adb07e08918b344ba3c9d0dd372efa226",
+  "numerical": {
+    "cases": 4,
+    "exactRGBA": 4
+  },
+  "browser": {
+    "Accepted preview pixel identity": true,
+    "Preview dimensions": [
+      1470,
+      2536
+    ],
+    "No Play control": true,
+    "Accepted maximum export pixel identity": true,
+    "Export leaves preview unchanged": true,
+    "Deformation changes output": true,
+    "Deterministic reset": true,
+    "No HTTP requests": true,
+    "No JavaScript errors": true
+  },
+  "gallery": {
+    "Gallery discovers specimen": true,
+    "Default worker preview": true,
+    "No playback control": true,
+    "Alternate presentation mounts": true,
+    "No page errors": true
+  },
+  "galleryBuild": {
+    "resources": 51,
+    "specimens": 6,
+    "variants": 31
+  },
+  "scope": "Offline Chromium and existing Phase 11/12 local assembly mirror; some prior resource metadata and prose are projected. New resources use actual source and manifests.",
+  "limitations": [
+    "No full checkout or cross-browser regression",
+    "No temporal inference",
+    "Not pixel-identical to the original reference; exact comparisons are against the owner-accepted procedural artifact."
+  ]
+}

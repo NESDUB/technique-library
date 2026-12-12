@@ -1,0 +1,23 @@
+{
+  "id": "case-study.visual.deformed-lattice-halftone",
+  "name": "Deformed Lattice Halftone",
+  "kind": "case-study",
+  "domain": "visual",
+  "tags": [
+    "visual",
+    "halftone",
+    "static"
+  ],
+  "path": "case-studies/deformed-lattice-halftone/README.md",
+  "entrypoints": [],
+  "applicability": "Document the accepted still-image MFPRE investigation and static admission.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/deformed-lattice-halftone/experiments/accepted-static-showcase.html",
+    "source_sha256": "7f23bed4440e84483b213604b8d288de1d20914ee4f97ee50422ba2d6fdd53f4",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Owner-accepted static reconstruction; four exact numerical comparisons with the original evaluator; see case."
+}

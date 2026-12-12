@@ -1,0 +1,23 @@
+{
+  "case": "case-study.visual.deformed-lattice-halftone",
+  "specimen": "specimen.fields.deformed-lattice-halftone",
+  "resources": [
+    {
+      "id": "primitive.fields.tensor-product-cubic-spline",
+      "role": "Evaluate continuous cubic spline fields from control coefficients."
+    },
+    {
+      "id": "primitive.fields.periodic-grid-response",
+      "role": "Evaluate two smooth periodic line carriers with a union response at their intersections."
+    },
+    {
+      "id": "primitive.fields.fixed-screen-halftone",
+      "role": "Sample a continuously deformed phase field on a fixed Cartesian dot lattice and evaluate radial optical coverage."
+    },
+    {
+      "id": "runtime.rendering.raster-resolution",
+      "role": "Shared HD pipeline"
+    }
+  ],
+  "showcase": "showcase.json"
+}

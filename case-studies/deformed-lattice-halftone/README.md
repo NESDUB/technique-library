@@ -1,6 +1,6 @@
 # Deformed Lattice Halftone
 
-**Scope:** Static procedural reconstruction. Owner accepted the visual result. Canonical package integration pending. Animation intentionally excluded.
+**Scope:** Static procedural reconstruction. Owner accepted the visual result. Canonical static specimen integrated. Animation intentionally excluded.
 
 ## Visual subject
 
@@ -16,7 +16,7 @@ The earlier 11 × 18 joint field fit reduced the regularized normalized envelope
 
 ## Accepted implementation and evidence
 
-[Accepted standalone HTML](experiments/accepted-static-showcase.html) is preserved byte-for-byte. It provides editable deformation, dot pitch, line width, intensity, dot radius, grain and seed. The worker evaluates a continuous field and the optical dot response on the requested raster grid. Prior offline Chromium tests observed a 1470 × 2536 preview, a fresh 2940 × 5072 PNG export, deformation control, deterministic reset, unchanged preview after export and no page errors. The accepted artifact has its own provisional controls and export orchestration; it is not yet migrated to the canonical host or HD helper.
+[Accepted standalone HTML](experiments/accepted-static-showcase.html) is preserved byte-for-byte. It provides editable deformation, dot pitch, line width, intensity, dot radius, grain and seed. The worker evaluates a continuous field and the optical dot response on the requested raster grid. Prior offline Chromium tests observed a 1470 × 2536 preview, a fresh 2940 × 5072 PNG export, deformation control, deterministic reset, unchanged preview after export and no page errors. The historical artifact retains its provisional controls and export orchestration; the canonical specimen now uses the shared host and HD helper.
 
 The still reference and comparison are held in the original conversation/local evidence bundle. See provenance.json for source identity; no binary reference has been copied into this commit. These assets are evidence, not runtime dependencies.
 
@@ -28,9 +28,21 @@ The subject slug is deformed-lattice-halftone. Use the established subject-centr
 - Full-subject specimen: specimen.fields.deformed-lattice-halftone
 - Showcase: deformed-lattice-halftone.html
 
-The planned specimen package is specimens/fields/deformed-lattice-halftone/. Use the existing manifest, lifecycle and assembly conventions. Candidate reusable responsibilities are tensor-product spline evaluation, periodic field-to-grid response and fixed-screen optical sampling. A luminous-dot material profile may be a reusable swatch if its independent applicability is demonstrated. Do not automatically promote every helper: keep fitted field coefficients, spatial amplitudes and reference-specific response settings as subject calibration. Reuse existing randomness and rendering infrastructure only where compatible with the accepted visual behavior; preserve the accepted algorithm if substituting a different RNG would alter it.
+The canonical specimen package is specimens/fields/deformed-lattice-halftone/. Use the existing manifest, lifecycle and assembly conventions. Candidate reusable responsibilities are tensor-product spline evaluation, periodic field-to-grid response and fixed-screen optical sampling. A luminous-dot material profile may be a reusable swatch if its independent applicability is demonstrated. Do not automatically promote every helper: keep fitted field coefficients, spatial amplitudes and reference-specific response settings as subject calibration. Reuse existing randomness and rendering infrastructure only where compatible with the accepted visual behavior; preserve the accepted algorithm if substituting a different RNG would alter it.
 
-The next package migration must preserve accepted appearance and controls, use runtime.rendering.raster-resolution with a documented bounded resolution profile appropriate to the 735 × 1268 logical domain, use instance-scoped worker and export state, supply a static definition without timeline, and assemble through the existing presentation system. Register actual packages only after they exist; regenerate the catalog from manifests. The gallery consumes the resulting canonical case descriptor rather than a second implementation.
+The executable package consumes three canonical primitives: tensor-product cubic spline evaluation, periodic grid response, and fixed-screen halftone rendering. The original keyed spatial hash and radial material law are preserved inside the fixed-screen renderer; the fitted coefficients and transfer profile remain subject calibration, not a promoted swatch. All seven static parameters are available through the shared host. Preview and export use the canonical raster pipeline with the explicitly bounded native optical sampling profile (2× preview, 2×/3×/4× PNG output, one analytic radial sample per output pixel). Per-mount workers coalesce previews, preserve export snapshots, and release resources on disposal. No timeline dependency is declared.
+
+## Integration evidence
+
+See [migration-results.json](migration-results.json). Four numerical tests matched the original evaluator's RGBA bytes exactly, including the accepted preview and maximum PNG size. Offline Chromium comparisons also confirmed identical preview and maximum-export pixels, deformation control, deterministic reset, unchanged preview during export, no playback control, no HTTP requests and no page errors. Gallery generation produced six specimens and 31 presentation configurations; the new specimen's default and alternate presentations mounted successfully. Tests used the existing local assembly mirror, not a complete private checkout. Existing descriptive metadata was partially projected in the mirror; the new resource source and manifests were actual files. Full-checkout and cross-browser tests remain unexecuted. Pixel identity refers to the owner-accepted procedural artifact, not the original reference.
+
+Build the specimen with:
+
+```sh
+python3 tools/assemble.py --spec case-studies/deformed-lattice-halftone/showcase.json --output dist/deformed-lattice-halftone.html --report
+```
+
+The existing gallery automatically consumes this descriptor when rebuilt with `python3 gallery/build.py`.
 
 ## Motion intentionally deferred
 

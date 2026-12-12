@@ -21,6 +21,6 @@ Phase 10B: [Ghost Spray Typography](ghost-spray-typography/README.md) preserves 
 
 Phase 10C: [Striped Extruded Typography](striped-extruded-typography/README.md) preserves the RGI investigation and owner-approved annotation-free HD renderer, with both reference and calibration histories.
 
-## Accepted static investigation awaiting package integration
+## Static admission
 
-[Deformed Lattice Halftone](deformed-lattice-halftone/README.md) is the owner-accepted static MFPRE reconstruction and worked example of the [Motion Inference Boundary](../methodologies/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/motion-inference-boundary.md). Its accepted standalone HTML is preserved in the case. The canonical executable resource manifests and shared-runtime migration are pending; do not treat the staged case as a registered specimen yet.
+[Deformed Lattice Halftone](deformed-lattice-halftone/README.md) is the owner-accepted static MFPRE reconstruction and worked example of the [Motion Inference Boundary](../methodologies/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/motion-inference-boundary.md). Its accepted standalone HTML is preserved in the case. The canonical specimen, three reusable primitives and shared-runtime migration are integrated; the case is discoverable in the gallery. Animation remains intentionally excluded.

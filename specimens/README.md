@@ -16,8 +16,10 @@ The [HD rendering baseline](../schemas/rendering-quality.md) applies by default 
 
 ## Consolidated baseline
 
-All five canonical visual specimens consume the shared raster pipeline. The two animations retain 1920×1080 preview with independent up to 5760×3240 PNG; Spectral Diffusion and Striped Extruded Typography retain their approved HD policies. Ghost Spray explicitly preserves its intrinsic particle lattice and freshly evaluates native-size export. See [Phase 11 report](../CONSOLIDATION.md).
+All six canonical visual specimens consume the shared raster pipeline. The two animations retain 1920×1080 preview with independent up to 5760×3240 PNG; Spectral Diffusion and Striped Extruded Typography retain their approved HD policies. Ghost Spray explicitly preserves its intrinsic particle lattice and freshly evaluates native-size export. See [Phase 11 report](../CONSOLIDATION.md).
 
 ## Static-first admission
 
 A static specimen can be complete without any temporal capability. See the [Motion Inference Boundary](../methodologies/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/motion-inference-boundary.md). Static parameter exploration and independent HD exports remain supported; omit timeline and motion recipes unless a separately justified motion scope applies.
+
+[Deformed Lattice Halftone](fields/deformed-lattice-halftone/README.md) is the static-first worked example: two spline carriers, fixed optical sampling, independent 2940 × 5072 PNG output, and no timeline.
