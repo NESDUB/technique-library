@@ -1,0 +1,11 @@
+{
+  "case": "case-study.visual.morphogenic-lattice",
+  "specimen": "specimen.typography.morphogenic-lattice",
+  "resources": [
+    {
+      "id": "primitive.fields.morphogenic-lattice",
+      "role": "Generate rounded vector lattice from sampled mask."
+    }
+  ],
+  "showcase": "showcase.json"
+}

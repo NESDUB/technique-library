@@ -91,6 +91,30 @@
       "evidence": "Original clip metadata and SHA-256; byte-preserved experiment artifacts; see provenance and regression results."
     },
     {
+      "id": "case-study.visual.morphogenic-lattice",
+      "name": "Morphogenic Lattice",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [
+        "procedural",
+        "typography",
+        "static",
+        "vector"
+      ],
+      "path": "case-studies/morphogenic-lattice/README.md",
+      "entrypoints": [],
+      "applicability": "Document the reference investigation, fixed latent SVG and pivot to four original procedural recipes.",
+      "origin": {
+        "type": "original-procedural-synthesis",
+        "source": "case-studies/morphogenic-lattice/experiments/accepted-recipe-studio.html",
+        "source_sha256": "6f1c8ed2d45b175b71e11f393e16137c384ac03e21b1fcecb007eb498ee0bcb9",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Owner accepted the four original aesthetic recipes; reference reconstruction was not accepted."
+    },
+    {
       "id": "case-study.visual.spectral-diffusion-typography",
       "name": "Spectral Diffusion Typography",
       "kind": "case-study",
@@ -452,6 +476,37 @@
       ],
       "status": "implementation-present",
       "evidence": "Owner-accepted static reconstruction; four exact numerical comparisons with the original evaluator; see case."
+    },
+    {
+      "id": "primitive.fields.morphogenic-lattice",
+      "name": "Morphogenic Lattice Carrier",
+      "kind": "primitive",
+      "domain": "fields",
+      "tags": [
+        "procedural",
+        "typography",
+        "static",
+        "vector"
+      ],
+      "path": "primitives/fields/morphogenic-lattice/README.md",
+      "entrypoints": [
+        {
+          "path": "primitives/fields/morphogenic-lattice/carrier.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Turn a sampled scalar mask into a staggered, density-modulated, curvature-aware vector lattice with rounded union contours.",
+      "origin": {
+        "type": "original-procedural-synthesis",
+        "source": "case-studies/morphogenic-lattice/experiments/accepted-recipe-studio.html",
+        "source_sha256": "6f1c8ed2d45b175b71e11f393e16137c384ac03e21b1fcecb007eb498ee0bcb9",
+        "cases": [
+          "case-study.visual.morphogenic-lattice"
+        ]
+      },
+      "dependencies": [],
+      "status": "implementation-present",
+      "evidence": "Exact extraction: all four accepted recipe path hashes matched in offline Chromium; see case."
     },
     {
       "id": "primitive.fields.periodic-grid-response",
@@ -1300,6 +1355,47 @@
       "browser": {
         "role": "specimen",
         "symbol": "kineticEditorialTypography"
+      }
+    },
+    {
+      "id": "specimen.typography.morphogenic-lattice",
+      "name": "Morphogenic Lattice",
+      "kind": "specimen",
+      "domain": "typography",
+      "tags": [
+        "procedural",
+        "typography",
+        "static",
+        "vector"
+      ],
+      "path": "specimens/typography/morphogenic-lattice/README.md",
+      "entrypoints": [
+        {
+          "path": "specimens/typography/morphogenic-lattice/recipes.js",
+          "runtime": "Browser JavaScript"
+        },
+        {
+          "path": "specimens/typography/morphogenic-lattice/renderer.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Four owner-accepted static aesthetic presets applied to typography; approved smooth-waist 8 and optional text/palette overrides.",
+      "origin": {
+        "type": "original-procedural-synthesis",
+        "source": "case-studies/morphogenic-lattice/experiments/accepted-recipe-studio.html",
+        "source_sha256": "6f1c8ed2d45b175b71e11f393e16137c384ac03e21b1fcecb007eb498ee0bcb9",
+        "cases": [
+          "case-study.visual.morphogenic-lattice"
+        ]
+      },
+      "dependencies": [
+        "primitive.fields.morphogenic-lattice"
+      ],
+      "status": "implementation-present",
+      "evidence": "Four exact SVG path and palette comparisons, alternate glyph, independent instances, disposal and vector export tested in Chromium.",
+      "browser": {
+        "role": "specimen",
+        "symbol": "morphogenicLattice"
       }
     },
     {

@@ -1,0 +1,20 @@
+{
+  "title": "Morphogenic Lattice",
+  "specimen": "specimen.typography.morphogenic-lattice",
+  "presentation": {
+    "resource": "composition.presentation.harness.editorial-tension",
+    "mode": "studio",
+    "options": {
+      "title": "Morphogenic Lattice",
+      "kicker": "VISUAL CASE STUDY",
+      "footer": "FOUR RECIPES · STATIC VECTOR",
+      "artBackground": "#282828",
+      "fit": "contain",
+      "filename": "morphogenic-lattice",
+      "details": {
+        "title": "Generating mechanism",
+        "text": "Staggered mask-driven density and curvature carrier, exact rectangle union, native rounded vector contours. Four original aesthetic presets; not an exact reference reconstruction."
+      }
+    }
+  }
+}

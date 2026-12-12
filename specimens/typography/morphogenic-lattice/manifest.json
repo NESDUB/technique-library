@@ -1,0 +1,41 @@
+{
+  "id": "specimen.typography.morphogenic-lattice",
+  "name": "Morphogenic Lattice",
+  "kind": "specimen",
+  "domain": "typography",
+  "tags": [
+    "procedural",
+    "typography",
+    "static",
+    "vector"
+  ],
+  "path": "specimens/typography/morphogenic-lattice/README.md",
+  "entrypoints": [
+    {
+      "path": "specimens/typography/morphogenic-lattice/recipes.js",
+      "runtime": "Browser JavaScript"
+    },
+    {
+      "path": "specimens/typography/morphogenic-lattice/renderer.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Four owner-accepted static aesthetic presets applied to typography; approved smooth-waist 8 and optional text/palette overrides.",
+  "origin": {
+    "type": "original-procedural-synthesis",
+    "source": "case-studies/morphogenic-lattice/experiments/accepted-recipe-studio.html",
+    "source_sha256": "6f1c8ed2d45b175b71e11f393e16137c384ac03e21b1fcecb007eb498ee0bcb9",
+    "cases": [
+      "case-study.visual.morphogenic-lattice"
+    ]
+  },
+  "dependencies": [
+    "primitive.fields.morphogenic-lattice"
+  ],
+  "status": "implementation-present",
+  "evidence": "Four exact SVG path and palette comparisons, alternate glyph, independent instances, disposal and vector export tested in Chromium.",
+  "browser": {
+    "role": "specimen",
+    "symbol": "morphogenicLattice"
+  }
+}

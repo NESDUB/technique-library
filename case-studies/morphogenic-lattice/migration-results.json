@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-12",
+  "admission": "owner-accepted-original-static-recipes",
+  "sourceSHA256": "6f1c8ed2d45b175b71e11f393e16137c384ac03e21b1fcecb007eb498ee0bcb9",
+  "geometrySHA256": "5ac445390cf767556468125cdb8a774e4cb2c46035663a0096a3de26b66caa54",
+  "acceptedStudioVerification": {
+    "browser": "Chromium offline",
+    "checks": {
+      "Microcell": true,
+      "Open Network": true,
+      "Flow Lattice": true,
+      "Pillar Matrix": true,
+      "alternate_glyph": true,
+      "undo": true,
+      "redo": true,
+      "reset": true,
+      "color_changes_only_palette": true,
+      "svg_export": true,
+      "imported_logo": true
+    },
+    "errors": []
+  },
+  "canonicalDirectAdapterVerification": {
+    "browser": "offline Chromium",
+    "checks": {
+      "Microcell": true,
+      "Open Network": true,
+      "Flow Lattice": true,
+      "Pillar Matrix": true,
+      "alternate": true,
+      "independent": true,
+      "disposed": true,
+      "svgExport": true
+    },
+    "errors": []
+  },
+  "limitations": [
+    "Direct canonical adapter tested; full repository checkout and gallery assembly not executed.",
+    "System font availability affects arbitrary text. Full tuning and uploaded logo input retained in original studio.",
+    "No motion; exact reference reconstruction not accepted."
+  ]
+}

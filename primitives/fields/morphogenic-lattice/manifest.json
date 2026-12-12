@@ -1,0 +1,31 @@
+{
+  "id": "primitive.fields.morphogenic-lattice",
+  "name": "Morphogenic Lattice Carrier",
+  "kind": "primitive",
+  "domain": "fields",
+  "tags": [
+    "procedural",
+    "typography",
+    "static",
+    "vector"
+  ],
+  "path": "primitives/fields/morphogenic-lattice/README.md",
+  "entrypoints": [
+    {
+      "path": "primitives/fields/morphogenic-lattice/carrier.js",
+      "runtime": "Browser JavaScript"
+    }
+  ],
+  "applicability": "Turn a sampled scalar mask into a staggered, density-modulated, curvature-aware vector lattice with rounded union contours.",
+  "origin": {
+    "type": "original-procedural-synthesis",
+    "source": "case-studies/morphogenic-lattice/experiments/accepted-recipe-studio.html",
+    "source_sha256": "6f1c8ed2d45b175b71e11f393e16137c384ac03e21b1fcecb007eb498ee0bcb9",
+    "cases": [
+      "case-study.visual.morphogenic-lattice"
+    ]
+  },
+  "dependencies": [],
+  "status": "implementation-present",
+  "evidence": "Exact extraction: all four accepted recipe path hashes matched in offline Chromium; see case."
+}
