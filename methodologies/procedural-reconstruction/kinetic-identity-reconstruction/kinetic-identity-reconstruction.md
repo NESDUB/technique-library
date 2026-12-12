@@ -25,3 +25,7 @@ Derive reusable, parameterized **animation transition recipes** from these obser
 Do not reproduce motion through recorded per-frame coordinates or excessive hardcoded animation states. Reconstruct the underlying mathematical functions, procedural behaviors, and temporal relationships responsible for the observed motion.
 
 The objective is to reproduce the reference’s **kinetic identity** — not simply where elements appear, but how they arrive, how they respond, when they move, and how they settle.
+
+## Evidence boundary
+
+This methodology reconstructs evidenced motion; it does not prescribe a plausible animation for a still image. Apply the [Motion Inference Boundary and Static-First Admission](../mechanism-first-procedural-reverse-engineering/motion-inference-boundary.md). If temporal evidence is absent or insufficient, limit reconstruction to supported observations and defer unsupported motion recipes.

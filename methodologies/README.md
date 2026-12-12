@@ -40,3 +40,7 @@ An applicable MFPRE audit determines whether a legacy reference-driven implement
 A deterministic operation such as Alpha Bounding Box Cropping is already defined by its alpha threshold and bounding rectangle. Its correctness concerns the crop contract, not discovery of a visual generating mechanism.
 
 This convention does not alter Lattice, introduce a mandatory test/proof gate, require new manifest fields, or force every project to use a particular methodology.
+
+### Motion inference boundary
+
+Follow the [Motion Inference Boundary and Static-First Admission](procedural-reconstruction/mechanism-first-procedural-reverse-engineering/motion-inference-boundary.md). A still reference supports static reconstruction but does not determine a time law. Static procedural specimens may be admitted independently of animation. Do not invoke Kinetic Identity Reconstruction or the motion portion of the one-shot methodology to invent unsupported temporal behavior. Original motion synthesis is a separate creative activity; its canonical methodology is not yet established.

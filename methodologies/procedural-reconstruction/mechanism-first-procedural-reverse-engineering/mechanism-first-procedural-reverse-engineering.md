@@ -53,3 +53,7 @@ When the effect operates on recoverable source geometry, apply [Reference Geomet
 | Asks what the result looks like | Asks what system could produce it |
 
 The reference should function as empirical evidence for discovering and calibrating the mechanism, not as the blueprint for every generated output.
+
+## Motion inference boundary
+
+Apply [Motion Inference Boundary and Static-First Admission](motion-inference-boundary.md). When the reference is static, scope temporal claims to independently available evidence. An accepted static reconstruction can be complete without a timeline or animation recipe. Do not infer a time law from parameterizability alone; original motion synthesis is a separate creative activity.

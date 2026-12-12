@@ -71,3 +71,7 @@ The final implementation should reproduce the reference's defining characteristi
 ## Conditional reference geometry isolation
 
 When source geometry can be reliably separated from the effect, apply [Reference Geometry Isolation](../mechanism-first-procedural-reverse-engineering/reference-geometry-isolation.md) during mechanism calibration. Use recovered geometry only as controlled experimental evidence, then demonstrate generalization on independent inputs. Skip it when source boundaries are not reliably recoverable.
+
+## Motion applicability
+
+The motion portion applies to temporally evidenced reference behavior. For a still reference, follow the [Motion Inference Boundary and Static-First Admission](../mechanism-first-procedural-reverse-engineering/motion-inference-boundary.md); complete the static mechanism without inventing animation.

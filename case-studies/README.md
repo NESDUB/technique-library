@@ -20,3 +20,7 @@ Phase 10A: [Spectral Diffusion Typography](spectral-diffusion-typography/README.
 Phase 10B: [Ghost Spray Typography](ghost-spray-typography/README.md) preserves the MFPRE investigation and accepted clustered optical-deposition implementation.
 
 Phase 10C: [Striped Extruded Typography](striped-extruded-typography/README.md) preserves the RGI investigation and owner-approved annotation-free HD renderer, with both reference and calibration histories.
+
+## Accepted static investigation awaiting package integration
+
+[Deformed Lattice Halftone](deformed-lattice-halftone/README.md) is the owner-accepted static MFPRE reconstruction and worked example of the [Motion Inference Boundary](../methodologies/procedural-reconstruction/mechanism-first-procedural-reverse-engineering/motion-inference-boundary.md). Its accepted standalone HTML is preserved in the case. The canonical executable resource manifests and shared-runtime migration are pending; do not treat the staged case as a registered specimen yet.
