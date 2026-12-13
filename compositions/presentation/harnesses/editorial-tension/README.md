@@ -22,3 +22,5 @@ Controls are generated from the specimen's parameter definitions. Enum controls 
 Phase 6 is this first mounted variant. Phase 7 adds explicit variant dispatch, the derived Compact Mono skin, full-bleed presentation and a grid specimen board. The original styling files remain unchanged. Standalone HTML assembly remains phase 8. Direct script loading is intentionally supported now. Browser test instructions are in the example guide; do not infer pixel-identical Gaussian migration or cross-browser validation from the extracted CSS.
 
 The optional fourth argument to mountEditorialHarness is an internal trusted skin class used by derived variants. For normal consumers, choose the appropriate adapter through the presentation registry. The base template is shared rather than copied.
+
+Full-Bleed Harness derives from this exact token/component source and overlay implementation. The optional internal fifth integration argument enables overlay export status and menu cleanup for the full-bleed wrapper; normal studio and overlay mounts retain their original behavior and styling.

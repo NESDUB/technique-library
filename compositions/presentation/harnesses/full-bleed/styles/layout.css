@@ -1,17 +1,30 @@
-.fb-harness {margin:var(--fb-inset);padding:var(--fb-inset);border:var(--fb-border);border-radius:var(--fb-radius);box-shadow:var(--fb-shadow);width:100%;overflow:hidden;}
-.fb-harness .fb-editor:not([open]) {display:none;}
-.fb-harness .fb-editor {box-sizing:border-box;position:fixed;inset:auto 0 max(var(--fb-editor-inset),env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(var(--fb-editor-width),calc(100% - 2 * var(--fb-editor-inset)));max-height:calc(100dvh - 2 * var(--fb-editor-inset));overflow:auto;padding:var(--fb-editor-padding);background:var(--fb-editor-bg);color:var(--fb-editor-ink);border:1px solid var(--fb-editor-border);border-radius:var(--fb-editor-radius);font:var(--fb-font);box-shadow:var(--fb-editor-shadow);}
-.fb-editor::backdrop {background:var(--fb-backdrop);}
-.fb-editor header,.fb-editor footer {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
-.fb-editor header {margin-bottom:18px;} .fb-editor footer {margin-top:18px;}
-.fb-editor h2 {font-size:15px;font-weight:600;margin:0;letter-spacing:-.025em;}
-.fb-editor .fb-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--fb-editor-gap) var(--fb-editor-column-gap);}
-.fb-editor label {display:grid;gap:6px;min-width:0;color:var(--fb-editor-muted);}
-.fb-editor label span {display:flex;justify-content:space-between;gap:8px;}
-.fb-editor output,.fb-editor [role=status] {font:var(--fb-value-font);}
-.fb-editor :is(input,select,button) {box-sizing:border-box;font:inherit;color:var(--fb-editor-ink);background:var(--fb-control-bg);border:1px solid var(--fb-control-border);border-radius:var(--fb-editor-radius);padding:7px 9px;min-width:0;}
-.fb-editor :is(input:not([type=checkbox]),select) {width:100%;}
-.fb-editor input[type=range] {padding:0;accent-color:var(--fb-editor-ink);height:24px;}
-.fb-editor button {cursor:pointer;} .fb-editor button:hover {background:var(--fb-editor-ink);color:var(--fb-editor-bg);}
-.fb-editor :is(button,input,select):focus-visible {outline:2px solid var(--fb-editor-ink);outline-offset:2px;}
-@media(max-width:400px){.fb-editor .fb-fields{grid-template-columns:1fr;}}
+/* Full-bleed geometry and hidden calibration. Component styling is inherited. */
+@scope (.fb-harness) to (.specimen-stage) {
+  :scope.et-overlay {
+    width:100%; min-height:0; margin:var(--fb-inset); padding:var(--fb-inset);
+    border:var(--fb-border); border-radius:var(--fb-radius); box-shadow:var(--fb-shadow);
+    overflow:hidden;
+  }
+  :scope.et-overlay .frame {position:absolute;inset:0;border:0;border-radius:0;}
+  .fb-editor:not([open]) {display:none;}
+  .fb-editor[open] {
+    position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+    margin:0; padding:0; border:0; background:transparent; color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; overflow:auto;
+  }
+  .fb-editor::backdrop {background:var(--fb-backdrop);}
+  :scope.et-overlay .fb-editor .et-dock {
+    position:relative; bottom:auto; left:auto; transform:none; flex:none;
+    width:min(var(--fb-editor-width),calc(100% - 2 * var(--fb-editor-inset)));
+    max-width:none; margin:auto 0 max(var(--et-dock-bottom),env(safe-area-inset-bottom));
+  }
+  .fb-editor .et-dock [role=status]:empty {display:none;}
+  .fb-editor .et-dock [role=status]:not(:empty) {flex-basis:100%;text-align:center;}
+  .fb-editor .et-dock .et-text {min-width:0;max-width:100%;}
+  .fb-editor .et-dock .field {max-width:100%;}
+  .fb-editor .et-dock .glass-menu {max-width:calc(100vw - 2 * var(--fb-editor-inset));}
+}
+.et-harness.fb-harness.et-overlay .specimen-stage {height:100%;}
+.et-harness.fb-harness.et-overlay .specimen-stage > :is(canvas,svg,img,video) {
+  width:100%;height:100%;object-fit:var(--et-fit,cover);
+}

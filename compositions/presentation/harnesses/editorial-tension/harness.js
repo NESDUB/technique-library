@@ -1,4 +1,4 @@
-function mountEditorialHarness(container, definition, options={}, skinClass="") {
+function mountEditorialHarness(container, definition, options={}, skinClass="", integration={}) {
   if(!container?.ownerDocument)throw Error("Invalid harness mount");
   const mode=options.mode||"studio", initialTheme=options.theme||"dark";
   if(!["studio","overlay"].includes(mode)||!["dark","light"].includes(initialTheme))throw Error("Invalid presentation options");
@@ -138,7 +138,8 @@ function mountEditorialHarness(container, definition, options={}, skinClass="") 
       const main=el("main","et-main");toolbar=el("div","bar");groups=el("div","controls");footer=el("div","footer");footer.append(el("small","rail",options.footer||"LIVE PARAMETERS"),el("small","rail",""));
       main.append(toolbar,frame,footer,groups);shell.append(header,main);
       if(options.details){const details=el("details");details.append(el("summary","",options.details.title||"Rendering model"),el("p","",options.details.text||""));main.append(details);}
-    }else{toolbar=el("nav","et-dock");toolbar.setAttribute("aria-label","Showcase controls");shell.append(frame,toolbar);}
+    }else{toolbar=el("nav","et-dock");toolbar.setAttribute("aria-label","Showcase controls");shell.append(frame,toolbar);
+      if(integration.overlayStatus){status=el("small","rail","");status.setAttribute("role","status");toolbar.append(status);}}
     host=mountSpecimen(frame,definition,{initial:options.initial,clockFactory:options.clockFactory,observeResize:options.observeResize});
     const selected=host.parameters.definitions.filter(d=>!options.parameters||options.parameters.includes(d.id));
     const panels=new Map();
@@ -180,5 +181,5 @@ function mountEditorialHarness(container, definition, options={}, skinClass="") 
     listen(frame,"dblclick",e=>{if(!e.target.closest?.("button,input,select,a"))showcase(!shell.classList.contains("showcase"));});
     theme(initialTheme);host.resize();
   }catch(error){try{dispose();}catch(cleanupError){throw new AggregateError([error,cleanupError],"Harness mount failed");}throw error;}
-  return Object.freeze({shell,host,theme,showcase,dispose});
+  return Object.freeze({shell,host,theme,showcase,dispose,...(integration.overlayStatus?{closeMenus:()=>closeMenu()}: {})});
 }

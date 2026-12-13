@@ -306,14 +306,14 @@
         },
         {
           "path": "compositions/presentation/harnesses/full-bleed/styles/layout.css",
-          "runtime": "Browser CSS"
+          "runtime": "Browser CSS (scope support required)"
         },
         {
           "path": "compositions/presentation/harnesses/full-bleed/harness.js",
           "runtime": "Browser JavaScript"
         }
       ],
-      "applicability": "Default for new visual showcases: artwork only at rest, on-demand calibration and specimen-owned exports.",
+      "applicability": "Default for new visual showcases: full-bleed artwork at rest, on-demand Editorial Tension calibration and specimen-owned exports.",
       "origin": {
         "type": "problem-solving",
         "cases": [
@@ -321,10 +321,10 @@
         ]
       },
       "dependencies": [
-        "composition.presentation.layout.full-bleed"
+        "composition.presentation.harness.editorial-tension"
       ],
       "status": "implementation-present",
-      "evidence": "Owner-approved banner 2026-12-13; generic adapter browser regression not yet recorded.",
+      "evidence": "Owner-approved full-bleed banner 2026-12-13; original Editorial Tension tokens and control implementation inherited directly. Browser regression not yet recorded.",
       "browser": {
         "role": "adapter",
         "symbol": "mountFullBleedHarness",
