@@ -90,7 +90,8 @@ def build(root=ROOT, ui=None):
         cases[key] = {"case": case["id"], "variants": variants}
     payload = {"resources": catalog, "cases": cases}
     template = (ui / "index.html").read_text(encoding="utf-8")
-    css = (ui / "styles.css").read_text(encoding="utf-8")
+    tokens = safe_file(root, "compositions/presentation/harnesses/editorial-tension/styles/tokens.css").read_text(encoding="utf-8")
+    css = tokens + "\n" + (ui / "styles.css").read_text(encoding="utf-8")
     app = (ui / "app.js").read_text(encoding="utf-8")
     if "</style" in css.lower() or "</script" in app.lower():
         raise ValueError("Invalid gallery source closing tag")
