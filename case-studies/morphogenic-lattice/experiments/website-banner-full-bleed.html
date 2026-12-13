@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morphogenic Lattice — Full Bleed</title>
+<style>
+:root{color-scheme:dark;--paper:#151515;--ink:#e9e3d3}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper)}
+#art{position:fixed;inset:0;display:block;width:100%;height:100%;height:100dvh;overflow:hidden;cursor:default;touch-action:manipulation}
+#art:focus{outline:none}#art:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+dialog{position:fixed;inset:auto 0 max(16px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(540px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px;background:#282828;color:#f0efe9;border:1px solid #f0efe92b;border-radius:2px;font:12px system-ui,sans-serif;box-shadow:0 12px 48px #0005}
+dialog::backdrop{background:transparent}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:18px}header h1{font-size:15px;font-weight:600;letter-spacing:-.025em;margin:0}footer{margin-top:18px;flex-wrap:wrap}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px}
+label{display:grid;gap:6px;min-width:0;color:#f0efe9a8}label span{display:flex;justify-content:space-between;gap:8px}output{font:11px ui-monospace,monospace;color:#f0efe9}
+input,select,button{font:inherit;color:#f0efe9;background:#ffffff09;border:1px solid #ffffff20;border-radius:2px;padding:7px 9px;min-width:0}input,select{width:100%}input[type=range]{padding:0;accent-color:#f0efe9;height:24px}input[type=color]{height:30px;padding:3px}button{cursor:pointer}button:hover{background:#f0efe9;color:#282828}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f0efe9;outline-offset:2px}button:disabled,input:disabled{opacity:.4}#close{border:0;background:transparent;font-size:19px;padding:0 4px}#close:hover{color:#fff}#status{font:10px ui-monospace,monospace;color:#f0efe988;line-height:1.5}footer div{display:flex;gap:6px}
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="artTitle" tabindex="0" aria-description="Click or press E to edit. Press 1 through 4 to select a recipe.">
+<title id="artTitle">FORM — Pillar Matrix</title><rect id="paperRect" width="1200" height="420" fill="#151515"/><path id="pattern" fill="#e9e3d3" fill-rule="evenodd"/>
+</svg>
+<dialog id="editor" aria-labelledby="editorTitle">
+<header><h1 id="editorTitle">Morphogenic lattice</h1><button id="close" aria-label="Close editor">×</button></header>
+<div class="fields">
+<label>Recipe<select id="recipe"><option value="baseline">Microcell</option><option value="open">Open Network</option><option value="flow">Flow Lattice</option><option value="pillar" selected>Pillar Matrix</option></select></label>
+<label>Text<input id="word" type="text" maxlength="24" value="FORM"></label>
+<label>Typeface<select id="font"><option value="Arial, Helvetica, sans-serif">Grotesk</option><option value="Georgia, serif">Serif</option><option value="Courier New, monospace">Mono</option></select></label>
+<label>Weight<select id="weight"><option>400</option><option>700</option><option selected>900</option></select></label>
+<label><span>Font scale <output id="scaleValue">76%</output></span><input id="scale" type="range" min="40" max="90" value="76"></label>
+<label><span>Matrix scale <output id="matrixScaleValue">50%</output></span><input id="matrixScale" type="range" min="35" max="150" value="50"></label>
+<label>Ink<input id="ink" type="color" value="#e9e3d3"></label>
+<label>Paper<input id="paper" type="color" value="#151515"></label>
+<label>Carrier<select id="behavior"><option value="refined">Contour-aware</option><option value="stationary">Stationary only</option><option value="legacy">Original</option></select></label>
+<label><span>Boundary retraction <output id="edgeValue">45%</output></span><input id="edge" type="range" min="0" max="75" value="45"></label>
+<label>View<select id="mode"><option value="ridge">Pattern</option><option value="mask">Underlying font</option></select></label>
+<label>Palette<button id="applyColors">Use recipe colors</button></label>
+</div>
+<footer><span id="status" role="status"></span><div><button id="reset">Reset</button><button id="export">Export SVG</button></div></footer>
+</dialog>
+<script>
+
+/* Accepted static carrier arithmetic; no DOM or shared mutable state.
+ * W/H are logical sampling dimensions, not export pixel dimensions.
+ */
+function createMorphogenicLattice(W=520,H=650){
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function blur(a,sigma){
+  if(sigma<=0)return a.slice();
+  const r=Math.ceil(3*sigma),k=new Float64Array(2*r+1);let total=0;
+  for(let i=-r;i<=r;i++){k[i+r]=Math.exp(-.5*(i/sigma)**2);total+=k[i+r]}
+  for(let i=0;i<k.length;i++)k[i]/=total;
+  const b=new Float32Array(a.length),c=new Float32Array(a.length);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let v=0;for(let j=-r;j<=r;j++)v+=a[y*W+clamp(x+j,0,W-1)]*k[j+r];b[y*W+x]=v;
+  }
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let v=0;for(let j=-r;j<=r;j++)v+=b[clamp(y+j,0,H-1)*W+x]*k[j+r];c[y*W+x]=v;
+  }return c;
+}
+function sample(g,x,y){
+  x=clamp(x,0,W-1);y=clamp(y,0,H-1);
+  const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,x1=Math.min(i+1,W-1),y1=Math.min(j+1,H-1);
+  return (g[j*W+i]*(1-a)+g[j*W+x1]*a)*(1-b)+(g[y1*W+i]*(1-a)+g[y1*W+x1]*a)*b;
+}
+function buildFields(raw,p){
+  const g=blur(raw,p.softness),sig=W/(p.columns+.35)*.85,f=blur(g,sig),r=new Float32Array(g.length);
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    const i=y*W+x,xx=(f[i+1]-2*f[i]+f[i-1])*sig*sig,yy=(f[i+W]-2*f[i]+f[i-W])*sig*sig;
+    const xy=(f[i+W+1]-f[i+W-1]-f[i-W+1]+f[i-W-1])*.25*sig*sig;
+    const gap=Math.hypot(xx-yy,2*xy),eig=(xx+yy-gap)/2,diag=2*Math.abs(xy)/(gap+1e-8);
+    r[i]=clamp(-eig/.07)*diag*diag*clamp((g[i]-.38)/.28);
+  }return {raw,g,r};
+}
+
+
+function makeGlyphRects(fields,p,mode){
+  const pitch=W/(p.columns+.35),period=(p.periodRatio??2.5)*pitch,ox=W/2-(p.columns-1)*pitch/2,oy=p.originY??22.7;
+  const {g,r}=fields,rects=[],sites=new Map(),key=(j,k)=>j+":"+k;
+  const influence=(x,y)=>mode==="carrier"?0:Math.pow(clamp(sample(g,x,y)/p.saturation),p.response);
+  const ridge=(x,y)=>mode==="ridge"?sample(r,x,y):0;
+  const response=(x,y)=>{
+    const t=influence(x,y);
+    const base=p.baseWidth??.125;return Math.max(base,base+(p.mass-base)*t-p.ridge*ridge(x,y)*t);
+  };
+  for(let j=-6;j<p.columns+6;j++)for(let k=-6;k<Math.ceil(H/period)+7;k++){
+    const bx=ox+j*pitch,by=oy+(k+((j%2+2)%2)*.5)*period;
+    let x=bx,y=by;
+    for(let i=0;i<24;i++){
+      const t=influence(x,y);
+      const localX=(influence(x+pitch*.5,y)-influence(x-pitch*.5,y))*pitch;
+      const localY=(influence(x,y+pitch*.5)-influence(x,y-pitch*.5))*pitch;
+      const dx=p.localWarp===undefined?(bx-W/2)*p.lens*t:localX*p.localWarp;
+      const dy=p.localWarp===undefined?(by-H/2)*p.lens*t+p.phase*pitch*t:localY*p.localWarp;
+      x=.65*x+.35*(bx+dx);
+      y=.65*y+.35*(by+dy);
+    }
+    const t=influence(x,y);
+    sites.set(key(j,k),{x,y,t});
+  }
+  for(let j=-4;j<p.columns+4;j++)for(let k=-4;k<Math.ceil(H/period)+5;k++){
+    const {x,y,t}=sites.get(key(j,k)),sc=p.localWarp===undefined?1+p.lens*t:1;
+    const lx=sites.get(key(j-2,k)),rx=sites.get(key(j+2,k));
+    const ty=sites.get(key(j,k-1)),by=sites.get(key(j,k+1));
+    const corr=p.spacing||0;
+    const sx=(1-corr)*sc+corr*clamp((rx.x-lx.x)/(4*pitch),.65,1.35);
+    const sy=(1-corr)*sc+corr*clamp((by.y-ty.y)/(2*period),.65,1.35);
+    const wl=pitch*sx*response(x-p.side*pitch*sx,y)/2;
+    const wr=pitch*sx*response(x+p.side*pitch*sx,y)/2;
+    const half=yy=>{
+      const t=influence(x,yy);
+      const base=p.baseHeight??1.92;return pitch*sy*(base+(p.cellHeight-base)*t+p.heightCurve*4*t*(1-t)-p.ridgeHeight*ridge(x,yy)*t)/2;
+    };
+    const off=(p.verticalSide||0)*pitch*sy;
+    let ht=half(y-off),hb=half(y+off);
+    const edge=p.edgeRetraction??0;
+    ht*=1-edge*Math.max(0,t-influence(x,y-ht));
+    hb*=1-edge*Math.max(0,t-influence(x,y+hb));
+    if(x+wr<0||x-wl>W||y+hb<0||y-ht>H)continue;
+    rects.push([x-wl,y-ht,x+wr,y+hb].map(v=>Math.round(v*1e6)/1e6));
+  }
+  return rects;
+}
+function unionContours(rects){
+ const xs=[...new Set(rects.flatMap(r=>[r[0],r[2]]))].sort((a,b)=>a-b);
+ const ys=[...new Set(rects.flatMap(r=>[r[1],r[3]]))].sort((a,b)=>a-b);
+ const nx=xs.length,ny=ys.length,xi=new Map(xs.map((x,i)=>[x,i])),yi=new Map(ys.map((y,i)=>[y,i]));
+ const a=new Int32Array(nx*ny);
+ for(const [x0,y0,x1,y1] of rects){
+  const l=xi.get(x0),r=xi.get(x1),t=yi.get(y0),b=yi.get(y1);
+  a[t*nx+l]++;a[t*nx+r]--;a[b*nx+l]--;a[b*nx+r]++;
+ }
+ for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
+  const i=y*nx+x;a[i]+=(x?a[i-1]:0)+(y?a[i-nx]:0)-(x&&y?a[i-nx-1]:0);
+ }
+ const occupied=(x,y)=>x>=0&&y>=0&&x<nx-1&&y<ny-1&&a[y*nx+x]>0;
+ const edges=[],at=new Map();
+ function edge(x,y,x1,y1,dir){
+  const key=y*nx+x,id=edges.length;
+  edges.push({x,y,x1,y1,dir,used:false});
+  if(!at.has(key))at.set(key,[]);at.get(key).push(id);
+ }
+ for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++)if(occupied(x,y)){
+  if(!occupied(x,y-1))edge(x,y,x+1,y,0);
+  if(!occupied(x+1,y))edge(x+1,y,x+1,y+1,1);
+  if(!occupied(x,y+1))edge(x+1,y+1,x,y+1,2);
+  if(!occupied(x-1,y))edge(x,y+1,x,y,3);
+ }
+ const loops=[];
+ for(let start=0;start<edges.length;start++){
+  if(edges[start].used)continue;
+  let i=start,loop=[];
+  for(let n=0;n<=edges.length;n++){
+   const e=edges[i];if(e.used)break;e.used=true;
+   loop.push([xs[e.x],ys[e.y]]);
+   const candidates=(at.get(e.y1*nx+e.x1)||[]).filter(j=>!edges[j].used||j===start);
+   if(!candidates.length)break;
+   const priority=d=>[1,0,3,2].indexOf((d-e.dir+4)%4);
+   candidates.sort((a,b)=>priority(edges[a].dir)-priority(edges[b].dir));
+   i=candidates[0];if(i===start)break;
+  }
+  if(loop.length<4)continue;
+  loop=loop.filter((p,i)=>{
+   const q=loop[(i+loop.length-1)%loop.length],r=loop[(i+1)%loop.length];
+   return Math.abs((p[0]-q[0])*(r[1]-p[1])-(p[1]-q[1])*(r[0]-p[0]))>1e-8;
+  });
+  if(loop.length>=4)loops.push(loop);
+ }return loops;
+}
+function fillet(loop,r){
+ const fmt=p=>p.map(v=>v.toFixed(5)).join(" ");
+ const corners=loop.map((p,i)=>{
+  const a=loop[(i+loop.length-1)%loop.length],b=loop[(i+1)%loop.length];
+  const ax=a[0]-p[0],ay=a[1]-p[1],bx=b[0]-p[0],by=b[1]-p[1];
+  const la=Math.hypot(ax,ay),lb=Math.hypot(bx,by),d=Math.min(r,la/2,lb/2);
+  return {s:[p[0]+ax/la*d,p[1]+ay/la*d],e:[p[0]+bx/lb*d,p[1]+by/lb*d],d,turn:(-ax*by+ay*bx)>0?1:0,p};
+ });
+ return corners.map((c,i)=>(i?"L":"M")+fmt(c.s)+(c.d>0?`A${c.d.toFixed(5)} ${c.d.toFixed(5)} 0 0 ${c.turn} ${fmt(c.e)}`:"")).join("")+"Z";
+}
+ return {
+   buildFields,
+   path(fields,p,mode="ridge"){
+     return unionContours(makeGlyphRects(fields,p,mode)).map(l=>fillet(l,p.rounding*W/(p.columns+.35)*(1+p.lens))).join("");
+   }
+ };
+}
+
+
+const recipes={"baseline":{"id":"baseline","name":"Microcell","text":"8","weight":700,"width":0.79,"height":0.79,"softness":19,"saturation":0.91,"response":0.95,"lens":0.05,"mass":1.45,"cellHeight":1.7,"side":0.526,"heightCurve":-0.025,"phase":-0.079,"ridge":0.4,"ridgeHeight":0.25,"rounding":0.55,"columns":45,"fg":"#151515","bg":"#f5f3ec","spacing":0.8,"verticalSide":-0.142,"fixture":true,"periodRatio":2.2,"baseWidth":0.125,"baseHeight":1.5},"open":{"id":"open","name":"Open Network","text":"8","weight":700,"width":0.79,"height":0.79,"softness":22,"saturation":0.86,"response":1.05,"lens":0.12,"mass":1.16,"cellHeight":1.64,"side":0.526,"heightCurve":-0.025,"phase":-0.079,"ridge":0.15,"ridgeHeight":0.25,"rounding":0.55,"columns":21,"fg":"#f4f3eb","bg":"#1515df","spacing":0.8,"verticalSide":-0.142,"fixture":true,"periodRatio":2.5,"baseWidth":0.125,"baseHeight":1.92},"flow":{"id":"flow","name":"Flow Lattice","text":"8","weight":700,"width":0.79,"height":0.79,"softness":30,"saturation":0.95,"response":0.9,"lens":0.16,"mass":1.49,"cellHeight":1.75,"side":0.75,"heightCurve":-0.025,"phase":-0.079,"ridge":0.65,"ridgeHeight":0.25,"rounding":0.55,"columns":31,"fg":"#101010","bg":"#f4da24","spacing":0.9,"verticalSide":-0.65,"fixture":true,"periodRatio":2.5,"baseWidth":0.125,"baseHeight":1.92},"pillar":{"id":"pillar","name":"Pillar Matrix","text":"8","weight":700,"width":0.79,"height":0.79,"softness":18,"saturation":0.91,"response":1.25,"lens":0.045,"mass":1.55,"cellHeight":2.25,"side":0.526,"heightCurve":-0.025,"phase":-0.079,"ridge":0.1,"ridgeHeight":0.25,"rounding":0.55,"columns":23,"fg":"#e9e3d3","bg":"#151515","spacing":0.9,"verticalSide":-0.142,"fixture":true,"periodRatio":3.1,"baseWidth":0.125,"baseHeight":2.25}};
+const $=id=>document.getElementById(id),art=$('art'),pattern=$('pattern'),paper=$('paperRect'),editor=$('editor');
+const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),NS='http://www.w3.org/2000/svg';
+let W=1200,H=420,engine=null,cacheKey='',cached='',pending=0;
+function dimensions(){
+ const b=art.getBoundingClientRect(),w=Math.max(1,b.width),h=Math.max(1,b.height);
+ // Keep sampling cost bounded, without stretching or cropping the underlying glyphs.
+ const factor=Math.min(1,Math.sqrt(504000/(w*h)),1800/Math.max(w,h));
+ const nw=Math.max(1,Math.round(w*factor)),nh=Math.max(1,Math.round(h*factor));
+ if(engine&&W===nw&&H===nh)return;
+ W=nw;H=nh;c.width=W;c.height=H;engine=createMorphogenicLattice(W,H);cacheKey='';
+ art.setAttribute('viewBox',`0 0 ${W} ${H}`);paper.setAttribute('width',W);paper.setAttribute('height',H);
+}
+function inputGeometry(){
+ const text=$('word').value.trim()||'FORM',font=$('font').value,weight=$('weight').value;
+ ctx.font=`${weight} 200px ${font}`;ctx.textBaseline='alphabetic';
+ const m=ctx.measureText(text),tw=Math.max(1,m.actualBoundingBoxLeft+m.actualBoundingBoxRight),th=Math.max(1,m.actualBoundingBoxAscent+m.actualBoundingBoxDescent);
+ const s=Math.min(W*.86/tw,H*Number($('scale').value)/100/th);
+ return {text,font,weight,s,x:W/2+s*(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,y:H/2+s*(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2};
+}
+function palette(){const r=recipes[$('recipe').value];$('ink').value=r.fg;$('paper').value=r.bg;}
+function activeRecipe(){
+ const r=recipes[$('recipe').value],scale=Number($('matrixScale').value)/100;
+ const columns=Math.max(6,Math.round((r.columns+.35)/scale-.35));
+ const pitchRatio=(r.columns+.35)/(columns+.35),sizeRatio=W/1200;
+ const p={...r,columns,softness:r.softness*pitchRatio*sizeRatio,originY:22.7*pitchRatio*sizeRatio};
+ const behavior=$('behavior').value;
+ if(behavior!=='legacy')p.localWarp=0;
+ if(behavior==='refined'){p.softness=5.5*(108+.35)/(columns+.35)*sizeRatio;p.edgeRetraction=Number($('edge').value)/100;}
+ return p;
+}
+function render(){
+ clearTimeout(pending);pending=0;
+ try{
+  dimensions();const g=inputGeometry(),p=activeRecipe(),mode=$('mode').value;
+  $('scaleValue').value=$('scale').value+'%';$('matrixScaleValue').value=$('matrixScale').value+'%';$('edgeValue').value=$('edge').value+'%';$('edge').disabled=$('behavior').value!=='refined';
+  paper.setAttribute('fill',$('paper').value);pattern.setAttribute('fill',$('ink').value);document.documentElement.style.setProperty('--paper',$('paper').value);document.documentElement.style.setProperty('--ink',$('ink').value);
+  $('artTitle').textContent=`${g.text} — ${p.name}`;
+  art.querySelector('text')?.remove();
+  if(mode==='mask'){
+   pattern.setAttribute('display','none');const t=document.createElementNS(NS,'text');
+   for(const [k,v] of Object.entries({x:g.x,y:g.y,'font-family':g.font,'font-weight':g.weight,'font-size':200*g.s,fill:$('ink').value}))t.setAttribute(k,v);
+   t.textContent=g.text;art.append(t);
+  }else{
+   const key=JSON.stringify([W,H,g,p]);
+   if(key!==cacheKey){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.setTransform(g.s,0,0,g.s,g.x,g.y);ctx.fillStyle='#fff';ctx.fillText(g.text,0,0);ctx.setTransform(1,0,0,1,0,0);
+    const rgba=ctx.getImageData(0,0,W,H).data,raw=new Float32Array(W*H);for(let i=0;i<raw.length;i++)raw[i]=rgba[i*4+3]/255;
+    cached=engine.path(engine.buildFields(raw,p),p,'ridge');cacheKey=key;
+   }
+   pattern.setAttribute('d',cached);pattern.removeAttribute('display');
+  }
+  $('status').textContent=mode==='mask'?'Source geometry':`${p.columns} columns · ${W} × ${H}`;
+  document.body.dataset.revision=String(+(document.body.dataset.revision||0)+1);delete document.body.dataset.error;
+ }catch(e){$('status').textContent=e.message;document.body.dataset.error=e.message;console.error(e);}
+}
+function schedule(){clearTimeout(pending);pending=setTimeout(render,65);}
+function choose(id){$('recipe').value=id;palette();schedule();}
+function toggleEditor(){if(editor.open)editor.close();else editor.showModal();}
+art.addEventListener('click',toggleEditor);$('close').onclick=()=>editor.close();
+editor.addEventListener('click',e=>{if(e.target===editor){const b=editor.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)editor.close();}});
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+ if(editor.open)return;
+ const k=e.key.toLowerCase();
+ if(k==='e'||(e.target===art&&(k==='enter'||k===' '))){e.preventDefault();toggleEditor();}
+ else if(['1','2','3','4'].includes(k)){e.preventDefault();choose(['baseline','open','flow','pillar'][Number(k)-1]);}
+});
+$('recipe').addEventListener('change',()=>{palette();schedule();});
+for(const id of ['word','font','weight','scale','matrixScale','ink','paper','behavior','edge','mode']){$(id).addEventListener('input',schedule);$(id).addEventListener('change',schedule);}
+$('applyColors').onclick=()=>{palette();render();};
+$('reset').onclick=()=>{for(const [k,v] of Object.entries({recipe:'pillar',word:'FORM',font:'Arial, Helvetica, sans-serif',weight:'900',scale:'76',matrixScale:'50',behavior:'refined',edge:'45',mode:'ridge'}))$(k).value=v;palette();render();};
+$('export').onclick=()=>{render();if(document.body.dataset.error)return;const copy=art.cloneNode(true);copy.removeAttribute('tabindex');copy.removeAttribute('aria-description');copy.setAttribute('width',W*2);copy.setAttribute('height',H*2);const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=url;a.download=$('recipe').value+'-full-bleed.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+new ResizeObserver(schedule).observe(art);render();
+</script>
+</body>
+</html>

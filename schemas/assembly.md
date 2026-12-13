@@ -20,8 +20,7 @@ For visual-subject deliverables, follow the [subject-centric naming standard](na
   }],
   "specimen": "local.wave",
   "presentation": {
-    "resource": "composition.presentation.harness.editorial-tension",
-    "mode": "studio",
+    "resource": "composition.presentation.harness.full-bleed",
     "options": {"initial": {"amplitude": 64}}
   }
 }
@@ -29,7 +28,7 @@ For visual-subject deliverables, follow the [subject-centric naming standard](na
 
 A canonical specimen may instead be selected by its resource ID; its manifest supplies the same browser metadata. The existing specimen definition owns defaults, parameters, capabilities and renderer. If a definition declares a timeline, its resource must explicitly depend on runtime.time.timeline (directly or transitively). The builder injects the loaded createTimeline factory; static definitions need no clock. Options are JSON data, not executable expressions. mode and clockFactory are reserved in presentation options. Other options are interpreted by the selected adapter.
 
-The selected adapter's manifest owns the browser role, symbol, registry id, type and supported modes. Compact Mono inherits Editorial Tension resources. Full bleed uses composition.presentation.layout.full-bleed with no mode and no harness dependency. An omitted harness mode defaults to its first declared mode. Local adapters use the same browser metadata without library registration.
+The selected adapter's manifest owns the browser role, symbol, registry id, type and supported modes. For new visual showcases explicitly select composition.presentation.harness.full-bleed (no mode), the default presentation standard. Editorial Tension studio/overlay remains opt-in; existing descriptors are not silently rewritten. Compact Mono inherits Editorial Tension resources. Full bleed uses composition.presentation.layout.full-bleed with no mode and no harness dependency. An omitted harness mode defaults to its first declared mode. Local adapters use the same browser metadata without library registration.
 
 ## Board
 

@@ -288,6 +288,52 @@
       }
     },
     {
+      "id": "composition.presentation.harness.full-bleed",
+      "name": "Full-Bleed Harness",
+      "kind": "composition",
+      "domain": "presentation",
+      "tags": [
+        "presentation",
+        "harness",
+        "full-bleed",
+        "default"
+      ],
+      "path": "compositions/presentation/harnesses/full-bleed/README.md",
+      "entrypoints": [
+        {
+          "path": "compositions/presentation/harnesses/full-bleed/styles/tokens.css",
+          "runtime": "Browser CSS"
+        },
+        {
+          "path": "compositions/presentation/harnesses/full-bleed/styles/layout.css",
+          "runtime": "Browser CSS"
+        },
+        {
+          "path": "compositions/presentation/harnesses/full-bleed/harness.js",
+          "runtime": "Browser JavaScript"
+        }
+      ],
+      "applicability": "Default for new visual showcases: artwork only at rest, on-demand calibration and specimen-owned exports.",
+      "origin": {
+        "type": "problem-solving",
+        "cases": [
+          "case-study.visual.morphogenic-lattice"
+        ]
+      },
+      "dependencies": [
+        "composition.presentation.layout.full-bleed"
+      ],
+      "status": "implementation-present",
+      "evidence": "Owner-approved banner 2026-12-13; generic adapter browser regression not yet recorded.",
+      "browser": {
+        "role": "adapter",
+        "symbol": "mountFullBleedHarness",
+        "id": "full-bleed",
+        "type": "harness",
+        "modes": []
+      }
+    },
+    {
       "id": "composition.presentation.layout.full-bleed",
       "name": "Full-bleed presentation",
       "kind": "composition",

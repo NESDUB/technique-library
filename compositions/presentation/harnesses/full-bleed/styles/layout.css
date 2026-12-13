@@ -1,0 +1,17 @@
+.fb-harness {margin:var(--fb-inset);padding:var(--fb-inset);border:var(--fb-border);border-radius:var(--fb-radius);box-shadow:var(--fb-shadow);width:100%;overflow:hidden;}
+.fb-harness .fb-editor:not([open]) {display:none;}
+.fb-harness .fb-editor {box-sizing:border-box;position:fixed;inset:auto 0 max(var(--fb-editor-inset),env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(var(--fb-editor-width),calc(100% - 2 * var(--fb-editor-inset)));max-height:calc(100dvh - 2 * var(--fb-editor-inset));overflow:auto;padding:var(--fb-editor-padding);background:var(--fb-editor-bg);color:var(--fb-editor-ink);border:1px solid var(--fb-editor-border);border-radius:var(--fb-editor-radius);font:var(--fb-font);box-shadow:var(--fb-editor-shadow);}
+.fb-editor::backdrop {background:var(--fb-backdrop);}
+.fb-editor header,.fb-editor footer {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.fb-editor header {margin-bottom:18px;} .fb-editor footer {margin-top:18px;}
+.fb-editor h2 {font-size:15px;font-weight:600;margin:0;letter-spacing:-.025em;}
+.fb-editor .fb-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--fb-editor-gap) var(--fb-editor-column-gap);}
+.fb-editor label {display:grid;gap:6px;min-width:0;color:var(--fb-editor-muted);}
+.fb-editor label span {display:flex;justify-content:space-between;gap:8px;}
+.fb-editor output,.fb-editor [role=status] {font:var(--fb-value-font);}
+.fb-editor :is(input,select,button) {box-sizing:border-box;font:inherit;color:var(--fb-editor-ink);background:var(--fb-control-bg);border:1px solid var(--fb-control-border);border-radius:var(--fb-editor-radius);padding:7px 9px;min-width:0;}
+.fb-editor :is(input:not([type=checkbox]),select) {width:100%;}
+.fb-editor input[type=range] {padding:0;accent-color:var(--fb-editor-ink);height:24px;}
+.fb-editor button {cursor:pointer;} .fb-editor button:hover {background:var(--fb-editor-ink);color:var(--fb-editor-bg);}
+.fb-editor :is(button,input,select):focus-visible {outline:2px solid var(--fb-editor-ink);outline-offset:2px;}
+@media(max-width:400px){.fb-editor .fb-fields{grid-template-columns:1fr;}}

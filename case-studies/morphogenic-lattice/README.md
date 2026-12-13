@@ -12,7 +12,9 @@ Earlier reference-driven MFPRE investigated a staggered capsule field, density/c
 - [Approved underlying SVG](fixtures/eight-latent-smooth-waist.svg), SHA-256 `5ac445390cf767556468125cdb8a774e4cb2c46035663a0096a3de26b66caa54`.
 - [Accepted recipe evidence](recipes.json), including all parameter values and exact path SHA-256 hashes from the original studio.
 - [Canonical extraction test record](migration-results.json).
-- [Canonical showcase descriptor](showcase.json).
+- [Canonical showcase descriptor](showcase.json): Full-Bleed Harness.
+- [Previous windowed studio variant](showcase-editorial-studio.json): original descriptor preserved unchanged.
+- [Approved full-bleed website banner](experiments/website-banner-full-bleed.html): standalone source artifact for the presentation standard.
 
 The original studio includes logo import, independent palette controls, full parameter tuning, diagnostic fields, undo/redo, copy configuration and native SVG export. The canonical specimen exposes recipe selection and text/palette overrides through the shared harness. No source image or AI-generated output is used by the procedural renderer. The new resources are discoverable by the existing gallery consumer; a full checkout and gallery build were not run during this extraction.
 

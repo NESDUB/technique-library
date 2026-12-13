@@ -2,8 +2,7 @@
   "title": "Morphogenic Lattice",
   "specimen": "specimen.typography.morphogenic-lattice",
   "presentation": {
-    "resource": "composition.presentation.harness.editorial-tension",
-    "mode": "studio",
+    "resource": "composition.presentation.harness.full-bleed",
     "options": {
       "title": "Morphogenic Lattice",
       "kicker": "VISUAL CASE STUDY",

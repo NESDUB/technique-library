@@ -20,7 +20,7 @@ Start with [AGENTS.md](AGENTS.md) and current Lattice state, then consult the [c
 
 ## Executable architecture
 
-[Architecture and ownership](ARCHITECTURE.md) · [Runtime](runtime/README.md) · [Specimens](specimens/README.md) · [Presentation](compositions/presentation/README.md).
+[Architecture and ownership](ARCHITECTURE.md) · [Runtime](runtime/README.md) · [Specimens](specimens/README.md) · [Presentation](compositions/presentation/README.md). The [Full-Bleed Harness](compositions/presentation/harnesses/full-bleed/README.md) is the default presentation for new visual showcases; Editorial Tension remains a windowed variant.
 
 Reuse existing resources when appropriate; local one-off implementations are valid without generalization. Generate the discovery catalog from package manifests and resolve canonical/local dependencies with `python3 tools/library.py`. The resolver is consumed by the [standalone HTML assembler](tools/assemble.py); see the [assembly contract and examples](schemas/assembly.md). Both mounted specimens and entirely bespoke pages are supported.
 

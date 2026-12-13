@@ -1,0 +1,11 @@
+/* Canonical full-bleed presentation tokens; artwork owns its palette. */
+.fb-harness {
+ --fb-inset:0px; --fb-border:0px; --fb-radius:0px; --fb-shadow:none;
+ --fb-height:100dvh; --fb-editor-width:540px; --fb-editor-inset:16px;
+ --fb-editor-padding:20px; --fb-editor-gap:15px; --fb-editor-column-gap:18px;
+ --fb-editor-bg:#282828; --fb-editor-ink:#f0efe9; --fb-editor-muted:#f0efe9a8;
+ --fb-editor-border:#f0efe92b; --fb-editor-radius:2px; --fb-editor-shadow:0 12px 48px #0005;
+ --fb-control-bg:#ffffff09; --fb-control-border:#ffffff20;
+ --fb-font:12px system-ui,sans-serif; --fb-value-font:11px ui-monospace,monospace;
+ --fb-backdrop:transparent;
+}
