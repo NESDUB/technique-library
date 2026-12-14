@@ -1,0 +1,24 @@
+{
+  "id": "primitive.optics.annular-curvature-refraction",
+  "name": "Annular Curvature Refraction",
+  "kind": "primitive",
+  "domain": "optics",
+  "tags": [
+    "optics",
+    "procedural",
+    "annular-curvature-refraction"
+  ],
+  "path": "primitives/optics/annular-curvature-refraction/README.md",
+  "entrypoints": [],
+  "applicability": "Refract a live source through a ring with independently controlled aperture and spectral offsets.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/lens-optics/experiments/release/annular-refraction/annular-refraction.html",
+    "cases": [
+      "case-study.visual.lens-optics"
+    ]
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
+}

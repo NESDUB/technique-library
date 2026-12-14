@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glass / Marquee — Procedural study</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f0f1f6;color:#08090a;font-family:Arial,sans-serif;overflow:hidden}body{display:grid;place-items:center}canvas{display:block;width:min(100vw,80dvh);height:min(125vw,100dvh);touch-action:none}#panel{position:fixed;right:12px;bottom:12px;width:min(345px,calc(100vw - 24px));max-height:90dvh;overflow:auto;background:#151619;color:#f4f4f4;padding:16px;display:grid;gap:12px;font:12px/1.3 monospace;z-index:2}#panel[hidden]{display:none}#panel header{display:flex;justify-content:space-between;align-items:center;letter-spacing:.12em}label{display:grid;gap:6px}label span{display:flex;justify-content:space-between}input[type=range]{width:100%;accent-color:#d8dce4}input[type=text]{border:1px solid #58595c;padding:8px;background:#222;color:white;width:100%;font:inherit}button{background:transparent;border:1px solid #666;color:inherit;font:inherit;padding:7px 9px;cursor:pointer}button:hover{background:#555}#buttons{display:flex;gap:8px;flex-wrap:wrap}#hint{position:fixed;right:10px;top:10px;border:0;color:#4a4b51;font:10px monospace;opacity:0;transition:opacity .2s}body:hover #hint,#hint:focus{opacity:.75}small{color:#a8a9ae}
+</style></head><body><canvas id="stage" width="720" height="900" aria-label="Scrolling typography behind four refractive glass spheres"></canvas><button id="hint" title="Show controls (H)">H / OPTICS</button>
+<section id="panel" hidden><header>GLASS / MARQUEE <button id="close">×</button></header><label>Typography<input id="phrase" type="text" value="ONLY ONE TIME, I PROMISE" maxlength="120"></label><label><span>Time <output id="timeV"></output></span><input id="time" type="range" min="0" max="9.3" step="0.0333333" value="0"></label><label><span>Duration <output id="durationV"></output></span><input id="duration" type="range" min="2" max="20" step=".1" value="9.3"></label><label><span>Refraction <output id="refractV"></output></span><input id="refract" type="range" min="0" max="1.6" step=".01" value="1"></label><label><span>Dispersion <output id="dispersionV"></output></span><input id="dispersion" type="range" min="0" max="2.5" step=".01" value="1"></label><label><span>Sphere scale <output id="scaleV"></output></span><input id="scale" type="range" min=".35" max="1.45" step=".01" value="1"></label><label><span>Surface shading <output id="shadeV"></output></span><input id="shade" type="range" min="0" max="2" step=".01" value="1"></label><div id="buttons"><button id="play">Pause</button><button id="reset">Reset</button><button id="snapshot">PNG</button></div><small>Space: play/pause · H: controls · ← →: seek · drag any sphere. All optical pixels are computed from live typography.</small></section>
+<script>
+'use strict';
+const W=720,H=900,BG=[240,241,246],DURATION=9.3;
+const canvas=document.getElementById('stage'), ctx=canvas.getContext('2d',{alpha:false});
+const source=document.createElement('canvas'),sc=source.getContext('2d',{willReadFrequently:true});
+const patch=document.createElement('canvas'),pc=patch.getContext('2d');
+const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const initialSpheres=[[24,308,91],[269,360,91],[137,524,70],[716,308,130]];
+const defaults={phrase:'ONLY ONE TIME, I PROMISE',duration:9.3,refract:1,dispersion:1,scale:1,shade:1};
+let settings={...defaults},spheres=initialSpheres.map(a=>[...a]),maps=[],mask,sourceW,travel=3388.25,t=0,playing=true,last=null,drag=null;
+const font='"Helvetica Neue", Arial, sans-serif';
+function buildTypography(){
+ const text=settings.phrase || ' ',chars=Array.from(text);sc.font=`333px ${font}`;const cap=sc.measureText('H').actualBoundingBoxAscent||239;
+ const size=333*244/cap;sc.font=`${size}px ${font}`;const sx=.994*333/size,tracking=-11.74,space=52.22;let x=7.25;const glyphs=[];
+ for(const ch of chars){if(ch===' '){x+=space;continue;}glyphs.push([ch,x]);x+=sc.measureText(ch).width*sx+tracking;}
+ const lastGlyph=glyphs.at(-1),end=lastGlyph?lastGlyph[1]+sc.measureText(lastGlyph[0]).actualBoundingBoxRight*sx:0;
+ sourceW=Math.max(W+4,Math.ceil(Math.max(x,end)+40));source.width=sourceW;source.height=H;sc.font=`${size}px ${font}`;sc.textBaseline='alphabetic';sc.fillStyle='#000';
+ sc.save();sc.scale(sx,1);for(const [ch,gx] of glyphs)sc.fillText(ch,gx/sx,524);sc.restore();
+ const rgba=sc.getImageData(0,0,sourceW,H).data;mask=new Uint8Array(sourceW*H);for(let i=0;i<mask.length;i++)mask[i]=rgba[i*4+3];
+ travel=settings.phrase===defaults.phrase?3388.25:Math.max(0,end-W+24);
+}
+// Integrated trapezoidal velocity, normalized to the measured overall travel.
+function progress(time){const T=278/30,a=3.68780557, v=517.62173382,drift=55.24758154;const q=clamp(time/Math.max(.01,settings.duration-1/30),0,1)*T;const integ=q<a?q*q/(2*a):q>T-a?T-a-(T-q)**2/(2*a):q-a/2;return (v*integ+drift*q)/(v*(T-a)+drift*T);}
+function buildOptics(){
+ maps=spheres.map(([cx,cy,rad])=>{
+  const r=rad*settings.scale,x0=Math.max(0,Math.floor(cx-r-1)),y0=Math.max(0,Math.floor(cy-r-1)),x1=Math.min(W,Math.ceil(cx+r+1)),y1=Math.min(H,Math.ceil(cy+r+1));
+  const w=Math.max(0,x1-x0),h=Math.max(0,y1-y0);if(!w||!h)return null;
+  const im=ctx.createImageData(w,h),N=w*h, ax=new Float32Array(N*3),ay=new Float32Array(N*3),light=new Float32Array(N),valid=[];
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   const k=j*w+i,dx=x0+i+.5-cx,dy=y0+j+.5-cy,rho=Math.hypot(dx,dy)/r,alpha=clamp((1-rho)*r+.5,0,1);if(alpha<=0)continue;valid.push(k);im.data[k*4+3]=Math.round(255*alpha);
+   const p=Math.min(rho,1),p2=p*p,z=Math.sqrt(Math.max(0,1-p2));
+   const base=1+settings.refract*(.00296767+.08524122*p2-.87111638*p2*p2);
+   const offsets=[-.01364324-.02820861*p2,0,-.01784502+.07059803*p2];
+   for(let c=0;c<3;c++){const factor=base+settings.refract*settings.dispersion*offsets[c];ax[k*3+c]=cx+dx*factor-.5;ay[k*3+c]=cy+dy*factor-.5;}
+   // A softly lit sphere: upper hemisphere is slightly grey, lower rim is luminous.
+   const vertical=dy/r, upper=-12*Math.max(0,-vertical)**1.25*(.38+.62*p2),lower=10*Math.max(0,vertical)**2*(.4+.6*p2), rim=2.5*Math.pow(p,14);
+   light[k]=(upper+lower+rim)*settings.shade;
+  }
+  return {x0,y0,w,h,im,ax,ay,light,valid};
+ });
+}
+function alphaAt(x,y){const ix=Math.floor(x),iy=Math.floor(y);if(ix<0||ix>=sourceW-1||iy<0||iy>=H-1)return 0;const fx=x-ix,fy=y-iy,k=iy*sourceW+ix;return (mask[k]*(1-fx)+mask[k+1]*fx)*(1-fy)+(mask[k+sourceW]*(1-fx)+mask[k+sourceW+1]*fx)*fy;}
+function render(time=t){
+ const offset=travel*progress(time);ctx.fillStyle=`rgb(${BG.join(',')})`;ctx.fillRect(0,0,W,H);ctx.drawImage(source,-offset,0);
+ for(const m of maps){if(!m)continue;const {im,ax,ay,light,valid,w,h,x0,y0}=m,d=im.data;
+  for(const k of valid){for(let c=0;c<3;c++){const q=k*3+c,a=alphaAt(ax[q]+offset,ay[q])/255;d[k*4+c]=Math.round(clamp((BG[c]+light[k])*(1-a),0,255));}}
+  if(patch.width!==w||patch.height!==h){patch.width=w;patch.height=h;}pc.putImageData(im,0,0);ctx.drawImage(patch,x0,y0);
+ }
+ ctx.fillStyle='#090a0b';ctx.font=`bold 13px ${font}`;ctx.textBaseline='alphabetic';ctx.fillText('@studio.baseline',51,65);
+ ctx.font=`32px ${font}`;const lines=['I know ... We probably can’t see the glass','anymore. But I couldn’t resist to use it for','one carousel about creative challenges →'];for(let i=0;i<lines.length;i++)ctx.fillText(lines[i],51,746+i*41.5);
+}
+function sync(){ $('time').max=settings.duration;$('time').value=t;$('timeV').value=t.toFixed(2)+' s';for(const k of ['duration','refract','dispersion','scale','shade']){$(k).value=settings[k];$(k+'V').value=settings[k].toFixed(k==='duration'?1:2);} $('phrase').value=settings.phrase;$('play').textContent=playing?'Pause':'Play';}
+function seek(v){t=clamp(v,0,settings.duration);render(t);sync();}
+function togglePlay(){playing=!playing;last=null;sync();}
+function loop(now){if(playing){if(last!==null)t=(t+(now-last)/1000)%settings.duration;render(t);if(!$('panel').hidden){$('time').value=t;$('timeV').value=t.toFixed(2)+' s';}}last=now;requestAnimationFrame(loop);}
+function reset(){settings={...defaults};spheres=initialSpheres.map(a=>[...a]);buildTypography();buildOptics();seek(0);last=null;}
+function togglePanel(){const p=$('panel');p.hidden=!p.hidden;sync();}
+$('hint').onclick=togglePanel;$('close').onclick=togglePanel;$('play').onclick=togglePlay;$('reset').onclick=reset;
+$('snapshot').onclick=()=>{const a=document.createElement('a');a.download='glass-marquee.png';a.href=canvas.toDataURL('image/png');a.click();};
+$('time').oninput=e=>{playing=false;seek(+e.target.value);};$('phrase').oninput=e=>{settings.phrase=e.target.value;buildTypography();render();};
+for(const k of ['duration','refract','dispersion','scale','shade'])$(k).oninput=e=>{const old=settings.duration;settings[k]=+e.target.value;if(k==='duration')t=t/old*settings.duration;else buildOptics();render();sync();};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key.toLowerCase()==='h')togglePanel();else if(e.code==='Space'){e.preventDefault();togglePlay();}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();playing=false;seek(t+(e.key==='ArrowLeft'?-1:1)/30);}});
+function point(e){const b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height];}
+canvas.onpointerdown=e=>{const [x,y]=point(e);for(let i=spheres.length-1;i>=0;i--){const [cx,cy,r]=spheres[i];if(Math.hypot(x-cx,y-cy)<=r*settings.scale){drag=[i,x-cx,y-cy];canvas.setPointerCapture(e.pointerId);break;}}};
+canvas.onpointermove=e=>{if(!drag)return;const [x,y]=point(e);spheres[drag[0]][0]=x-drag[1];spheres[drag[0]][1]=y-drag[2];buildOptics();render();};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+// Deterministic test interface; all rendering goes through the same function.
+window.study={seek:(v)=>{playing=false;seek(v);},getState:()=>({time:t,travel,settings:{...settings},spheres:spheres.map(x=>[...x])}),progress,render,reset};
+buildTypography();buildOptics();render(0);sync();requestAnimationFrame(loop);
+</script></body></html>

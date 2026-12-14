@@ -3,6 +3,7 @@ import argparse
 import base64
 import copy
 import io
+import hashlib
 import json
 import sys
 import zipfile
@@ -52,6 +53,30 @@ def build(root=ROOT, ui=None):
         if case["kind"] != "case-study":
             continue
         folder = (root / case["path"]).parent
+        standalone = [e for e in case["entrypoints"] if e["runtime"] == "Standalone HTML"]
+        if standalone:
+            variants = []
+            for entry in standalone:
+                path = safe_file(root, entry["path"])
+                raw = path.read_bytes()
+                html = raw.decode("utf-8")
+                if "</body>" not in html.lower():
+                    raise ValueError("Incomplete standalone HTML: " + entry["path"])
+                project = {"title": path.stem.replace("-", " ").title(),
+                           "standalone": True, "source": entry["path"]}
+                buffer = io.BytesIO()
+                with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+                    archive.writestr(path.name, raw)
+                    archive.writestr("README.md", "Open " + path.name +
+                                     " directly. Original controls: H. Full case sources and evidence: " +
+                                     case["path"] + "\n")
+                variants.append({"label": project["title"] + " / original",
+                                 "html": html, "project": project,
+                                 "package": base64.b64encode(buffer.getvalue()).decode("ascii"),
+                                 "report": {"resources": [case["id"]], "bytes": len(raw),
+                                            "sha256": hashlib.sha256(raw).hexdigest()}})
+            cases[case["id"]] = {"case": case["id"], "variants": variants}
+            continue
         descriptor = folder / "showcase.json"
         if not descriptor.is_file():
             continue

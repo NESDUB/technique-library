@@ -1,0 +1,109 @@
+{
+  "source_archive": "procedural-optical-projects(2).zip",
+  "admission_date": "2026-12-14",
+  "files": [
+    {
+      "path": "iris-wet-optics.html",
+      "git_blob_sha": "e32a57ba56c74fa46d76057660bbb38bc7802983",
+      "bytes": 23070
+    },
+    {
+      "path": "comparison.jpg",
+      "git_blob_sha": "78aef476306e98d0fbb1d6a199bf1dbc4e985988",
+      "bytes": 129059
+    },
+    {
+      "path": "gloss-comparison.jpg",
+      "git_blob_sha": "40d81ee8a51e14d70952f2838067759a404e3170",
+      "bytes": 164633
+    },
+    {
+      "path": "preview.png",
+      "git_blob_sha": "fc646e8acfeefe83cdb734d319f70eb44feffe02",
+      "bytes": 465409
+    },
+    {
+      "path": "wet-film-trials.jpg",
+      "git_blob_sha": "8808d8dfa8e01e795591fce1ae03d622fabfb57d",
+      "bytes": 161013
+    },
+    {
+      "path": "wet-optics.gif",
+      "git_blob_sha": "a13a700521e9782f8b7637998e785590762ff8cb",
+      "bytes": 13356748,
+      "split": {
+        "sha256": "9fd50ad16b8e5307f3af581d87d9cb3a66aba909d212f942bbc88a3132a4d82d",
+        "parts": [
+          {
+            "path": "wet-optics.gif.parts/000.part",
+            "bytes": 1800000,
+            "sha256": "aeb09273af107266a1aee005fbd67af5fc4f23cc47feb75d58f8f85f942e1517",
+            "git_blob_sha": "661dac1036ed9e803d173a42502b340120c6cf77"
+          },
+          {
+            "path": "wet-optics.gif.parts/001.part",
+            "bytes": 1800000,
+            "sha256": "a8e83aaecf77ede2fc841ae03e9a0962a6e0c41081f441b61e32846ecccc8782",
+            "git_blob_sha": "ccbb1dc40c6cb12baa4ea46cc1a96e5497d8a2a2"
+          },
+          {
+            "path": "wet-optics.gif.parts/002.part",
+            "bytes": 1800000,
+            "sha256": "dd5f14c1b677affb603c711f8e31f3f04b73df5a781a9de0a88470854d41f828",
+            "git_blob_sha": "25d051241c641f9adc1951005e28bc690960c0e8"
+          },
+          {
+            "path": "wet-optics.gif.parts/003.part",
+            "bytes": 1800000,
+            "sha256": "9bbfd8aeafaa4f34a466650ddb7f3f24d5fd7edcf4f53879c6297ffdfda0f47a",
+            "git_blob_sha": "f44f2e883961929d3fd64bd3090f355078ce9e2f"
+          },
+          {
+            "path": "wet-optics.gif.parts/004.part",
+            "bytes": 1800000,
+            "sha256": "0f7640926d4384d0435ee439f8484752bd17f4e65d8e7847a22da038bb269754",
+            "git_blob_sha": "d02718f496794d9a19cdf2848d9c1ea1fd62edbf"
+          },
+          {
+            "path": "wet-optics.gif.parts/005.part",
+            "bytes": 1800000,
+            "sha256": "4778ddc27f8b9c07226c9a6e75882b82907553b7eeb5c16f4d037da3d33c5c29",
+            "git_blob_sha": "9142f658103bef654e836b48bb4bf46e09f1cf9b"
+          },
+          {
+            "path": "wet-optics.gif.parts/006.part",
+            "bytes": 1800000,
+            "sha256": "04282e1a297c2f07b807176fd33e18cebf2deb7e0392f13494ba5d13bfe6a041",
+            "git_blob_sha": "81fb78df6d3e36cf51907434bba2d58d748b9ba8"
+          },
+          {
+            "path": "wet-optics.gif.parts/007.part",
+            "bytes": 756748,
+            "sha256": "b62e16009421a77bf11fd8678719623139ebfc760d710814fe468b0a66e178a6",
+            "git_blob_sha": "2ce92f36844f9045e9d773884338ef6d40bb4c3c"
+          }
+        ]
+      }
+    }
+  ],
+  "smoke": {
+    "browser": "headless Chromium",
+    "viewport": [
+      480,
+      360
+    ],
+    "method": "offline set_content; file URL blocked by environment",
+    "results": [
+      {
+        "path": "iris-wet-optics.html",
+        "canvas": true,
+        "h_controls_visible": false,
+        "screenshot_changed": false,
+        "errors": [
+          "WebGL unavailable"
+        ]
+      }
+    ],
+    "limits": "Not a reference fit, performance test, or complete runtime verification."
+  }
+}

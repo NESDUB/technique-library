@@ -1,0 +1,20 @@
+{
+  "reference_frames": 291,
+  "loop_frames": 146,
+  "duration_s": 4.866666666666666,
+  "final_same_timestamp_rgb_mse": 0.06702538952600597,
+  "second_recorded_cycle_rgb_mse": 0.05796786080465104,
+  "browser_verified": true,
+  "html_sha256": "33cf6309fb62606339f00f1d03e6c834d12b5eeddaac7119647f6b1afeb07b4e",
+  "selected_optical_calibration": {
+    "settings": {
+      "softness": 1.8,
+      "sheen": 0.83,
+      "glow": 0.28,
+      "dispersion": 0.65
+    },
+    "rgb_mse": 0.06702538952600597,
+    "luminance_mse": 0.06444561525328779,
+    "opponent_mse": 0.004288317836401231
+  }
+}

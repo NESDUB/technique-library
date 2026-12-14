@@ -1,0 +1,148 @@
+{
+  "source_archive": "procedural-optical-projects(2).zip",
+  "admission_date": "2026-12-14",
+  "files": [
+    {
+      "path": "annular-refraction/annular-refraction.html",
+      "git_blob_sha": "6e465d47dfb1fb74de1e304eaebecb06adbf2667",
+      "bytes": 7775
+    },
+    {
+      "path": "annular-refraction/fit_lens.py",
+      "git_blob_sha": "eb88d253db64d0560ce885465ec8583d02e76a3f",
+      "bytes": 2566
+    },
+    {
+      "path": "annular-refraction/test_annular.py",
+      "git_blob_sha": "bc5d1e7cc8d66c23cf954acf24390df717bc25e5",
+      "bytes": 1758
+    },
+    {
+      "path": "fisheye-lenses/fisheye-lenses.html",
+      "git_blob_sha": "bf5a77a390874f12d59d1beae4129ebdf64bea9a",
+      "bytes": 8197
+    },
+    {
+      "path": "glass-marquee/README.md",
+      "git_blob_sha": "dd7766f3fa0833bdc51f776e615fd4154f761c81",
+      "bytes": 2962
+    },
+    {
+      "path": "glass-marquee/analysis/chromafit.py",
+      "git_blob_sha": "934668a03469b1aaed7d17142b89d3b71cdfd380",
+      "bytes": 1275
+    },
+    {
+      "path": "glass-marquee/analysis/fit.py",
+      "git_blob_sha": "6bb2b34266de9c9edb0d82c1c4ce2c3ef8a227a4",
+      "bytes": 1714
+    },
+    {
+      "path": "glass-marquee/analysis/optics.py",
+      "git_blob_sha": "db641e8efa9eaeadf06f4c1431e0be83ddeaef39",
+      "bytes": 2248
+    },
+    {
+      "path": "glass-marquee/analysis/typefit.py",
+      "git_blob_sha": "0c2b2311292c4475301a58510828245e8a6df69f",
+      "bytes": 1313
+    },
+    {
+      "path": "glass-marquee/glass-marquee.html",
+      "git_blob_sha": "9eedd22cf0576fb03fe2c284fadc927f3c336e89",
+      "bytes": 10182
+    },
+    {
+      "path": "glass-marquee/render_video.py",
+      "git_blob_sha": "ff8ddf3a94c521fba63c9e552cc0e2e1bffc046c",
+      "bytes": 911
+    },
+    {
+      "path": "glass-marquee/verify.py",
+      "git_blob_sha": "85fd4f1b06cd24b61261381dc9d0eae79500a2e2",
+      "bytes": 2088
+    },
+    {
+      "path": "annular-refraction/annular-refraction-preview.png",
+      "git_blob_sha": "6c1b652ffaaa285beb1717e9fb5c6895644938bd",
+      "bytes": 58538
+    },
+    {
+      "path": "fisheye-lenses/fisheye-lenses-preview.png",
+      "git_blob_sha": "3bbf6cb85bcfdf831909f55d3fa24d2bf3b56276",
+      "bytes": 786274
+    },
+    {
+      "path": "glass-marquee/frame-1.png",
+      "git_blob_sha": "62102daa036f08474f8025cc903b1e0ea0b6c8be",
+      "bytes": 76243
+    },
+    {
+      "path": "glass-marquee/frame-2.png",
+      "git_blob_sha": "25e38b97a866cd2d42d83c828d6fcb9b2df7623a",
+      "bytes": 68872
+    },
+    {
+      "path": "glass-marquee/frame-3.png",
+      "git_blob_sha": "27758b51ff3a936da379d685c2204cda30ca8b7b",
+      "bytes": 62185
+    },
+    {
+      "path": "glass-marquee/frame-4.png",
+      "git_blob_sha": "1d89bfb52d267cf5aa22bfa8839e6afbd50dae05",
+      "bytes": 66136
+    },
+    {
+      "path": "glass-marquee/frame-5.png",
+      "git_blob_sha": "cfbaa935fdd40bd7305d49223cd082dddd08b38b",
+      "bytes": 75810
+    },
+    {
+      "path": "glass-marquee/frame-6.png",
+      "git_blob_sha": "b4dfa705b55eea7765832e6745e150c8c91b8292",
+      "bytes": 72534
+    },
+    {
+      "path": "glass-marquee/preview.png",
+      "git_blob_sha": "c7d71e6d0db3d339d689cb03abe8f51765e801af",
+      "bytes": 72070
+    },
+    {
+      "path": "glass-marquee/recreation.mp4",
+      "git_blob_sha": "63c4e7579a401e395d07c3f227c03b7757a19339",
+      "bytes": 1246953
+    }
+  ],
+  "smoke": {
+    "browser": "headless Chromium",
+    "viewport": [
+      480,
+      360
+    ],
+    "method": "offline set_content; file URL blocked by environment",
+    "results": [
+      {
+        "path": "annular-refraction/annular-refraction.html",
+        "canvas": true,
+        "h_controls_visible": true,
+        "screenshot_changed": true,
+        "errors": []
+      },
+      {
+        "path": "fisheye-lenses/fisheye-lenses.html",
+        "canvas": true,
+        "h_controls_visible": true,
+        "screenshot_changed": true,
+        "errors": []
+      },
+      {
+        "path": "glass-marquee/glass-marquee.html",
+        "canvas": true,
+        "h_controls_visible": true,
+        "screenshot_changed": true,
+        "errors": []
+      }
+    ],
+    "limits": "Not a reference fit, performance test, or complete runtime verification."
+  }
+}

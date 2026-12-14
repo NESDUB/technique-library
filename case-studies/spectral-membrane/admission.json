@@ -1,0 +1,101 @@
+{
+  "source_archive": "procedural-optical-projects(2).zip",
+  "admission_date": "2026-12-14",
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob_sha": "71f3548722931d3c6eceac200f8e46aab5599ec9",
+      "bytes": 1307
+    },
+    {
+      "path": "build.py",
+      "git_blob_sha": "e4d580e2a69718fb85627ab3a9881c99e7845fe2",
+      "bytes": 4966
+    },
+    {
+      "path": "candidate.frag",
+      "git_blob_sha": "4f02b5c73f12aa7a3bbd966621080549ba947564",
+      "bytes": 2137
+    },
+    {
+      "path": "controller.js",
+      "git_blob_sha": "661bed656186ff1cf4965fa040f5f470b32150ce",
+      "bytes": 3299
+    },
+    {
+      "path": "experiment.py",
+      "git_blob_sha": "11b84ab2755ee8be4fd84cd6d34df55490e48984",
+      "bytes": 5741
+    },
+    {
+      "path": "frame-measurements.csv",
+      "git_blob_sha": "678864f9604a6467b2054205440899cd8fe208e2",
+      "bytes": 29964
+    },
+    {
+      "path": "render.py",
+      "git_blob_sha": "803c66ba078998eac0a74549d7095cedf12da1c7",
+      "bytes": 4986
+    },
+    {
+      "path": "spectral-membrane.html",
+      "git_blob_sha": "3b65ea535bb1e5ff3da5c16fb0218aa383e60870",
+      "bytes": 6773
+    },
+    {
+      "path": "verification.json",
+      "git_blob_sha": "be730968cd2f679e4fe62dbac44170ae684ffe96",
+      "bytes": 666
+    },
+    {
+      "path": "candidates.jpg",
+      "git_blob_sha": "847368ef8d0b14293da8582b3635b218a6cb4bed",
+      "bytes": 158815
+    },
+    {
+      "path": "lobe-test.jpg",
+      "git_blob_sha": "ea71fb98ebf73cae6b441e544c96485dfd560fb8",
+      "bytes": 172122
+    },
+    {
+      "path": "loop.gif",
+      "git_blob_sha": "44eda11d6ba7ad0fec2a3fe5fa527f1826e01429",
+      "bytes": 2891736
+    },
+    {
+      "path": "refinement.jpg",
+      "git_blob_sha": "6ffe7c60bb78cca57b891313578d1036ce428894",
+      "bytes": 175855
+    },
+    {
+      "path": "seeds.jpg",
+      "git_blob_sha": "04a3e06b3869f8cb82728770b6a4a281b83de800",
+      "bytes": 111201
+    },
+    {
+      "path": "shader-preview.jpg",
+      "git_blob_sha": "895d7f706fc2117dcf474b5fd89d54a4cbf123dd",
+      "bytes": 42894
+    }
+  ],
+  "smoke": {
+    "browser": "headless Chromium",
+    "viewport": [
+      480,
+      360
+    ],
+    "method": "offline set_content; file URL blocked by environment",
+    "results": [
+      {
+        "path": "spectral-membrane.html",
+        "canvas": true,
+        "h_controls_visible": false,
+        "screenshot_changed": false,
+        "errors": [
+          "WebGL unavailable"
+        ]
+      }
+    ],
+    "limits": "Not a reference fit, performance test, or complete runtime verification."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "case-study.visual.iris-wet-optics",
+  "name": "Iris Wet Optics",
+  "kind": "case-study",
+  "domain": "visual",
+  "tags": [
+    "optics",
+    "procedural",
+    "iris-wet-optics",
+    "reference-extraction"
+  ],
+  "path": "case-studies/iris-wet-optics/README.md",
+  "entrypoints": [
+    {
+      "path": "case-studies/iris-wet-optics/experiments/release/iris-wet-optics.html",
+      "runtime": "Standalone HTML"
+    }
+  ],
+  "applicability": "Folded procedural spectral caustics with a separate liquid-film refraction and directional sheen pass.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/iris-wet-optics/experiments/release/iris-wet-optics.html",
+    "source_sha256": "6d674248a927960a4d402af4892fda224b1ad648a6e026261c21904a6acd9ee2",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Supplied comparison images and GIF retained; current browser WebGL unavailable. No numerical reference-fit or browser pass claimed."
+}

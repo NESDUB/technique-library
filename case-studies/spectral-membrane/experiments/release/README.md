@@ -1,0 +1,6 @@
+# Spectral membrane — generative mechanism experiment
+Open spectral-membrane.html in a WebGL browser. H opens controls, Space pauses. The shader uses a seeded sum of seven smooth plane waves, rotating coordinates, a signed blend of an oval and a curved dividing field, and independent narrow and broad signed RGB responses. It uses no source frames or fitted frame geometry. The field blend peaks twice in three seconds; the whole domain rotates once in six seconds. Changing seed changes the perturbation field, not the underlying topology schedule.
+
+The final exact shader compiled and linked via Mesa EGL and rendered 180 frames. Three seeds were checked at six selected times, including the seam and 180-degree rotational symmetry. JS syntax passed; browser integration remains untested. The candidate is not a recovered original algorithm, nor does the match in mean motion prove matching local dynamics. The seed field is a Fourier-wave sum, not OpenSimplex2S. The reference has stronger irregularity, more pronounced spectral polarity variation and more complex topology. GIF preview is 15 fps; HTML is continuous.
+
+experiment.py is a NumPy prototype; final shader is candidate.frag, build.py assembles HTML, render.py renders via EGL. The measurement CSV is from all 360 decoded reference frames.

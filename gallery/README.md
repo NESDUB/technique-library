@@ -48,3 +48,9 @@ ASSUMED: an offline, generated single-file gallery is the initial implementation
 The static admission regression is recorded in [Deformed Lattice Halftone migration results](../case-studies/deformed-lattice-halftone/migration-results.json); no gallery implementation changes were necessary.
 
 The Full-Bleed Gallery redesign has not yet been executed against a complete checkout in a browser; the earlier mockup interaction tests do not establish production integration correctness.
+
+## Standalone optical studies
+
+The gallery also accepts case-owned `Standalone HTML` entrypoints, without claiming they implement the specimen mount contract. The four optical groups expose six original HTML variants; Lens Optics keeps its three variants in the Assembly selector. The gallery uses the existing sandbox and full-viewport stage. Native H controls and pointer/arrow interactions remain intact; C invokes H through the source-checked preview bridge when the native panel is available. The standalone ZIP contains the exact HTML and launch instructions, not the complete case evidence archive. The original case files, analysis and previews remain in the repository. Two large GIFs are stored as binary parts and can be restored with `python3 tools/restore-optical-previews.py`.
+
+The standalone preview bridge does not alter exported HTML. Canonical mountable specimen adapters and the assembler are unchanged. The standalone controls have not been restyled into the shared mountable harness; that requires a separate renderer/parameter-contract extraction. Browser integration of the revised gallery is not yet verified.

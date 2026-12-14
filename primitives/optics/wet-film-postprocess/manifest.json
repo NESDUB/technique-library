@@ -1,0 +1,24 @@
+{
+  "id": "primitive.optics.wet-film-postprocess",
+  "name": "Wet-Film Optical Postprocess",
+  "kind": "primitive",
+  "domain": "optics",
+  "tags": [
+    "optics",
+    "procedural",
+    "wet-film-postprocess"
+  ],
+  "path": "primitives/optics/wet-film-postprocess/README.md",
+  "entrypoints": [],
+  "applicability": "Apply an independent refractive liquid-film pass to an already rendered scene texture.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/iris-wet-optics/experiments/release/iris-wet-optics.html",
+    "cases": [
+      "case-study.visual.iris-wet-optics"
+    ]
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
+}

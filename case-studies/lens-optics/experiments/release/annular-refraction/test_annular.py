@@ -1,0 +1,8 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import hashlib
+p=Path('/mnt/data/annular-refraction.html')
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+ page=b.new_page(viewport={'width':564,'height':423},device_scale_factor=1);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(p.read_text());page.locator('#toggle').evaluate('(e)=>e.style.visibility="hidden"');page.screenshot(path='/mnt/data/annular-refraction-preview.png');
+ assert not errors,errors;assert page.locator('#error').inner_text()=='';a=page.locator('canvas').evaluate('(c)=>c.toDataURL()');page.keyboard.press('h');assert page.locator('#panel').is_visible();page.locator('#top').fill('Optics');assert a!=page.locator('canvas').evaluate('(c)=>c.toDataURL()');page.locator('#reset').click();assert a==page.locator('canvas').evaluate('(c)=>c.toDataURL()');page.locator('#disp').fill('0');assert a!=page.locator('canvas').evaluate('(c)=>c.toDataURL()');page.locator('#reset').click();page.keyboard.press('h');page.mouse.move(282,215);page.mouse.down();page.mouse.move(310,228);page.mouse.up();assert a!=page.locator('canvas').evaluate('(c)=>c.toDataURL()');page.keyboard.press('r');assert a==page.locator('canvas').evaluate('(c)=>c.toDataURL()');page.set_viewport_size({'width':900,'height':650});assert page.locator('canvas').evaluate('(c)=>[c.width,c.height]')==[900,650];assert not errors,errors;print('PASS: Canvas 2D render; editable typography; dispersion control; pointer drag; deterministic reset; resize.');print('SHA256',hashlib.sha256(p.read_bytes()).hexdigest());b.close()
