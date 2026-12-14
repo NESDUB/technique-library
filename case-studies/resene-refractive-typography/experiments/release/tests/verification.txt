@@ -1,0 +1,5 @@
+Final release verification
+PASS: JavaScript syntax (node --check src/renderer.js)
+PASS: Chromium rendered all 146 frames
+PASS: exact loop boundary, animation, optics, editable text, deterministic return, controls, resize
+HTML SHA-256: 33cf6309fb62606339f00f1d03e6c834d12b5eeddaac7119647f6b1afeb07b4e

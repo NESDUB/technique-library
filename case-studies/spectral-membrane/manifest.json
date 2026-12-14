@@ -1,0 +1,29 @@
+{
+  "id": "case-study.visual.spectral-membrane",
+  "name": "Spectral Membrane",
+  "kind": "case-study",
+  "domain": "visual",
+  "tags": [
+    "optics",
+    "procedural",
+    "spectral-membrane",
+    "reference-extraction"
+  ],
+  "path": "case-studies/spectral-membrane/README.md",
+  "entrypoints": [
+    {
+      "path": "case-studies/spectral-membrane/experiments/release/spectral-membrane.html",
+      "runtime": "Standalone HTML"
+    }
+  ],
+  "applicability": "Seeded rotating signed field with narrow and broad spectral responses and a six-second cycle.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/spectral-membrane/experiments/release/spectral-membrane.html",
+    "source_sha256": "68a499404eaa31e525845ac45fe3384582cd5a71a40219380d8af04580253abf",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Original release reports Mesa EGL rendering of 180 frames and seam/symmetry checks for three seeds. Current browser WebGL unavailable; browser integration not verified."
+}

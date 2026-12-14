@@ -1,0 +1,27 @@
+{
+  "reference_frames": 360,
+  "fundamental_duration_seconds": 6,
+  "render_frames": 180,
+  "reference_mean_chroma": 0.16692726606417602,
+  "render_mean_chroma": 0.1806839659148982,
+  "reference_mean_frame_change": 0.03390308059209051,
+  "render_mean_frame_change": 0.03355981759416158,
+  "seed_tests": [
+    {
+      "seed": 17,
+      "seam_max_8bit": 0,
+      "half_rotation_mae": 4.841442749939482e-07
+    },
+    {
+      "seed": 42,
+      "seam_max_8bit": 0,
+      "half_rotation_mae": 6.051803437424353e-07
+    },
+    {
+      "seed": 93,
+      "seam_max_8bit": 0,
+      "half_rotation_mae": 3.227628499959655e-07
+    }
+  ],
+  "browser_integration": "not tested"
+}

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iris — Inverse Optical Field</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#050509;color:#ddd;overflow:hidden;font:12px system-ui,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}button,input{font:inherit}button{background:#18191d;color:#ddd;border:1px solid #ffffff25;border-radius:6px;padding:7px 10px;cursor:pointer}#toggle{position:fixed;right:12px;bottom:12px;opacity:.45}#toggle:hover{opacity:1}#panel{position:fixed;right:12px;bottom:50px;width:min(310px,calc(100vw - 24px));max-height:80vh;overflow:auto;background:#101115e8;border:1px solid #ffffff25;padding:16px;border-radius:10px;backdrop-filter:blur(16px)}#panel[hidden]{display:none}h1{font-size:12px;letter-spacing:.12em;margin:0 0 16px;font-weight:500}label{display:grid;grid-template-columns:1fr auto;gap:5px;margin:11px 0}input[type=range]{grid-column:1/-1;width:100%;accent-color:#b8b8c4}output{font-variant-numeric:tabular-nums;color:#aaa}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}#status{color:#aaa;margin-top:12px;line-height:1.5}#error{position:fixed;inset:0;display:grid;place-content:center;padding:32px;text-align:center;color:#ccc}#error[hidden]{display:none}
+</style></head><body><canvas id="art"></canvas><div id="error" hidden></div>
+<button id="toggle" aria-label="Toggle controls">H · Controls</button>
+<aside id="panel" hidden><h1>IRIS / FOLDED CAUSTICS</h1><div id="sliders"></div>
+<div class="actions"><button id="play">Pause</button><button id="reset">Reset</button><button id="save">PNG</button></div><div id="status"></div></aside>
+<script id="vertex" type="x-shader/x-vertex">attribute vec2 a_pos; void main(){gl_Position=vec4(a_pos,0.,1.);}</script><script id="fragment" type="x-shader/x-fragment">precision highp float;
+uniform vec2 u_res;
+uniform float u_time,u_radius,u_scale,u_radial,u_warp,u_dispersion,u_gain,u_grain,u_duration,u_seed,u_motion,u_mode,u_angle,u_aspect,u_fold,u_tone,u_mix,u_loop,u_transfer,u_timepath,u_softness;
+const float PI=3.141592653589793;
+    vec4 permute(vec4 t) {
+      return t * (t * 34.0 + 133.0);
+    }
+
+    // 48-vector cuboctahedron + rhombic dodecahedron gradient table (branchless)
+    vec3 grad(float hash) {
+      vec3 cube = mod(floor(hash / vec3(1.0, 2.0, 4.0)), 2.0) * 2.0 - 1.0;
+      vec3 cuboct = cube;
+
+      // Zero out component idx = floor(hash / 16.0) without dynamic vector indexing
+      float idx = floor(hash / 16.0);
+      cuboct *= vec3(
+        step(0.5, abs(idx - 0.0)),
+        step(0.5, abs(idx - 1.0)),
+        step(0.5, abs(idx - 2.0))
+      );
+
+      float type = mod(floor(hash / 8.0), 2.0);
+      vec3 rhomb = (1.0 - type) * cube + type * (cuboct + cross(cube, cuboct));
+
+      vec3 g = cuboct * 1.22474487139 + rhomb;
+      g *= (1.0 - 0.042942436724648037 * type) * 3.5946317686139184;
+      return g;
+    }
+
+    // Single BCC lattice half: returns vec4(dVal/dx, dVal/dy, dVal/dz, val)
+    vec4 os2_part(vec3 X) {
+      vec3 b = floor(X);
+      vec4 i4 = vec4(X - b, 2.5);
+
+      // Select 4 simplex vertices on the BCC lattice
+      vec3 v1 = b + floor(dot(i4, vec4(0.25)));
+      vec3 v2 = b + vec3(1.0, 0.0, 0.0) + vec3(-1.0, 1.0, 1.0) * floor(dot(i4, vec4(-0.25, 0.25, 0.25, 0.35)));
+      vec3 v3 = b + vec3(0.0, 1.0, 0.0) + vec3(1.0, -1.0, 1.0) * floor(dot(i4, vec4(0.25, -0.25, 0.25, 0.35)));
+      vec3 v4 = b + vec3(0.0, 0.0, 1.0) + vec3(1.0, 1.0, -1.0) * floor(dot(i4, vec4(0.25, 0.25, -0.25, 0.35)));
+
+      // Hash vertex coordinates identically to Python permute chain
+      vec4 hashes = permute(mod(vec4(v1.x, v2.x, v3.x, v4.x), 289.0));
+      hashes = permute(mod(hashes + vec4(v1.y, v2.y, v3.y, v4.y), 289.0));
+      hashes = mod(permute(mod(hashes + vec4(v1.z, v2.z, v3.z, v4.z), 289.0)), 48.0);
+
+      // Radial falloff kernel a = max(0.75 - r^2, 0)
+      vec3 d1 = X - v1;
+      vec3 d2 = X - v2;
+      vec3 d3 = X - v3;
+      vec3 d4 = X - v4;
+
+      vec4 a = max(0.75 - vec4(dot(d1, d1), dot(d2, d2), dot(d3, d3), dot(d4, d4)), 0.0);
+      vec4 aa = a * a;
+      vec4 aaaa = aa * aa;
+
+      vec3 g1 = grad(hashes.x);
+      vec3 g2 = grad(hashes.y);
+      vec3 g3 = grad(hashes.z);
+      vec3 g4 = grad(hashes.w);
+
+      vec4 extr = vec4(dot(d1, g1), dot(d2, g2), dot(d3, g3), dot(d4, g4));
+      vec4 term = aa * a * extr;
+
+      // Analytical spatial derivative & scalar noise value
+      vec3 deriv = -8.0 * (d1 * term.x + d2 * term.y + d3 * term.z + d4 * term.w)
+                 + (g1 * aaaa.x + g2 * aaaa.y + g3 * aaaa.z + g4 * aaaa.w);
+      float val = dot(aaaa, extr);
+
+      return vec4(deriv, val);
+    }
+
+    // Value-only BCC lattice half (faster path for chromatic dispersion side channels)
+    float os2_part_val(vec3 X) {
+      vec3 b = floor(X);
+      vec4 i4 = vec4(X - b, 2.5);
+
+      vec3 v1 = b + floor(dot(i4, vec4(0.25)));
+      vec3 v2 = b + vec3(1.0, 0.0, 0.0) + vec3(-1.0, 1.0, 1.0) * floor(dot(i4, vec4(-0.25, 0.25, 0.25, 0.35)));
+      vec3 v3 = b + vec3(0.0, 1.0, 0.0) + vec3(1.0, -1.0, 1.0) * floor(dot(i4, vec4(0.25, -0.25, 0.25, 0.35)));
+      vec3 v4 = b + vec3(0.0, 0.0, 1.0) + vec3(1.0, 1.0, -1.0) * floor(dot(i4, vec4(0.25, 0.25, -0.25, 0.35)));
+
+      vec4 hashes = permute(mod(vec4(v1.x, v2.x, v3.x, v4.x), 289.0));
+      hashes = permute(mod(hashes + vec4(v1.y, v2.y, v3.y, v4.y), 289.0));
+      hashes = mod(permute(mod(hashes + vec4(v1.z, v2.z, v3.z, v4.z), 289.0)), 48.0);
+
+      vec3 d1 = X - v1;
+      vec3 d2 = X - v2;
+      vec3 d3 = X - v3;
+      vec3 d4 = X - v4;
+
+      vec4 a = max(0.75 - vec4(dot(d1, d1), dot(d2, d2), dot(d3, d3), dot(d4, d4)), 0.0);
+      vec4 aa = a * a;
+      vec4 aaaa = aa * aa;
+
+      vec4 extr = vec4(
+        dot(d1, grad(hashes.x)),
+        dot(d2, grad(hashes.y)),
+        dot(d3, grad(hashes.z)),
+        dot(d4, grad(hashes.w))
+      );
+      return dot(aaaa, extr);
+    }
+
+    // Orthonormal rotation matrix M (column-major in GLSL) for XY-plane isotropy
+    const mat3 OS2_M = mat3(
+       0.788675134594813, -0.211324865405187,  0.577350269189626,
+      -0.211324865405187,  0.788675134594813,  0.577350269189626,
+      -0.577350269189626, -0.577350269189626,  0.577350269189626
+    );
+
+    vec4 os2_improveXY(vec3 X) {
+      vec3 Xr = OS2_M * X;
+      vec4 r1 = os2_part(Xr);
+      vec4 r2 = os2_part(Xr + 144.5);
+      // In GLSL, row-vector * mat3 equals transpose(M) * vec3 (WebGL1 & WebGL2 safe)
+      vec3 deriv = (r1.xyz + r2.xyz) * OS2_M;
+      return vec4(deriv, r1.w + r2.w);
+    }
+
+    float os2_improveXY_val(vec3 X) {
+      vec3 Xr = OS2_M * X;
+      return os2_part_val(Xr) + os2_part_val(Xr + 144.5);
+    }
+
+    float hash13(vec3 p3) {
+      p3 = fract(p3 * 0.1031);
+      p3 += dot(p3, p3.zyx + 31.32);
+      return fract((p3.x + p3.y) * p3.z);
+    }
+
+    float gaussianGrain(vec2 fragCoord, float frameSeed) {
+      float u1 = hash13(vec3(fragCoord, frameSeed));
+      float u2 = hash13(vec3(fragCoord + vec2(37.17, 17.83), frameSeed + 13.7));
+      float u3 = hash13(vec3(fragCoord + vec2(91.41, 63.29), frameSeed + 29.3));
+      // Sum of 3 uniform [0,1] centered to [-1.5, 1.5] has std dev = 0.5 -> *2.0 gives unit std dev
+      return ((u1 + u2 + u3) - 1.5) * 2.0;
+    }
+
+
+float light(float v){float t=clamp(.5+.5*v,0.,1.);float body=pow(smoothstep(.18,.92,t),u_tone);float contour=exp(-((t-.45)/.105)*((t-.45)/.105));return mix(body,.72*body+.16*contour,u_transfer);}
+
+uniform float u_colorMode,u_offset,u_chroma,u_hueMix,u_zoom;
+vec3 nativeField(vec2 uv,float z){
+ float ca=cos(u_angle),sa=sin(u_angle);
+ vec2 v=vec2(uv.x*ca-uv.y*sa,uv.x*sa+uv.y*ca)*vec2(1.,u_aspect);
+ vec3 X=vec3(v,z), w=os2_improveXY(X).xyz/u_warp;
+ vec3 D=normalize(vec3(v,0.0001));
+ vec3 Y=X-w;
+ float G=os2_improveXY_val(Y);
+ float R=os2_improveXY_val(Y-u_offset*D+u_dispersion*w);
+ float B=os2_improveXY_val(Y+u_offset*D-u_dispersion*w);
+ vec3 c=vec3(light(R),light(G),light(B));
+ float base=light(G);
+ // A: independent radial wavelength samples.
+ if(u_colorMode>0.5){
+   // B: locally varying spectral phase, tied to the evolving field derivatives.
+   vec4 f=os2_improveXY(Y);
+   float phase=6.2831853*(.55*f.w+.20*dot(f.xyz,D)+.20);
+   vec3 tint=.5+.5*cos(phase+vec3(0.,-2.0943951,2.0943951));
+   float lum=dot(tint,vec3(.2126,.7152,.0722));
+   tint=(tint-lum)*base;
+   c=mix(c,vec3(base)+tint*u_chroma,u_hueMix);
+ }
+ if(u_colorMode>1.5){
+   // C: iridescence from a local spectral phase; cool neutral at high intensity.
+   vec4 f=os2_improveXY(Y);
+   float h=fract(.42*f.w+.30*dot(f.xyz,D)+.48);
+   vec3 hue=clamp(abs(fract(h+vec3(0.,.6666667,.3333333))*6.-3.)-1.,0.,1.);
+   float l=dot(hue,vec3(.2126,.7152,.0722));
+   c=mix(c,vec3(base)+(hue-l)*base*u_chroma,u_hueMix);
+ }
+ float l=dot(c,vec3(.2126,.7152,.0722));
+ c=mix(vec3(l),c,u_chroma);
+ c=mix(c,vec3(l)*vec3(.95,1.03,.99),smoothstep(.48,.85,l)*.60);
+ return max(c,0.);
+}
+vec3 field(float theta,float r,float z,float shift){float s=max(0.,r-u_radius),q=r-u_fold;float radial=u_radial*s;if(u_mode>1.5 && u_mode<2.5)radial=u_radial*q*q;if(u_mode>2.5)radial=u_radial*sqrt(q*q+.0004);vec2 d=vec2(cos(theta),sin(theta));if(u_mode<.5){float x=theta*u_scale;vec3 c=nativeField(vec2(x+shift,radial),z);float seam=smoothstep(PI-.35,PI,abs(theta));if(seam>.001)c=mix(c,nativeField(vec2(x-sign(theta)*2.*PI*u_scale+shift,radial),z),.5*seam);return c;}vec2 uv=d*(u_scale+radial)+vec2(shift,0.);vec3 c=nativeField(uv,z);if(u_softness>.001){vec2 du=vec2(-d.y,d.x)*u_softness;c=.60*c+.20*nativeField(uv+du,z)+.20*nativeField(uv-du,z);}return c;}
+float hueMap(float h){float x=fract(h-.75)*12.;float i=floor(x);float f=fract(x);float y=0.;if(i<0.5){y=mix(0.00000000,0.23840274,f);return fract(y+.75);}if(i<1.5){y=mix(0.23840274,0.27593890,f);return fract(y+.75);}if(i<2.5){y=mix(0.27593890,0.31434349,f);return fract(y+.75);}if(i<3.5){y=mix(0.31434349,0.36711087,f);return fract(y+.75);}if(i<4.5){y=mix(0.36711087,0.43118475,f);return fract(y+.75);}if(i<5.5){y=mix(0.43118475,0.52383362,f);return fract(y+.75);}if(i<6.5){y=mix(0.52383362,0.67144502,f);return fract(y+.75);}if(i<7.5){y=mix(0.67144502,0.76405000,f);return fract(y+.75);}if(i<8.5){y=mix(0.76405000,0.83291765,f);return fract(y+.75);}if(i<9.5){y=mix(0.83291765,0.87630681,f);return fract(y+.75);}if(i<10.5){y=mix(0.87630681,0.91313064,f);return fract(y+.75);}if(i<11.5){y=mix(0.91313064,1.00000000,f);return fract(y+.75);}return h;}
+uniform float u_grade,u_sat;
+vec3 spectralGrade(vec3 c){
+ float l=dot(c,vec3(.2126,.7152,.0722));
+ float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),d=mx-mn;
+ if(d<.0001)return c;
+ float h=0.;
+ if(mx==c.r)h=mod((c.g-c.b)/d,6.);
+ else if(mx==c.g)h=(c.b-c.r)/d+2.;
+ else h=(c.r-c.g)/d+4.;
+ h=fract(h/6.);
+ float ht=hueMap(h);
+ float delta=fract(ht-h+.5)-.5;
+ h=fract(h+u_grade*delta);
+ vec3 hue=clamp(abs(fract(h+vec3(0.,.6666667,.3333333))*6.-3.)-1.,0.,1.);
+ float sat=d/max(mx,.0001)*u_sat;
+ vec3 col=mix(vec3(1.),hue,clamp(sat,0.,.95));
+ return col*(l/max(dot(col,vec3(.2126,.7152,.0722)),.05));
+}
+
+void main(){vec2 p=((vec2(gl_FragCoord.x,u_res.y-gl_FragCoord.y)-u_res*.5)/(.5*min(u_res.x,u_res.y)))*u_zoom;float r=length(p),theta=atan(p.y,p.x);float time=mod(u_time,u_duration),phase=time/u_duration;float z=u_seed+time*u_motion;float blend=smoothstep(1.-u_loop,1.,phase);vec3 c;if(u_timepath<.5){c=field(theta,r,z,0.);if(blend>.0001)c=mix(c,field(theta,r,z-u_duration*u_motion,0.),blend);}else{float t=2.*PI*phase;c=field(theta,r,u_seed+u_motion*.35*sin(t),u_motion*.35*cos(t));}float edge=u_radius+.008*sin(theta*19.)+.006*sin(theta*31.+1.);float mask=smoothstep(edge-.035,edge+.075,r);float fade=1.-.48*smoothstep(.55,1.30,r);c=spectralGrade(c);c*=u_gain*mask*fade;c+=vec3(.008,.01,.019);vec3 n=vec3(gaussianGrain(gl_FragCoord.xy,floor(time*25.)),gaussianGrain(gl_FragCoord.xy+vec2(17.,31.),floor(time*25.)+12.),gaussianGrain(gl_FragCoord.xy+vec2(43.,11.),floor(time*25.)+32.));c+=n*u_grain*vec3(.85,.90,1.12);gl_FragColor=vec4(clamp(c,0.,1.),1.);}
+</script><script id="wetFragment" type="x-shader/x-fragment">
+precision highp float;
+uniform sampler2D u_scene;
+uniform vec2 u_res;
+uniform float u_time,u_duration,u_wet,u_smear,u_sheen,u_wetDisp,u_grain,u_radius,u_zoom;
+const float TAU=6.28318530718;
+float hash13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+vec2 surfaceGradient(vec2 p,float t){
+    // Three broad, continuously evolving liquid-film slopes.
+    vec2 a=vec2(4.1,2.7),b=vec2(-2.8,5.2),c=vec2(8.0,-4.0);
+    return .45*a*cos(dot(a,p)+.70*sin(t))+
+           .28*b*cos(dot(b,p)+1.1*cos(t))+
+           .12*c*cos(dot(c,p)+.45*sin(t+1.4));
+}
+vec3 sampleScene(vec2 p,vec2 axis,float chroma){
+    vec2 d=axis*chroma;
+    return vec3(texture2D(u_scene,p-d).r,texture2D(u_scene,p).g,texture2D(u_scene,p+d).b);
+}
+void main(){
+    vec2 uv=gl_FragCoord.xy/u_res;
+    float halfSize=.5*min(u_res.x,u_res.y);
+    vec2 p=(gl_FragCoord.xy-u_res*.5)/halfSize;
+    float r=length(p);
+    vec2 radial=p/max(r,.0001);
+    float t=TAU*mod(u_time,u_duration)/u_duration;
+    vec2 px=(halfSize/250.)/u_res;
+    vec2 slope=surfaceGradient(p,t);
+    vec2 warped=uv+slope*u_wet*px;
+    vec2 dir=normalize(radial+.14*slope+vec2(.0001));
+    vec2 axis=dir*px;
+    vec3 core=sampleScene(warped,axis,u_wetDisp);
+    // Forward/backward rays have unequal weights: wet light spreads into
+    // elongated translucent veils, without replacing the sharply resolved core.
+    vec3 veil=vec3(0.);
+    float wsum=0.;
+    vec3 peak=vec3(0.);
+    for(int i=-24;i<=24;i++){
+        float k=float(i)/24.;
+        float w=exp(-2.2*abs(k))*(k>0.?1.:.70);
+        vec3 c=sampleScene(warped+axis*k*u_smear,axis,u_wetDisp*(1.+abs(k)));
+        veil+=c*w;wsum+=w;
+        // Highlight-biased transport. Retain the strongest nearby spectral
+        // contribution, with a smooth directional falloff.
+        float lum=dot(c,vec3(.2126,.7152,.0722));
+        peak=max(peak,c*smoothstep(.12,.72,lum)*exp(-1.7*abs(k)));
+    }
+    veil/=wsum;
+    vec3 c=mix(core,veil,.14*u_sheen);
+    // Highlight-dependent halation, not uniform fog.
+    vec3 spill=max(veil-core,0.);
+    float l=dot(veil,vec3(.2126,.7152,.0722));
+    c+=spill*u_sheen*.38+veil*smoothstep(.16,.70,l)*u_sheen*.12;
+    c+=max(peak-core,0.)*.52*u_sheen;
+    // Preserve the pupil occlusion and keep grain above the optical layer.
+    float edge=u_radius/max(u_zoom,.001);
+    float mask=smoothstep(edge-.035,edge+.035,r);
+    c=mix(texture2D(u_scene,uv).rgb,c,mask);
+    vec3 n=vec3(hash13(vec3(gl_FragCoord.xy,floor(mod(u_time,u_duration)*25.))),
+        hash13(vec3(gl_FragCoord.xy+vec2(17.,31.),floor(mod(u_time,u_duration)*25.)+12.)),
+        hash13(vec3(gl_FragCoord.xy+vec2(43.,11.),floor(mod(u_time,u_duration)*25.)+32.)))-.5;
+    c+=n*u_grain*vec3(1.7,1.8,2.24);
+    gl_FragColor=vec4(clamp(c,0.,1.),1.);
+}
+</script><script>
+const initial={"radius": 0.36, "scale": 2.7, "radial": 5, "warp": 16, "dispersion": 0.5, "gain": 1.3, "grain": 0.035, "duration": 1.92, "seed": 17.0, "motion": 1.3, "mode": 2, "angle": 0, "aspect": 1.0, "fold": 0.627, "tone": 2.1, "mix": 0.8, "loop": 0.28, "transfer": 0.7, "timepath": 0.0, "softness": 0.15, "colorMode": 2, "offset": 0.15, "chroma": 0.9, "hueMix": 0.65, "grade": 1, "sat": 1, "zoom": 1.2, "wet": 2.3, "smear": 42, "sheen": 0.95, "wetDisp": 0.65};
+const state={...initial,speed:1,quality:1};
+const canvas=document.getElementById('art');
+const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true});
+const error=document.getElementById('error');
+if(!gl){error.hidden=false;error.textContent='WebGL is unavailable on this browser. Enable hardware acceleration and reload.';throw Error('WebGL unavailable')}
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+let program;
+try{
+ program=gl.createProgram();
+ gl.attachShader(program,compile(gl.VERTEX_SHADER,document.getElementById('vertex').textContent));
+ gl.attachShader(program,compile(gl.FRAGMENT_SHADER,document.getElementById('fragment').textContent));
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+}catch(e){error.hidden=false;error.textContent=e.message;throw e}
+gl.useProgram(program);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const a=gl.getAttribLocation(program,'a_pos');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+const uniforms={};for(const k of [...Object.keys(initial),'time','res'])uniforms[k]=gl.getUniformLocation(program,'u_'+k);
+
+const wetProgram=gl.createProgram();
+gl.attachShader(wetProgram,compile(gl.VERTEX_SHADER,document.getElementById('vertex').textContent));
+gl.attachShader(wetProgram,compile(gl.FRAGMENT_SHADER,document.getElementById('wetFragment').textContent));
+gl.linkProgram(wetProgram);
+if(!gl.getProgramParameter(wetProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(wetProgram));
+const wetUniforms={};
+for(const k of ['res','scene','time','duration','wet','smear','sheen','wetDisp','grain','radius','zoom'])
+ wetUniforms[k]=gl.getUniformLocation(wetProgram,'u_'+k);
+const scene=gl.createTexture(),fbo=gl.createFramebuffer();
+function setupScene(){
+ gl.bindTexture(gl.TEXTURE_2D,scene);
+ for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,canvas.width,canvas.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,scene,0);
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Wet optics framebuffer incomplete');
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+}
+function geometry(pr){
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+ const a=gl.getAttribLocation(pr,'a_pos');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+}
+
+let playing=true,time=0,last=performance.now(),dirty=true;
+function resize(){const dpr=Math.min(devicePixelRatio||1,1.5)*state.quality;canvas.width=Math.max(1,Math.floor(innerWidth*dpr));canvas.height=Math.max(1,Math.floor(innerHeight*dpr));gl.viewport(0,0,canvas.width,canvas.height);setupScene();dirty=true}
+function render(t=time){
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+ gl.useProgram(program);geometry(program);
+ gl.uniform2f(uniforms.res,canvas.width,canvas.height);
+ for(const k of Object.keys(initial))gl.uniform1f(uniforms[k],k==='grain'?0:state[k]);
+ gl.uniform1f(uniforms.time,t);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ gl.useProgram(wetProgram);geometry(wetProgram);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,scene);gl.uniform1i(wetUniforms.scene,0);
+ gl.uniform2f(wetUniforms.res,canvas.width,canvas.height);
+ gl.uniform1f(wetUniforms.time,t);
+ for(const k of ['duration','wet','smear','sheen','wetDisp','grain','radius','zoom'])gl.uniform1f(wetUniforms[k],state[k]);
+ gl.drawArrays(gl.TRIANGLES,0,3);dirty=false;
+}
+function setPlaying(v){playing=v;document.getElementById('play').textContent=v?'Pause':'Play'}
+function tick(now){let dt=Math.min(.1,(now-last)/1000);last=now;if(playing){time=(time+dt*state.speed)%state.duration;dirty=true}if(dirty)render();requestAnimationFrame(tick)}
+const spec=[["speed", "Playback speed", 0, 2, 0.01], ["radius", "Pupil radius", 0.25, 0.6, 0.001], ["mode", "Projection: 0 strip / 1 annulus / 2 square fold / 3 absolute fold", 0, 3, 1], ["fold", "Radial fold location", 0.45, 0.85, 0.001], ["scale", "Angular field scale", 1, 8, 0.01], ["radial", "Radial field scale", 0.1, 10, 0.05], ["warp", "Derivative warp divisor", 4, 40, 0.1], ["dispersion", "Chromatic dispersion", 0, 1.5, 0.01], ["softness", "Optical diffusion", 0, 0.4, 0.005], ["angle", "Native skew angle", -3.14, 3.14, 0.01], ["aspect", "Native anisotropy", 0.3, 2, 0.01], ["tone", "Tone exponent", 0.5, 4, 0.01], ["transfer", "Contour transfer", 0, 1, 0.01], ["mix", "Spectral tint", 0, 1, 0.01], ["gain", "Exposure", 0.2, 3, 0.01], ["grain", "Grain", 0, 0.1, 0.001], ["motion", "Native field speed", 0, 4, 0.01], ["timepath", "Time path: 0 linear / 1 closed orbit", 0, 1, 1], ["loop", "Loop crossfade fraction", 0.05, 0.5, 0.01], ["duration", "Loop seconds", 0.5, 8, 0.01], ["seed", "Field offset", 0, 100, 0.01], ["quality", "Render scale", 0.3, 1, 0.05]];
+spec.push(["colorMode","Spectral mode",0,2,1],["offset","Radial wavelength offset",0,.5,.005],["chroma","Spectral strength",0,2,.01],["hueMix","Local spectral phase blend",0,1,.01],["grade","Reference hue calibration",0,1,.01],["sat","Saturation",0,2,.01]);
+spec.push(["wet","Liquid film refraction",0,6,.05],["smear","Directional light trail",0,80,1],["sheen","Wet sheen",0,1.5,.01],["wetDisp","Liquid chromatic dispersion",0,2,.01],["zoom","Framing scale",.5,2,.01]);
+const controls={};for(const [key,label,min,max,step] of spec){
+ const row=document.createElement('label'),title=document.createElement('span'),out=document.createElement('output'),input=document.createElement('input');
+ title.textContent=label;input.type='range';Object.assign(input,{min,max,step,value:state[key]});out.textContent=state[key].toFixed(3);
+ input.oninput=()=>{state[key]=+input.value;out.textContent=state[key].toFixed(3);if(key==='quality')resize();dirty=true};
+ row.append(title,out,input);document.getElementById('sliders').append(row);controls[key]={input,out};
+}
+function reset(){Object.assign(state,initial,{speed:1,quality:1});time=0;for(const [k,c] of Object.entries(controls)){c.input.value=state[k];c.out.textContent=state[k].toFixed(3)}resize()}
+function toggle(){const p=document.getElementById('panel');p.hidden=!p.hidden}
+document.getElementById('toggle').onclick=toggle;
+document.getElementById('play').onclick=()=>setPlaying(!playing);
+document.getElementById('reset').onclick=reset;
+function save(){render();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='iris-caustics.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png')}
+document.getElementById('save').onclick=save;
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();setPlaying(!playing)}else if(e.key.toLowerCase()==='h'||e.key.toLowerCase()==='c')toggle();else if(e.key.toLowerCase()==='s')save()});
+addEventListener('resize',resize);
+document.getElementById('status').textContent='WebGL · OpenSimplex2S · spectral caustics · independent liquid-film optics';
+window.iris={renderAt(t){setPlaying(false);time=t;render(t)},set(k,v){if(!(k in state))throw Error(k);state[k]=v;if(k==='quality')resize();dirty=true;render()},state,reset};
+resize();render(0);requestAnimationFrame(tick);
+</script></body></html>

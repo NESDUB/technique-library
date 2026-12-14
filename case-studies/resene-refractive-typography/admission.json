@@ -1,0 +1,107 @@
+{
+  "source_archive": "resene-mfpre-final(1).zip",
+  "admission_date": "2026-12-14",
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob_sha": "dbbd945639e7bc8fabee1b63829eabacc46d0b97",
+      "bytes": 2084
+    },
+    {
+      "path": "resene-mfpre.html",
+      "git_blob_sha": "7ccf865ed572a5c8300194b0d0e1fb62991b0192",
+      "bytes": 22986
+    },
+    {
+      "path": "src/calibration.json",
+      "git_blob_sha": "c0b9fd85edf67620416478f45bd86bfce4664d43",
+      "bytes": 18086
+    },
+    {
+      "path": "src/renderer.js",
+      "git_blob_sha": "38ab185e1bae29a49d2e1a7b14160569ae709347",
+      "bytes": 21322
+    },
+    {
+      "path": "tests/measurements.json",
+      "git_blob_sha": "6ac0d3b0a3ad35c63a58dd79425920f4e0b8a975",
+      "bytes": 585
+    },
+    {
+      "path": "tests/requirements.txt",
+      "git_blob_sha": "b47208c46ed860a7cbbdb3bcc17b66d843fb5368",
+      "bytes": 20
+    },
+    {
+      "path": "tests/verification.txt",
+      "git_blob_sha": "31bcf087aad418c4fa48e102d2e4447285005be3",
+      "bytes": 300
+    },
+    {
+      "path": "tests/verify.py",
+      "git_blob_sha": "c24a9d80906f050bcbd0d5c8365f9670124f4807",
+      "bytes": 2440
+    },
+    {
+      "path": "previews/loop.gif",
+      "git_blob_sha": "da71542f2599128861685404cae48935a3c0795f",
+      "bytes": 4826398,
+      "split": {
+        "sha256": "a4011a721c87ae52e4fdd3de2acf7a9329f5ae5a8efcf2db8eea1a0f8688094e",
+        "parts": [
+          {
+            "path": "previews/loop.gif.parts/000.part",
+            "bytes": 1800000,
+            "sha256": "17e0e7f58299c0fe518953e88fabf4d5d32c58eae4e23fd905df9a1590960f46",
+            "git_blob_sha": "30196488c4b3ef4e2ee8b70fdf110b45d9322029"
+          },
+          {
+            "path": "previews/loop.gif.parts/001.part",
+            "bytes": 1800000,
+            "sha256": "a97c4c1c176151fec906c560b3a4656f3c109ca784348dfad65ad7b634978f51",
+            "git_blob_sha": "8ee07c96030dc62224341f03f512f88777e51540"
+          },
+          {
+            "path": "previews/loop.gif.parts/002.part",
+            "bytes": 1226398,
+            "sha256": "a3eb47955d961843b86c6138612aee982f7496cd00399de8b47d7f193b402036",
+            "git_blob_sha": "78bdba8a8230b8da74ae64d5076ff9640fdf57fc"
+          }
+        ]
+      }
+    },
+    {
+      "path": "previews/loop.mp4",
+      "git_blob_sha": "78dffe3a3d119f4e8b242928e1c6b3e8260e7bc3",
+      "bytes": 282498
+    },
+    {
+      "path": "previews/optics-off.png",
+      "git_blob_sha": "00fe27f31a71da2a3977348dae0667a5a2bd4848",
+      "bytes": 17276
+    },
+    {
+      "path": "previews/preview.png",
+      "git_blob_sha": "891d70ebdd0d38bda3b51d14467bfece11abbaeb",
+      "bytes": 232224
+    }
+  ],
+  "smoke": {
+    "browser": "headless Chromium",
+    "viewport": [
+      480,
+      360
+    ],
+    "method": "offline set_content; file URL blocked by environment",
+    "results": [
+      {
+        "path": "resene-mfpre.html",
+        "canvas": true,
+        "h_controls_visible": true,
+        "screenshot_changed": true,
+        "errors": []
+      }
+    ],
+    "limits": "Not a reference fit, performance test, or complete runtime verification."
+  }
+}

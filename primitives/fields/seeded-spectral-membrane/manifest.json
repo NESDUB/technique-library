@@ -1,0 +1,24 @@
+{
+  "id": "primitive.fields.seeded-spectral-membrane",
+  "name": "Seeded Spectral Membrane Field",
+  "kind": "primitive",
+  "domain": "fields",
+  "tags": [
+    "optics",
+    "procedural",
+    "seeded-spectral-membrane"
+  ],
+  "path": "primitives/fields/seeded-spectral-membrane/README.md",
+  "entrypoints": [],
+  "applicability": "Generate a periodic signed membrane field with seed-dependent perturbations and spectral response.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/spectral-membrane/experiments/release/candidate.frag",
+    "cases": [
+      "case-study.visual.spectral-membrane"
+    ]
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
+}

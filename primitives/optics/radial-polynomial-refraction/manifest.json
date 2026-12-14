@@ -1,0 +1,24 @@
+{
+  "id": "primitive.optics.radial-polynomial-refraction",
+  "name": "Radial Polynomial Refraction",
+  "kind": "primitive",
+  "domain": "optics",
+  "tags": [
+    "optics",
+    "procedural",
+    "radial-polynomial-refraction"
+  ],
+  "path": "primitives/optics/radial-polynomial-refraction/README.md",
+  "entrypoints": [],
+  "applicability": "Sample a live source through a bounded radial lens map with channel-dependent displacement.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/lens-optics/experiments/release/glass-marquee/glass-marquee.html",
+    "cases": [
+      "case-study.visual.lens-optics"
+    ]
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "case-study.visual.resene-refractive-typography",
+  "name": "Resene Refractive Typography",
+  "kind": "case-study",
+  "domain": "visual",
+  "tags": [
+    "optics",
+    "procedural",
+    "resene-refractive-typography",
+    "reference-extraction"
+  ],
+  "path": "case-studies/resene-refractive-typography/README.md",
+  "entrypoints": [
+    {
+      "path": "case-studies/resene-refractive-typography/experiments/release/resene-mfpre.html",
+      "runtime": "Standalone HTML"
+    }
+  ],
+  "applicability": "Calibrated refractive type projection with periodic phase, secondary reflection and optical diffusion.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/resene-refractive-typography/experiments/release/resene-mfpre.html",
+    "source_sha256": "33cf6309fb62606339f00f1d03e6c834d12b5eeddaac7119647f6b1afeb07b4e",
+    "cases": []
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Original release reports 146-frame Chromium verification and fitted calibration; current Canvas smoke test passed. Reference mechanism and repeat count remain ambiguous; no independent holdout."
+}

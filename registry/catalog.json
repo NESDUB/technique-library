@@ -68,6 +68,35 @@
       "evidence": "Historical renderer snapshots, empirical calibration and particle/cluster experiments; Phase 10B migration regression."
     },
     {
+      "id": "case-study.visual.iris-wet-optics",
+      "name": "Iris Wet Optics",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [
+        "optics",
+        "procedural",
+        "iris-wet-optics",
+        "reference-extraction"
+      ],
+      "path": "case-studies/iris-wet-optics/README.md",
+      "entrypoints": [
+        {
+          "path": "case-studies/iris-wet-optics/experiments/release/iris-wet-optics.html",
+          "runtime": "Standalone HTML"
+        }
+      ],
+      "applicability": "Folded procedural spectral caustics with a separate liquid-film refraction and directional sheen pass.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/iris-wet-optics/experiments/release/iris-wet-optics.html",
+        "source_sha256": "6d674248a927960a4d402af4892fda224b1ad648a6e026261c21904a6acd9ee2",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Supplied comparison images and GIF retained; current browser WebGL unavailable. No numerical reference-fit or browser pass claimed."
+    },
+    {
       "id": "case-study.visual.kinetic-editorial-typography",
       "name": "Kinetic Editorial Typography",
       "kind": "case-study",
@@ -89,6 +118,43 @@
       "dependencies": [],
       "status": "documented",
       "evidence": "Original clip metadata and SHA-256; byte-preserved experiment artifacts; see provenance and regression results."
+    },
+    {
+      "id": "case-study.visual.lens-optics",
+      "name": "Lens Optics",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [
+        "optics",
+        "procedural",
+        "lens-optics",
+        "reference-extraction"
+      ],
+      "path": "case-studies/lens-optics/README.md",
+      "entrypoints": [
+        {
+          "path": "case-studies/lens-optics/experiments/release/annular-refraction/annular-refraction.html",
+          "runtime": "Standalone HTML"
+        },
+        {
+          "path": "case-studies/lens-optics/experiments/release/glass-marquee/glass-marquee.html",
+          "runtime": "Standalone HTML"
+        },
+        {
+          "path": "case-studies/lens-optics/experiments/release/fisheye-lenses/fisheye-lenses.html",
+          "runtime": "Standalone HTML"
+        }
+      ],
+      "applicability": "Three separate live-typography optical studies: annular ring, scrolling glass spheres and fisheye lens.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/lens-optics/experiments/release/annular-refraction/annular-refraction.html",
+        "source_sha256": "d7f3f9f14cc8bb496c9703c6016196700db1385feb083639d169db70d58ef051",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Current Canvas smoke tests passed for all three. Glass Marquee release reports seven sampled frames, seek/reset, editable text and drag checks; no independent holdout or physical ray tracing."
     },
     {
       "id": "case-study.visual.morphogenic-lattice",
@@ -115,6 +181,35 @@
       "evidence": "Owner accepted the four original aesthetic recipes; reference reconstruction was not accepted."
     },
     {
+      "id": "case-study.visual.resene-refractive-typography",
+      "name": "Resene Refractive Typography",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [
+        "optics",
+        "procedural",
+        "resene-refractive-typography",
+        "reference-extraction"
+      ],
+      "path": "case-studies/resene-refractive-typography/README.md",
+      "entrypoints": [
+        {
+          "path": "case-studies/resene-refractive-typography/experiments/release/resene-mfpre.html",
+          "runtime": "Standalone HTML"
+        }
+      ],
+      "applicability": "Calibrated refractive type projection with periodic phase, secondary reflection and optical diffusion.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/resene-refractive-typography/experiments/release/resene-mfpre.html",
+        "source_sha256": "33cf6309fb62606339f00f1d03e6c834d12b5eeddaac7119647f6b1afeb07b4e",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Original release reports 146-frame Chromium verification and fitted calibration; current Canvas smoke test passed. Reference mechanism and repeat count remain ambiguous; no independent holdout."
+    },
+    {
       "id": "case-study.visual.spectral-diffusion-typography",
       "name": "Spectral Diffusion Typography",
       "kind": "case-study",
@@ -132,6 +227,35 @@
       "dependencies": [],
       "status": "documented",
       "evidence": "See case documentation."
+    },
+    {
+      "id": "case-study.visual.spectral-membrane",
+      "name": "Spectral Membrane",
+      "kind": "case-study",
+      "domain": "visual",
+      "tags": [
+        "optics",
+        "procedural",
+        "spectral-membrane",
+        "reference-extraction"
+      ],
+      "path": "case-studies/spectral-membrane/README.md",
+      "entrypoints": [
+        {
+          "path": "case-studies/spectral-membrane/experiments/release/spectral-membrane.html",
+          "runtime": "Standalone HTML"
+        }
+      ],
+      "applicability": "Seeded rotating signed field with narrow and broad spectral responses and a six-second cycle.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/spectral-membrane/experiments/release/spectral-membrane.html",
+        "source_sha256": "68a499404eaa31e525845ac45fe3384582cd5a71a40219380d8af04580253abf",
+        "cases": []
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Original release reports Mesa EGL rendering of 180 frames and seam/symmetry checks for three seeds. Current browser WebGL unavailable; browser integration not verified."
     },
     {
       "id": "case-study.visual.striped-extruded-typography",
@@ -585,6 +709,30 @@
       "evidence": "Owner-accepted static reconstruction; four exact numerical comparisons with the original evaluator; see case."
     },
     {
+      "id": "primitive.fields.seeded-spectral-membrane",
+      "name": "Seeded Spectral Membrane Field",
+      "kind": "primitive",
+      "domain": "fields",
+      "tags": [
+        "optics",
+        "procedural",
+        "seeded-spectral-membrane"
+      ],
+      "path": "primitives/fields/seeded-spectral-membrane/README.md",
+      "entrypoints": [],
+      "applicability": "Generate a periodic signed membrane field with seed-dependent perturbations and spectral response.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/spectral-membrane/experiments/release/candidate.frag",
+        "cases": [
+          "case-study.visual.spectral-membrane"
+        ]
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
+    },
+    {
       "id": "primitive.fields.separable-gaussian-blur",
       "name": "Separable Gaussian Blur",
       "kind": "primitive",
@@ -799,6 +947,102 @@
       ],
       "status": "implementation-present",
       "evidence": "Phase 9B: see the case investigation and migration regression."
+    },
+    {
+      "id": "primitive.optics.annular-curvature-refraction",
+      "name": "Annular Curvature Refraction",
+      "kind": "primitive",
+      "domain": "optics",
+      "tags": [
+        "optics",
+        "procedural",
+        "annular-curvature-refraction"
+      ],
+      "path": "primitives/optics/annular-curvature-refraction/README.md",
+      "entrypoints": [],
+      "applicability": "Refract a live source through a ring with independently controlled aperture and spectral offsets.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/lens-optics/experiments/release/annular-refraction/annular-refraction.html",
+        "cases": [
+          "case-study.visual.lens-optics"
+        ]
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
+    },
+    {
+      "id": "primitive.optics.radial-polynomial-refraction",
+      "name": "Radial Polynomial Refraction",
+      "kind": "primitive",
+      "domain": "optics",
+      "tags": [
+        "optics",
+        "procedural",
+        "radial-polynomial-refraction"
+      ],
+      "path": "primitives/optics/radial-polynomial-refraction/README.md",
+      "entrypoints": [],
+      "applicability": "Sample a live source through a bounded radial lens map with channel-dependent displacement.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/lens-optics/experiments/release/glass-marquee/glass-marquee.html",
+        "cases": [
+          "case-study.visual.lens-optics"
+        ]
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
+    },
+    {
+      "id": "primitive.optics.saturating-type-projection",
+      "name": "Saturating Type Projection",
+      "kind": "primitive",
+      "domain": "optics",
+      "tags": [
+        "optics",
+        "procedural",
+        "saturating-type-projection"
+      ],
+      "path": "primitives/optics/saturating-type-projection/README.md",
+      "entrypoints": [],
+      "applicability": "Map repeated typography through a saturating primary projection and displaced secondary reflection.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/resene-refractive-typography/experiments/release/src/renderer.js",
+        "cases": [
+          "case-study.visual.resene-refractive-typography"
+        ]
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
+    },
+    {
+      "id": "primitive.optics.wet-film-postprocess",
+      "name": "Wet-Film Optical Postprocess",
+      "kind": "primitive",
+      "domain": "optics",
+      "tags": [
+        "optics",
+        "procedural",
+        "wet-film-postprocess"
+      ],
+      "path": "primitives/optics/wet-film-postprocess/README.md",
+      "entrypoints": [],
+      "applicability": "Apply an independent refractive liquid-film pass to an already rendered scene texture.",
+      "origin": {
+        "type": "reference-extraction",
+        "source": "case-studies/iris-wet-optics/experiments/release/iris-wet-optics.html",
+        "cases": [
+          "case-study.visual.iris-wet-optics"
+        ]
+      },
+      "dependencies": [],
+      "status": "documented",
+      "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
     },
     {
       "id": "primitive.randomness.seeded-integer-stream",

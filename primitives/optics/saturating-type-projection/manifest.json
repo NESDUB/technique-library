@@ -1,0 +1,24 @@
+{
+  "id": "primitive.optics.saturating-type-projection",
+  "name": "Saturating Type Projection",
+  "kind": "primitive",
+  "domain": "optics",
+  "tags": [
+    "optics",
+    "procedural",
+    "saturating-type-projection"
+  ],
+  "path": "primitives/optics/saturating-type-projection/README.md",
+  "entrypoints": [],
+  "applicability": "Map repeated typography through a saturating primary projection and displaced secondary reflection.",
+  "origin": {
+    "type": "reference-extraction",
+    "source": "case-studies/resene-refractive-typography/experiments/release/src/renderer.js",
+    "cases": [
+      "case-study.visual.resene-refractive-typography"
+    ]
+  },
+  "dependencies": [],
+  "status": "documented",
+  "evidence": "Mechanism documented from the byte-preserved case implementation. Not independently extracted or qualified as a standalone executable primitive."
+}
